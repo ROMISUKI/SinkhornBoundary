@@ -1,5 +1,7 @@
 # Boundary Terms in the Sinkhorn Divergence
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25725841.svg)](https://doi.org/10.5281/zenodo.25725841)
+
 **Three Interval Coefficients, a Sharp Regularity Threshold, and a Surface Law**
 
 - **Author:** Zhide Duan (Tongji University, Shanghai, China)
