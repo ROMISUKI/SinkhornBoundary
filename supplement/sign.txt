@@ -1,0 +1,5 @@
+Certified strict enclosures (continuous integrals)
+J2 in (-175838e-6, -175815e-6)
+JR in (-8042e-6, -8019e-6)
+Ztest in (14732e-6, 14755e-6)
+Matched-trace coefficient K < -1/1000

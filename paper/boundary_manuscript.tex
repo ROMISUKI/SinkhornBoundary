@@ -1,0 +1,1103 @@
+\pdfoutput=1
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,booktabs,graphicx,microtype}
+\usepackage[margin=28mm,top=26mm,bottom=27mm,headheight=15pt]{geometry}
+\usepackage{xcolor,fancyhdr}
+\definecolor{ink}{HTML}{123951}
+\definecolor{accent}{HTML}{006C68}
+\usepackage[colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent,
+  pdftitle={Boundary Terms in the Sinkhorn Divergence},
+  pdfauthor={Zhide Duan}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\textcolor{ink}{Boundary Terms in the Sinkhorn Divergence}}
+\fancyhead[R]{\small\textcolor{ink}{\thepage}}
+\fancyfoot[C]{}
+\setlength\parindent{1.15em}
+\setlength\parskip{2pt}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[2]\raggedbottom
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb R}
+\newcommand{\e}{\varepsilon}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\KL}{\mathrm{KL}}
+\newcommand{\Ent}{\operatorname{Ent}}
+\newcommand{\di}{\partial_{\mathrm{in}}}
+\newcommand{\FI}{\mathcal I}
+\newcommand{\G}{\mathcal G}
+\newcommand{\Mh}{M_h}
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:#1}}
+\numberwithin{equation}{section}
+
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+  {\LARGE\bfseries\color{ink} Boundary Terms in the Sinkhorn Divergence\par}
+  \medskip
+  {\large Three Interval Coefficients, a Sharp Regularity Threshold, and a Surface Law\par}
+  \bigskip
+  {\normalsize\bfseries Zhide Duan\par}
+  \smallskip
+  {\small Tongji University, Shanghai, China\\
+  \href{mailto:2252878@tongji.edu.cn}{\texttt{2252878@tongji.edu.cn}} \quad$\cdot$\quad
+  ORCID: \href{https://orcid.org/0009-0001-4324-4422}{\texttt{0009-0001-4324-4422}}\par}
+  \medskip
+  {\small\color{accent} 29 December 2026}
+\end{center}
+\bigskip
+
+\begin{abstract}
+We investigate the small-regularization asymptotics of the Sinkhorn divergence $S_\e(\mu,\nu)$ with squared Euclidean cost $|x-y|^2$ and entropy multiplier $\e>0$ for fixed compactly supported probability measures. When $\mu$ and $\nu$ have strictly positive $C^2$ densities on compact intervals and vanish outside, debiasing fails to cancel the boundary layer of width $h=\sqrt\e$: unless corresponding endpoint densities coincide, the bias $S_\e-W_2^2$ is strictly negative of order $\e^{3/2}$, with coefficient equal to minus a universal positive constant $C$ times the sum of squared differences of endpoint square roots. At order $\e^2$, the second coefficient combines the interior displacement-interpolated Fisher information with an explicit endpoint-derivative correction. When the endpoint traces match, the $\e^2$ term can take either sign and can vanish for non-translates; we then identify the full $\e^{5/2}$ coefficient, which simplifies under matched traces to a strictly negative universal constant $\mathcal K<-10^{-3}$ times a weighted sum of squared endpoint slope differences, certified via rational arithmetic for the continuous half-line problem.
+
+The one-dimensional proof introduces a geometric-mean coordinate that reduces the quadratic part of the cross-cost to a self-cost, isolates the skew cubic residual along the third Hermite direction, and constructs an exactly marginal-preserving mixed-derivative variation to match the sharp lower bound. We also determine the sharp class-wide interior regularity threshold for isolating the leading endpoint law: a Gaussian increment condition is sufficient for general continuous positive densities and necessary when comparing a measure with a fixed dilation of factor $a^2>1$, yielding a sharp class-wide H\"older threshold at $\beta=1/2$ and sharp remainder $O(\e^{1+\beta})$ for $0<\beta\le1$.
+
+In dimensions $d\ge2$, for a convex source domain $\Omega$, $C^2$ boundaries, strictly positive Lipschitz densities, and a uniformly elliptic $C^{1,1}$ gradient transport diffeomorphism $T=\nabla\Phi$, we establish the leading surface law of order $\e^{3/2}$ with remainder $O(\e^2)$ and prove that the surface coefficient vanishes if and only if $DT(x)\,n(x)=n(x)$ everywhere on $\partial\Omega$. For symmetric positive definite affine transport on $C^3$ (possibly nonconvex) domains with a strictly positive density admitting a $C^2$ extension to a neighborhood of the closure, we further compute the complete $\e^2$ coefficient, incorporating boundary mean curvature and inward density derivatives; in particular, for planar uniform laws related by an area-preserving symmetric positive definite linear map, the second-order coefficient vanishes identically.
+\end{abstract}
+
+\noindent{\small\textbf{MSC 2020.} 49Q22, 45G10, 41A60.\\
+\textbf{Keywords.} Entropic optimal transport, Sinkhorn divergence, boundary layer, Gaussian kernel scaling, sharp asymptotics.}
+
+\section{Introduction}\label{sec:main}
+
+\subsection{Why debiasing leaves a boundary layer}
+Consider two uniform probability measures on compact intervals of lengths $1$ and $4$, placed in any relative position on $\R$. Because both densities are constant on their supports, every interior derivative vanishes identically. Yet as the entropic regularization parameter $\e\downarrow0$, the Sinkhorn divergence $S_\e(\mu,\nu)$ systematically underestimates the squared Wasserstein distance $W_2^2(\mu,\nu)$:
+\[
+  S_\e(\mu,\nu)-W_2^2(\mu,\nu)
+  =-\tfrac12 C\,\e^{3/2}+O(\e e^{-c/\sqrt\e}),
+  \qquad C\simeq 0.175826.
+\]
+The mechanism behind this $\e^{3/2}$ deficit is elementary once viewed on the natural diffusion scale $h=\sqrt\e$. Near each endpoint of a support interval, a Gaussian kernel of width $h$ loses mass across the boundary. To preserve the prescribed marginal, the Schr\"odinger scaling factor must form a multiplicative boundary layer of width $h$, whose $O(1)$ logarithmic scaling over an $O(h)$ boundary mass contributes $O(h)$ to the centered entropic cost $F_h$ (and thus $O(h^3)=O(\e^{3/2})$ to the unrescaled cost).
+
+One might expect the Sinkhorn debiasing formula to cancel this boundary effect. However, as we show below, the cross-transport between two intervals equilibrates at each endpoint at the \emph{geometric mean} $\sqrt{u(e)v(e)}$ of the two endpoint densities, whereas the average of the two self-transports pays the \emph{arithmetic mean} $\frac12(u(e)+v(e))$. Subtraction therefore leaves the exact AM--GM deficit
+\[
+  2\sqrt{u(e)v(e)}-u(e)-v(e) = -\big(\sqrt{u(e)}-\sqrt{v(e)}\big)^2 \le 0,
+\]
+which vanishes if and only if the corresponding endpoint densities coincide. Remarkably, the same universal constant $C$, governed by a single half-line integral equation, reappears in every dimension $d\ge2$ over curved boundaries.
+
+To fix notation, let $\Pi(\mu,\nu)$ denote the set of probability couplings of $\mu$ and $\nu$. For $\e>0$ we define the entropic optimal transport cost and the Sinkhorn divergence by
+\begin{align}
+  E_\e(\mu,\nu)&=\inf_{\gamma\in\Pi(\mu,\nu)}
+    \left\{\int |x-y|^2\dd\gamma +\e\,\KL(\gamma\mid\mu\otimes\nu)\right\},
+        \label{eq:cost}\\
+  S_\e(\mu,\nu)&=E_\e(\mu,\nu)-\tfrac12 E_\e(\mu,\mu)-\tfrac12 E_\e(\nu,\nu),
+        \label{eq:debias}
+\end{align}
+where $\KL(P\mid Q)=\int\log(\mathrm dP/\mathrm dQ)\dd P$ if $P\ll Q$ and $+\infty$ otherwise. Because we use the full squared distance $|x-y|^2$ without a factor of $1/2$, the unregularized limit is $W_2^2(\mu,\nu)$. Throughout the paper, the marginals $\mu,\nu$ are held fixed as $\e\downarrow0$, and we write $h=\sqrt\e$.
+
+\subsection{Main results in one dimension}
+Let $\mu=f\,\mathrm dx$ and $\nu=g\,\mathrm dy$ be supported on nondegenerate compact intervals $I,J\subset\R$. Assume that $f\in C^2(I)$ and $g\in C^2(J)$ have strictly positive minima on their respective closed intervals, and vanish identically outside. Let $X,Y:[0,1]\to\R$ be their increasing quantile functions, and write the densities in quantile coordinates as
+\[
+  u(s)=\frac1{X'(s)}=f(X(s)),\qquad v(s)=\frac1{Y'(s)}=g(Y(s)),\qquad 0\le s\le1.
+\]
+In sums over endpoints, $e$ ranges over $\{0,1\}$, and $\di$ denotes the inward derivative in the indicated coordinate (so $\di u(0)=u'(0)$ and $\di u(1)=-u'(1)$).
+
+The universal boundary constants arise from the Gaussian kernel $G(r)=\pi^{-1/2}e^{-r^2}$ on the half-line. Let $m:[0,\infty)\to(0,\infty)$ be the unique bounded positive continuous solution of the nonlinear integral equation
+\begin{equation}\label{eq:half}
+  m(s)\int_0^\infty G(s-t)m(t)\dd t=1\qquad(s\ge0),
+\end{equation}
+and define its first two logarithmic moments by
+\begin{equation}\label{eq:moments}
+  C=\int_0^\infty\log m(s)\dd s,\qquad C_1=\int_0^\infty s\log m(s)\dd s.
+\end{equation}
+In Section~\ref{sec:profile} we give a self-contained construction of $m$, prove that $m(s)-1$ and $m'(s)$ decay exponentially as $s\to\infty$, and establish the strict lower bounds $C>1/(4\sqrt\pi)$ and $C_1>1/32$ (despite the fact that $m$ undershoots $1$ on a nonempty region). Appendix~\ref{sec:cert} further provides computer-assisted rational enclosures to 18 decimal digits for $C$, $C_1$, and $C_2=\int_0^\infty s^2\log m(s)\dd s$.
+
+\begin{theorem}[Two-term interval expansion]\label{th:interval}
+Under the $C^2$ positive-density interval hypotheses above,
+\begin{equation}\label{eq:main}
+  S_\e-W_2^2=-C\,A\,\e^{3/2}+B\,\e^2+O(\e^{5/2}),
+  \qquad A=\sum_{e\in\{0,1\}}\big(\sqrt{u(e)}-\sqrt{v(e)}\big)^2.
+\end{equation}
+The second-order coefficient is given by
+\begin{align}
+  B={}&\frac1{16}\int_0^1
+  \left[\left(\frac{v}{3u}-\frac12\right)u'^2+
+        \left(\frac{u}{3v}-\frac12\right)v'^2+\frac{u'v'}3\right]\dd s
+  \notag\\
+  &\hspace{8mm} - C_1\sum_{e\in\{0,1\}}(u-v)(e)\,\di(u-v)(e).
+  \label{eq:B}
+\end{align}
+In particular, $S_\e-W_2^2=o(\e^{3/2})$ if and only if $u(0)=v(0)$ and $u(1)=v(1)$; otherwise the Sinkhorn divergence strictly underestimates $W_2^2$ for all sufficiently small $\e$.
+\end{theorem}
+
+The bulk integral in \eqref{eq:B} has a clean geometric interpretation in terms of displacement interpolation. For a positive $C^1$ density $q$ on an interval $K$, denote its \emph{interior} Fisher information by $\FI_{\mathrm{int}}(q)=\int_K (q'^2/q)\dd x$. If $q_t$ is the displacement interpolant with quantile function $(1-t)X+tY$, then the integral in \eqref{eq:B} equals
+\begin{equation}\label{eq:FI}
+  \frac1{16}\left(\int_0^1\FI_{\mathrm{int}}(q_t)\dd t
+              -\tfrac12\FI_{\mathrm{int}}(f)-\tfrac12\FI_{\mathrm{int}}(g)\right).
+\end{equation}
+Indeed, changing variables gives $\FI_{\mathrm{int}}(f)=\int_0^1 u'^2\dd s$. For the interpolant, the reciprocal quantile derivative is $w_t=((1-t)/u+t/v)^{-1}$. Setting $\theta=t w_t/v$ at fixed $s$, we have $w_t=(1-\theta)u+\theta v$, $\mathrm d\theta/\mathrm dt=w_t^2/(uv)$, and $\partial_s w_t=w_t((1-\theta)u'/u+\theta v'/v)$; integrating $(\partial_s w_t)^2$ over $\theta\in[0,1]$ yields \eqref{eq:FI}. The subscript ``int'' is essential: because $f$ and $g$ jump discontinuously to zero at their endpoints, their square roots do not lie in $H^1(\R)$, and replacing the full-space Fisher information by $\FI_{\mathrm{int}}$ omits both the leading $\e^{3/2}$ term in \eqref{eq:main} and the endpoint-derivative term in \eqref{eq:B}.
+
+When the endpoint traces match ($A=0$), the second-order coefficient $B$ can have either sign and can even vanish for genuinely distinct, non-translate pairs (Corollary~\ref{cor:sign}). To resolve this double-vanishing regime, Section~\ref{sec:fifth} pushes the expansion to order $\e^{5/2}$ under the same $C^2$ hypotheses: Theorem~\ref{th:fifth} identifies the complete coefficient $T_5$ in terms of two decoupled half-line quadratic variational problems. Whenever $u(e)=v(e)$ at both endpoints, $T_5$ simplifies to
+\[
+  T_5 = \mathcal K\sum_{e\in\{0,1\}} u(e)\big(u'(e)-v'(e)\big)^2,
+  \qquad \mathcal K < -10^{-3},
+\]
+where the strict negativity of $\mathcal K$ is certified in Appendix~\ref{sec:sign-cert}. Consequently, at the double-vanishing root $a_*=(21-\sqrt{231})/12$, any endpoint slope mismatch forces a strict underestimate of exact order $\e^{5/2}$.
+
+Finally, it is natural to ask how much interior regularity is actually needed for the leading endpoint law $S_\e-W_2^2=-CA\e^{3/2}+o(\e^{3/2})$ to hold. In Section~\ref{sec:rough}, Theorem~\ref{th:rough} characterizes this threshold via the interior Gaussian increment energy $Q_h(\sqrt f)$: the condition $Q_h(\sqrt f)+Q_h(\sqrt g)=o(h)$ is always sufficient, and is also \emph{necessary} when comparing $\mu$ against any fixed dilation $(a^2\mathrm{id})_\#\mu$ with $a>1$. In H\"older spaces $C^{0,\beta}$ ($0<\beta\le1$), the remainder after subtracting $-CA\e^{3/2}$ is $O(\e^{1+\beta})$, and this rate is sharp for every $0<\beta\le1$. Thus positivity and continuity alone do not isolate the endpoints: the boundary law persists throughout $C^{0,\beta}$ if and only if $\beta>1/2$, and can fail at the critical exponent $\beta=1/2$.
+
+\subsection{The higher-dimensional surface law}
+We now turn to dimensions $d\ge2$. Let $\Omega,\Lambda\subset\R^d$ be bounded domains with $C^2$ boundaries, and assume that the source domain $\Omega$ is convex (convexity of $\Lambda$ is not required). Let $f$ and $g$ be strictly positive Lipschitz probability densities on $\overline\Omega$ and $\overline\Lambda$, respectively, extended by zero outside. Suppose that $T=\nabla\Phi$ pushes $\mu=f\,\mathrm dx$ forward to $\nu=g\,\mathrm dy$ and defines a $C^{1,1}$ diffeomorphism between $\overline\Omega$ and $\overline\Lambda$ satisfying the uniform ellipticity bounds $\lambda I_d\le DT\le L I_d$ for some $0<\lambda\le L<\infty$ (with $DT$ Lipschitz up to $\partial\Omega$). Notice that these are direct hypotheses on the transport map; we do not invoke Caffarelli's boundary regularity theory. Convexity of $\Omega$ is used solely to integrate $DT$ along chords in the source domain.
+
+\begin{theorem}[Higher-dimensional surface law]\label{th:surface}
+Under the hypotheses above, let $n(x)$ denote the outward unit normal to $\partial\Omega$, set $M(x)=DT(x)$, and write $b(x)=M(x)^{-1}n(x)$. Then
+\begin{equation}\label{eq:surface}
+  S_\e-W_2^2=-C\e^{3/2}\int_{\partial\Omega}
+  f(x)\left(1+|b(x)|-2\sqrt{n(x)\cdot b(x)}\right)\dd S(x)+O(\e^2).
+\end{equation}
+The integrand is nonnegative everywhere on $\partial\Omega$, and the leading coefficient vanishes if and only if $DT(x)\,n(x)=n(x)$ for all $x\in\partial\Omega$.
+\end{theorem}
+
+The geometry of the integrand in \eqref{eq:surface} becomes transparent upon rewriting the bracket as
+\[
+  1+|b|-2\sqrt{n\cdot b}
+  =\big(1-\sqrt{n\cdot b}\big)^2 + \big(|b|-n\cdot b\big).
+\]
+By Cauchy--Schwarz, both terms are nonnegative: the first measures the mismatch in the normal stretch $\sqrt{n\cdot M^{-1}n}$, while the second measures the misalignment between $M^{-1}n$ and the outward normal $n$. Equality holds if and only if $b=n$, i.e., $DT(x)n(x)=n(x)$, and continuity with $f>0$ yields the global vanishing criterion. In one dimension $T'=u/v$, so $f(1+|b|-2\sqrt{n\cdot b})$ reduces to $(\sqrt u-\sqrt v)^2$.
+
+In higher dimensions, however, matching boundary density values no longer guarantees cancellation. For instance, if $\Omega$ is the unit ball and $\Lambda=M\Omega$ is its image under a symmetric positive definite linear map $M\ne I_d$ with $\det M=1$, both uniform densities are identical, yet the surface integral in \eqref{eq:surface} is strictly positive because the unit normals of the sphere span $\R^d$. For symmetric positive definite affine transport on $C^3$ domains (without assuming convexity) with a strictly positive density admitting a $C^2$ extension to a neighborhood of the closure, Proposition~\ref{prop:curvature} in Section~\ref{sec:surface} pushes this expansion to order $\e^2$, isolating the exact boundary mean-curvature contribution and showing that for planar uniform laws with $\det M=1$ the $\e^2$ coefficient vanishes identically. Section~\ref{sec:num} tests both orders numerically on the unit disk and an equal-area ellipse.
+
+\subsection{Relation to the literature}
+To place our results in context, define the centered entropic cost for $\Ent(f)=\int f\log f$ by
+\begin{equation}\label{eq:center}
+  F_h(\mu,\nu)=\frac{E_{h^2}(\mu,\nu)-W_2^2}{h^2}
+     +d\log(h\sqrt\pi)+\frac{\Ent(f)+\Ent(g)}2.
+\end{equation}
+The logarithmic and entropy shifts cancel identically in the Sinkhorn divergence \eqref{eq:debias}, so $S_{h^2}-W_2^2 = h^2\big(F_h(\mu,\nu)-\frac12 F_h(\mu,\mu)-\frac12 F_h(\nu,\nu)\big)$. Under finite entropies and global map and moment hypotheses, Cardoso-Perell\'o, Gonz\'alez-Sanz, and Nutz \cite[Theorem 2.2 and Remark 2.3(i)]{CGN} % [P001-p5-s1][P001-p6-s2][P001-p7-s3][P001-p7-s4]
+showed that $F_h(\mu,\nu)\to0$ (for our interval data, extending $T$ linearly beyond each endpoint with its endpoint slope supplies the required global gradient); see also Pal \cite[Theorem 1]{Pal} % [P011-p4-s1][P011-p5-s2]
+for an earlier cost limit. First-order $\Gamma$-expansions on the torus and for compactly supported Euclidean marginals—where hypothesis (H4$'$) allows density jumps across the support boundary—were established by Nenna, Pass, Pegon, and Tocquec \cite[Theorems A and 5.3]{NPP}. % [P007-p4-s1][P007-p32-s2][P007-p33-s3][P007-p28-s4]
+Our work resolves the next terms—of orders $h$, $h^2$, and $h^3$ in $F_h$ on intervals, and of order $h$ (and order $h^2$ for affine maps) in higher dimensions.
+
+In the smooth whole-space regime, Conforti and Tamanini \cite[Theorem 1.6]{CT} % [P012-p9-s1]
+derived a short-time expansion of the rescaled Schr\"odinger cost governed by integrated Fisher information, and Chizat et al.\ \cite[Theorem 1 and \S4]{Chizat} % [P004-p2-s1][P004-p2-s2][P004-p3-s3][P004-p7-s4]
+obtained the corresponding $O(\e^2)$ Sinkhorn bias formula and Richardson extrapolation (in their convention $2\lambda=\e$, so $\lambda^2/4=\e^2/16$). For compactly supported densities with positive boundary traces, the whole-space Fisher condition fails even for uniform laws, and naively substituting interior Fisher information misses both the $\e^{3/2}$ boundary term and the endpoint-derivative correction in \eqref{eq:B}.
+
+The loss of Gaussian mass near boundaries in self-potentials was noted by Mordant \cite[Proposition 6 and Remark 7]{Mordant} % [P002-p2-s1][P002-p10-s2][P002-p10-s3]
+for the half-squared cost. In a recent public manuscript, Schubr \cite[Theorems 1.3--1.4 and Lemma 3.8]{Schubr} % [P003-p4-s1][P003-p4-s2][P003-p6-s3][P003-p11-s4][P003-p11-s5]
+established uniform scaling bounds, uniqueness of the half-line profile, and the exact boundary value $m(0)=e^{1/2}$ (with standard normal normalization $m(s)=m_{\mathrm{st}}(\sqrt2\,s)$, since the physical variance here is $\e/2$). Passing from a pointwise boundary profile to quantitative cost asymptotics for unequal marginals requires the exponential decay estimates, logarithmic moment bounds, and marginal-preserving skew analysis developed below.
+
+Other related directions study distinct regimes: Lavenant et al.\ \cite[Theorem 3.4]{LLM} % [P009-p13-s1]
+compute the diagonal Hessian of $S_\e$ under infinitesimal marginal perturbations; Xu \cite[Assumption 1.1 and Theorem 3.1]{Xu} % [P006-p5-s1][P006-p9-s2]
+proves Sinkhorn metric convergence assuming $\sqrt f\in H^1(\R^d)$; and reflecting heat kernels preserve constants \cite[\S2]{Reflected} % [P008-p4-s1]
+rather than forming the truncated-Gaussian boundary layer studied here. For bi-stochastic Gaussian kernel scalings, Marshall and Coifman \cite[Theorem 1]{MC} % [P010-p2-s1]
+analyze generator limits on fixed finite spans of Neumann eigenfunctions, while Kohli et al.\ \cite[Corollary 3.4]{Kohli} % [P005-p3-s2][P005-p5-s3][P005-p6-s4]
+propose an explicit boundary approximation that we compare with \eqref{eq:half} in Remark~\ref{rem:discrepancy}.
+
+\subsection{Overview of the proof strategy}
+The paper is organized around a sequence of variational reductions.
+\begin{enumerate}
+  \item \emph{Half-line layer and trial stability (Section~\ref{sec:profile}).} We first prove a general trial-value formula (Lemma~\ref{lem:trial}) showing that because the dual entropic functional is stationary at the true scaling $a$, an $L^2$ residual $R_b$ produces only a quadratic error $O(\norm{R_b}_2^2)$ when the kernel is positive semidefinite. For the half-line equation \eqref{eq:half}, a folded exponential weight avoids circular $L^2$ assumptions and yields exponential decay of $m-1$ and $m'$, while a weighted relative-entropy identity establishes $C>1/(4\sqrt\pi)$ and $C_1>1/32$.
+  \item \emph{Self-cost and geometric-mean coordinates (Sections~\ref{sec:self}--\ref{sec:cross}).} On an interval, multiplying $\sqrt\rho$ by the two-sided boundary profile $M_h$ produces an $O(h^{3/2})$ residual, immediately giving the self-cost $F_h(\rho,\rho)$ to $O(h^3)$. For two unequal marginals, we introduce the canonical coordinate $Z$ with $Z'=\sqrt{X'Y'}$, in which the quadratic part of the cross-cost $D(z,w)$ matches the Euclidean self-cost $(z-w)^2$ and the remaining skew part $D_a$ starts at cubic order. Subtracting $\frac12(p(z)-p(w))$ projects the cubic term onto the third Hermite direction $H(r)=r^3/3-r/2$. Although $\mathbb E_h V=0$, the leading unconstrained variation $-V$ lowers the cost by $\frac12\mathbb E_h V^2$ at order $h^2$; we realize this variation to the required energy precision by constructing an explicit mixed-derivative stream function $B_h$ whose row and column integrals vanish identically.
+  \item \emph{Higher dimensions and curvature (Section~\ref{sec:surface}).} Pulling $\nu$ back to $\Omega$ via $T$ yields a symmetric comparison accurate to $O(h^2)$ without requiring global positive semidefiniteness of the variable-coefficient kernel. Freezing the normal Gaussian marginal at each boundary point $p\in\partial\Omega$ fixes the local layer width $\sigma(p)=\sqrt{n(p)\cdot M(p)^{-1}n(p)}$, while the cofactor formula gives the tangential Jacobian $\det M\,|M^{-1}n|$ of $T$ on $\partial\Omega$ (whose determinant cancels against the transported density $g\circ T=f/\det M$). For affine maps on $C^3$ domains, expanding both the curved boundary graph and the tubular Jacobian yields the exact $\e^2$ curvature coefficient.
+  \item \emph{Third-order localization and rough interiors (Sections~\ref{sec:fifth}--\ref{sec:rough}).} At order $\e^{5/2}$, both the self-cost dual gain and the constrained skew energy localize in boundary strips of width $h$ and reduce to two half-line Hilbert-space projections ($D_+$ and $D_-$), whose sign combination $\mathcal K<-10^{-3}$ is certified by rational arithmetic in Appendix~\ref{sec:cert}--\ref{sec:sign-cert}. Finally, for rough continuous densities, sandwiching the self-cost by $Q_h(\sqrt\rho)$ and comparing $\mu$ with a fixed dilation converts the Sinkhorn bias into an invertible discrete second difference along a geometric scale orbit.
+\end{enumerate}
+
+\section{Gaussian scaling and its boundary moments}\label{sec:profile}
+
+\subsection{Finite domains and a residual estimate}
+Let $U$ be either a bounded $C^2$ domain in $\R^d$ or a bounded nondegenerate interval in $\R$, and let $\rho\in C(\overline U)$ be strictly positive. For a symmetric, continuous, strictly positive kernel $K$ on $\overline U^2$, denote the integral operator by $(Ka)(x)=\int_U K(x,y)a(y)\dd y$.
+
+\begin{lemma}\label{lem:scaling}
+There exists a unique continuous positive solution $a$ to the scaling equation $a\,Ka=\rho$ (pointwise multiplication). If $K$ satisfies the two-sided Gaussian bounds
+\begin{equation}\label{eq:gaussian}
+  c h^{-d}e^{-L|x-y|^2/h^2}\le K(x,y)\le
+  L h^{-d}e^{-c|x-y|^2/h^2},
+\end{equation}
+then $a$ and $1/a$ are uniformly bounded for small $h$. The same uniform bounds hold on $[0,R]$ for $R\ge1$, $h=1$, $\rho=1$, and $K(x,y)=G(x-y)$, with constants independent of $R$.
+\end{lemma}
+\begin{proof}
+Consider the map $b\mapsto (\rho/Kb)/\int_U(\rho/Kb)$ on the convex set of nonnegative continuous functions on $\overline U$ with integral $1$. For a fixed kernel $K$, its positive lower bound, upper bound, and uniform continuity make the image uniformly bounded and equicontinuous, so Schauder's fixed point theorem yields a fixed point, which upon positive rescaling solves $a\,Ka=\rho$. To see uniqueness, introduce logarithmic variables $l=\log a$ and consider the dual functional
+\[
+  \mathcal D(l)=2\int_U\rho\,l-\iint_{U^2}K(x,y)e^{l(x)+l(y)}\dd x\dd y
+                    +\int_U\rho.
+\]
+This functional is strictly concave on $C(\overline U)$: any nonzero continuous direction $\eta$ maintains a strict sign on some nonempty open patch, so $\eta(x)+\eta(y)\ne0$ on a set of positive product measure, making the second variation strictly negative. Uniqueness follows from stationarity.
+
+To obtain the uniform bounds under \eqref{eq:gaussian}, take any cube $Q$ of side $h$ meeting $U$. Integrating $a\,Ka=\rho$ over $Q\cap U$ gives $c'h^{-d}(\int_{Q\cap U}a)^2\le \int_{Q\cap U}\rho\le C'h^d$, whence $\int_{Q\cap U}a\le C''h^d$. Covering $U$ by a lattice of such cubes and summing the upper Gaussian bound yields $Ka\le C'$ everywhere on $U$, and hence $a=\rho/Ka\ge c'$. Conversely, the boundary charts of $U$ ensure a uniform lower volume bound $|U\cap B_h(x)|\ge c'h^d$ for all $x\in U$, which combined with the lower bound on $a$ and $K$ gives $Ka\ge c'$ and therefore $a\le C'$. The interval bound on $[0,R]$ follows identically since $|[0,R]\cap B_1(x)|\ge 1$ for $R\ge1$. Throughout the paper, generic constants may depend on the fixed problem data.
+\end{proof}
+
+When $\rho$ is a probability density and $K(x,y)=(h\sqrt\pi)^{-d}e^{-D(x,y)/h^2}$ for a symmetric cost $D$, the coupling $P(x,y)=a(x)K(x,y)a(y)$ belongs to $\Pi(\rho,\rho)$ and minimizes the entropic objective with cost $D$ and reference measure $\rho\otimes\rho$. Indeed, for any $Q\in\Pi(\rho,\rho)$, the one-variable terms $\log a(x)+\log a(y)$ cancel against the fixed marginals, leaving a difference of exactly $h^2\KL(Q\mid P)\ge0$. Evaluating the objective at $P$ and dividing by $h^2$ yields the exact value identity
+\begin{equation}\label{eq:value}
+  \frac{1}{h^2}\inf_{Q\in\Pi(\rho,\rho)}\Big\{\int D\dd Q+h^2\KL(Q\mid\rho\otimes\rho)\Big\}
+  = 2\int\rho\log a-2\Ent(\rho)-d\log(h\sqrt\pi).
+\end{equation}
+
+The next lemma quantifies the value error incurred by substituting an approximate trial scaling $b$ into the dual functional $\mathcal D$. Because $\mathcal D$ is stationary at $\log a$, the error is quadratic in the residual whenever $K$ is positive semidefinite.
+
+\begin{lemma}[Trial value stability]\label{lem:trial}
+Suppose $0<c_0\le a,b\le c_1<\infty$ uniformly, $a\,Ka=\rho$, and let $R_b=Kb-\rho/b$. Then
+\begin{equation}\label{eq:trial}
+  2\int\rho\log a=2\int\rho\log b+\int\rho-\langle b,Kb\rangle
+                    +O(\norm{R_b}_1).
+\end{equation}
+If, moreover, $K$ is positive semidefinite, then the remainder improves to $O(\norm{R_b}_2^2)$ and $\norm{a-b}_2\lesssim\norm{R_b}_2$.
+\end{lemma}
+\begin{proof}
+Observe that $2\int\rho\log a=\mathcal D(\log a)$ while the right-hand side of \eqref{eq:trial} without the remainder is $\mathcal D(\log b)$. By concavity of $\mathcal D$, the nonnegative gain $\mathcal D(\log a)-\mathcal D(\log b)$ is bounded above by the first variation at $\log b$ evaluated along $\log(a/b)$, namely
+\[
+  0\le \mathcal D(\log a)-\mathcal D(\log b)
+  \le -2\int_U b\,R_b\log(a/b).
+\]
+This immediately yields the $O(\norm{R_b}_1)$ bound since $a,b$ are uniformly bounded above and away from zero. Now set $d_0=b-a$, so that $R_b=Kd_0+\rho\,d_0/(ab)$. When $K$ is positive semidefinite, pairing this identity with $d_0$ gives $\langle d_0,\rho\,d_0/(ab)\rangle\le \langle d_0,R_b\rangle$, whence $\norm{d_0}_2\lesssim\norm{R_b}_2$ by Cauchy--Schwarz. Combining this with the uniform Lipschitz bound $|\log(a/b)|\lesssim |a-b|$ in the concavity estimate improves the gain bound to $O(\norm{R_b}_2^2)$. Finally, note that Gaussian convolution restricted to any domain $U$ is positive semidefinite, as extending by zero factors the Gaussian into the convolution of two identical even Gaussians.
+\end{proof}
+
+\subsection{The half-line profile}
+\begin{proposition}\label{prop:m}
+Equation~\eqref{eq:half} admits a unique bounded positive continuous solution $m$ on $[0,\infty)$. It is bounded away from zero, satisfies $m(0)=\sqrt e$, and obeys the exponential decay estimate
+\begin{equation}\label{eq:decay}
+  |m(s)-1|+|m'(s)|\lesssim e^{-cs}
+\end{equation}
+for some constant $c>0$. Moreover, both logarithmic moments in \eqref{eq:moments} are absolutely convergent and satisfy the strict lower bounds $C>1/(4\sqrt\pi)$ and $C_1>1/32$.
+\end{proposition}
+\begin{proof}
+\emph{Existence.} Apply Lemma~\ref{lem:scaling} on $[0,R]$ for $R\ge1$ to obtain solutions $m_R$ uniformly bounded above and away from zero. Since $G'\in L^1(\R)$, the convolutions $Km_R$ have uniformly bounded derivatives, and hence so do $m_R=1/(Km_R)$. By Arzel\`a--Ascoli and a diagonal argument, a subsequence converges locally uniformly on $[0,\infty)$ to a bounded positive continuous function $m$. Passing to the limit in the integral equation using the Gaussian tail bound shows that $m$ solves \eqref{eq:half}. Any bounded positive solution automatically satisfies $m\ge (\sup m)^{-1}$ because $\int_0^\infty G(s-t)\dd t\le 1$.
+
+\emph{Exponential decay and uniqueness.} Write $K$ for half-line convolution with $G$, put $w=m-1$, and let $q(s)=1-K1(s)=\int_s^\infty G(r)\dd r$ be the mass lost across the origin. Subtracting $1/m$ from $1$ in \eqref{eq:half} yields the exact linear-type relation
+\begin{equation}\label{eq:linear}
+  Kw+w/m=q.
+\end{equation}
+To deduce exponential decay without assuming a priori that $w\in L^2(\R_+)$, we introduce a folded exponential weight $\omega_N(s)=\exp(\alpha\min\{s,2N-s\})$ for $N>0$ and $\alpha>0$. Since $w$ is bounded and $\omega_N$ decays exponentially at infinity, we have $\omega_N w\in L^2(\R_+)$, while $\log\omega_N$ is globally $\alpha$-Lipschitz. Consequently, the commutator $|\omega_N Kw - K(\omega_N w)|$ is pointwise bounded by the convolution of $|\omega_N w|$ with the kernel $G(r)(e^{\alpha|r|}-1)$. Choose $\alpha>0$ small enough that $\norm{G(r)(e^{\alpha|r|}-1)}_{L^1(\R)}<(2\sup m)^{-1}$. Multiplying \eqref{eq:linear} by $\omega_N$, pairing with $\omega_N w$, and using the positive semidefiniteness of $K$ together with Young's inequality gives
+\[
+  (2\sup m)^{-1}\norm{\omega_N w}_2
+  \le \norm{\omega_N q}_2
+  \le \norm{e^{\alpha s}q}_2.
+\]
+Sending $N\to\infty$ via Fatou's lemma yields $e^{\alpha s}w\in L^2(\R_+)$. Applying Cauchy--Schwarz against $G$ and $G'$ with exponential weights then bounds $|Kw(s)|+|(Kw)'(s)|=O(e^{-\alpha s})$. Since $1/m=1-q+Kw$, this proves \eqref{eq:decay}. For uniqueness, if $m_1,m_2$ are two bounded positive solutions, their difference $d_0=m_1-m_2$ now belongs to $L^2(\R_+)$ and satisfies $Kd_0+d_0/(m_1m_2)=0$; pairing with $d_0$ and using $K\ge0$ forces $d_0\equiv0$.
+
+\emph{Endpoint value and moment lower bounds.} For completeness we include the virial argument of \cite[Lemma 3.8]{Schubr} % [P003-p11-s4][P003-p11-s5]
+in our normalization. Set $\ell=\log m$ and $P(s,t)=m(s)G(s-t)m(t)$. Differentiating \eqref{eq:half} gives
+\begin{equation}\label{eq:virial}
+  -\ell'(s)=2\int_0^\infty (t-s)P(s,t)\dd t.
+\end{equation}
+Integrating \eqref{eq:virial} over $s\in[0,R]$, the contribution of $[0,R]^2$ vanishes by antisymmetry of $(t-s)P(s,t)$, leaving
+\[
+  \ell(0)-\ell(R)=2\int_0^R\int_R^\infty (t-s)P(s,t)\dd t\dd s.
+\]
+Substituting $s=R-u$ and $t=R+v$ and passing to the limit $R\to\infty$ (justified by domination by a constant times $(u+v)G(u+v)$ on $(0,\infty)^2$) gives $\ell(0)=2\int_0^\infty\int_0^\infty (u+v)G(u+v)\dd u\dd v=2\int_0^\infty r^2G(r)\dd r=1/2$, so $m(0)=\sqrt e$.
+
+Finally, to prove that $C$ and $C_1$ are strictly positive despite the sign change of $\log m$, consider the pointwise nonnegative relative-entropy density
+\[
+  \mathcal H(s,t)=P(s,t)\log\frac{P(s,t)}{G(s-t)}-P(s,t)+G(s-t)\ge0,
+\]
+which is strictly positive on a set of positive measure near the origin. By \eqref{eq:decay}, both $\mathcal H$ and $(s+t)\mathcal H$ are integrable on $\R_+^2$, and each individual term in the expansions below is absolutely integrable. Since $P$ has unit marginals, $\iint (P-G)\dd s\dd t=\int_0^\infty q(s)\dd s$, and $\log(P/G)=\ell(s)+\ell(t)$, we obtain
+\begin{align*}
+  \iint_{\R_+^2}\mathcal H
+  &=2C-\int_0^\infty q(s)\dd s=2C-\frac1{2\sqrt\pi},\\
+  \iint_{\R_+^2}\frac{s+t}{2}\mathcal H
+  &=2C_1-\tfrac12\int_0^\infty\ell(s)\ell'(s)\dd s-\int_0^\infty s q(s)\dd s
+    =2C_1+\tfrac1{16}-\tfrac18.
+\end{align*}
+In the second identity we used \eqref{eq:virial} to rewrite $\int\ell(s)\int(t-s)P(s,t)\dd t\dd s=-\frac12\int\ell\ell'=\frac14\ell(0)^2=\frac1{16}$, together with $\int_0^\infty sq(s)\dd s=\frac12\int_0^\infty r^2G(r)\dd r=\frac18$. Positivity of both left-hand sides yields $C>1/(4\sqrt\pi)$ and $C_1>1/32$.
+\end{proof}
+
+\begin{remark}\label{rem:discrepancy}
+The profile $m$ necessarily takes values strictly below $1$. Otherwise $m-1\ge0$ everywhere, and continuity at $0$ would make $m-1$ strictly positive on some nondegenerate interval $[a,b]\subset(0,\infty)$. Then $K(m-1)(s)\ge c_0G(s-a)$ for all $s>b$, whereas $q(s)\le G(s)/(2s)$; thus $K(m-1)(s)/q(s)\to\infty$ as $s\to\infty$, contradicting \eqref{eq:linear}. Figure~\ref{fig:profile} illustrates this undershoot.
+
+This exact half-line limit also clarifies a discrepancy in the literature. For the uniform law on $[0,1]$, the continuous scaling $\rho_h$ in \cite[Eq.~(3)]{Kohli} % [P005-p3-s1][P005-p3-s2][P005-p5-s3]
+coincides with Lemma~\ref{lem:scaling} for $K(x,y)=h^{-1}G((x-y)/h)$. The unit interval has a smooth boundary and normal collar, unit sampling density, and smooth $\rho_h$ for each fixed $h>0$, meeting the stated hypotheses (A1) and (A2') of \cite{Kohli}. Rescaling via $x=hs$, compactness and Proposition~\ref{prop:m} yield $\rho_h(hs)\to m(s)$ locally uniformly, so in particular $\rho_h(0)^2\to m(0)^2=e$. On the other hand, at $d=1$ and boundary distance $0$, the three moments in \cite[Eqs.~(7)--(9)]{Kohli} % [P005-p5-s5]
+evaluate to $\sqrt\pi/2$, $-1/2$, and $\sqrt\pi/4$. Combining \cite[Corollary 3.4, p.~6 of the v3 PDF]{Kohli} % [P005-p6-s4]
+with the definition of $\zeta_h$ in Eq.~(11) there would predict $\rho_h(0)^2=2\sqrt{\pi/(\pi-2)}+O(h)$. Because $e<3<2\sqrt{\pi/(\pi-2)}$, that $O(h)$ error bound cannot hold at this endpoint. The underlying obstruction is that smoothness at each fixed $h$ does not imply uniform derivative bounds: differentiating the rescaled equation gives $h\rho_h'(0)\to m'(0)<0$ by \eqref{eq:virial}. We emphasize that this observation applies solely to the continuous scaling formula in v3 of \cite{Kohli} and does not assess finite-sample performance.
+\end{remark}
+
+\begin{figure}[tbp]
+\centering\includegraphics[width=.96\linewidth]{figures/profile.pdf}
+\caption{The logarithmic boundary profile $\log m(s)$ and an enlargement of its first undershoot below zero (right panel). The signed area $C=\int_0^\infty\log m(s)\dd s$, rather than the endpoint height $\log m(0)=1/2$, governs the leading Sinkhorn bias. Numerical construction: Section~\ref{sec:num}.}
+\label{fig:profile}
+\end{figure}
+
+\section{The self-cost on an interval}\label{sec:self}
+
+On a fixed compact interval $[0,L]$, write $K_h(z,w)=h^{-1}G((z-w)/h)$. Given a strictly positive $C^2$ probability density $\rho$ on $[0,L]$, set $q=\sqrt\rho$ and let $a$ be the exact scaling solving $a\,K_ha=\rho$. To approximate $a$, we dress $q$ with the product of two half-line boundary profiles:
+\[
+  M_h(z)=m(z/h)m((L-z)/h),\qquad b=qM_h,\qquad
+  J_h(z,w)=M_h(z)K_h(z,w)M_h(w).
+\]
+In formulas for the centered cost $F_h$, we identify a density with its measure.
+
+\begin{proposition}\label{prop:self}
+With $z_*$ running over the two endpoints $\{0,L\}$, the self-cost satisfies
+\begin{align}
+  F_h(\rho,\rho)&=2Ch\sum_{z_*}\rho(z_*)+
+   h^2\left(2C_1\sum_{z_*}\di\rho(z_*)+\frac{\FI_{\mathrm{int}}(\rho)}{16}\right)
+   +O(h^3),\label{eq:self}\\
+  \norm{a-b}_2&=O(h^{3/2}),\qquad \norm{a-q}_1=O(h).
+  \label{eq:a}
+\end{align}
+If $\rho$ is constant, the remainder in \eqref{eq:self} improves to $O(e^{-c/h})$.
+\end{proposition}
+\begin{proof}
+Because $m(s)-1$ decays exponentially, the two-sided profile $M_h$ renders the kernel $J_h$ nearly Markovian:
+\begin{equation}\label{eq:row}
+  \sup_{z\in[0,L]}\left|\int_0^L J_h(z,w)\dd w-1\right|\lesssim e^{-c/h}.
+\end{equation}
+Indeed, for $z\le L/2$ we compare with the left half-line equation \eqref{eq:half}: on $w\le 3L/4$ we have $m((L-w)/h)=1+O(e^{-c/h})$, while for $w>3L/4$ the Gaussian kernel itself is $O(e^{-c'/h^2})$; symmetry handles $z\ge L/2$. Similarly, setting $\delta(z)=\min(z,L-z)$, splitting the integral at $h|r|=\delta(z)/2$, and applying \eqref{eq:decay} shows that for every integer $k\ge0$,
+\begin{equation}\label{eq:moment-bound}
+  \int_{\R}|r|^k G(r)
+  \big|\mathbf1_{[0,L]}(z-hr) M_h(z)M_h(z-hr)-1\big|\dd r
+  \lesssim_k e^{-c\delta(z)/h},
+\end{equation}
+where the product is understood as zero outside $[0,L]$.
+
+Expanding $q(w)=q(z)+q'(z)(w-z)+O((w-z)^2)$ inside $\int_0^L J_h(z,w)q(w)\dd w$ and using $\int_\R rG(r)\dd r=0$ together with \eqref{eq:row}--\eqref{eq:moment-bound}, we find that the residual of the trial $b=qM_h$ satisfies
+\[
+  |bK_hb-\rho|(z)=\left|q(z)\int_0^L J_h(z,w)q(w)\dd w-q(z)^2\right|
+  \lesssim h^2+h e^{-c\delta(z)/h}.
+\]
+The $O(h^2)$ bulk term has squared $L^2$ norm $O(h^4)$, while the $O(h)$ boundary strip of width $h$ has squared $L^2$ norm $O(h^3)$. Thus $\norm{R_b}_2^2=O(h^3)$. By Lemma~\ref{lem:trial} (since $K_h$ is positive semidefinite) and $\norm{M_h-1}_1=O(h)$, this proves \eqref{eq:a} and shows that the dual gain over $b$ is $O(h^3)$.
+
+It remains to evaluate the trial value itself, keeping careful track of the integrated mass defect $1-\langle b,K_h b\rangle$. By symmetry of $J_h$ and \eqref{eq:row},
+\begin{align*}
+  1-\langle b,K_h b\rangle
+  &=\tfrac12\iint_{[0,L]^2} J_h(z,w)\big(q(z)-q(w)\big)^2\dd z\dd w+O(e^{-c/h})\\
+  &=\frac{h^2}{4}\int_0^L q'(z)^2\dd z+O(h^3),
+\end{align*}
+where Taylor expansion of $q$ incurs an $O(h^3)$ integrated error and \eqref{eq:moment-bound} replaces the local second moment of $J_h$ by $\int_\R r^2G(r)\dd r=1/2$ at an integrated cost of $O(h)$. Combining \eqref{eq:center}, \eqref{eq:value}, and Lemma~\ref{lem:trial} therefore gives
+\[
+  F_h(\rho,\rho)=2\int_0^L \rho\log M_h\dd z+1-\langle b,K_h b\rangle+O(h^3).
+\]
+Expanding $\rho$ to first order at each endpoint inside $2\int_0^L\rho\log M_h$ (justified because $\int_0^\infty s^2|\log m(s)|\dd s<\infty$) and noting that $4\int_0^L q'^2=\FI_{\mathrm{int}}(\rho)$ yields \eqref{eq:self}. When $\rho$ is constant, all Taylor errors disappear and \eqref{eq:row} leaves an $O(e^{-c/h})$ remainder.
+\end{proof}
+
+\paragraph{Exact reduction for uniform laws and translations.}
+For uniform laws on intervals of lengths $l_1,l_2>0$, writing the cross-cost in quantile coordinates gives $(X(s)-Y(t))^2=l_1l_2(s-t)^2$ up to a sum of one-variable functions whose integral equals $W_2^2$ (as verified on the diagonal $s=t$). Because relative entropy is invariant under monotone coordinate bijections, $E_{h^2}(\mu,\nu)-W_2^2$ is \emph{identical} to the self-cost of the uniform law on an interval of length $\sqrt{l_1l_2}$, whose entropy equals $\frac12(\Ent(f)+\Ent(g))$. Applying Proposition~\ref{prop:self} three times yields
+\begin{equation}\label{eq:uniform}
+  S_{h^2}-W_2^2=-2C h^3\big(l_1^{-1/2}-l_2^{-1/2}\big)^2+O(h^2e^{-c/h}),
+\end{equation}
+which produces the introductory example for $(l_1,l_2)=(1,4)$. More generally, translating either marginal alters $E_\e$ and $W_2^2$ by the exact same additive constant, so the Sinkhorn bias of any translate pair is identically zero for every $\e>0$.
+
+\section{Unequal marginals: the cost of the skew term}\label{sec:cross}
+
+\subsection{The geometric-mean coordinate}
+For general $C^2$ interval densities, the key difficulty is that the cross-cost $(x-y)^2$ is neither symmetric nor matched to a fixed Euclidean self-cost. To compare $E_{h^2}(\mu,\nu)$ directly against a self-cost, we introduce a common coordinate $z=Z(s)$ defined by
+\[
+  Z(0)=0,\qquad Z'(s)=\sqrt{X'(s)Y'(s)},\qquad L=Z(1).
+\]
+Pulling both marginals back to $[0,L]$ produces the same common density $\rho(z)\dd z=Z_\#\dd s$, with $x=X\circ Z^{-1}$ and $y=Y\circ Z^{-1}$ satisfying
+\begin{equation}\label{eq:coords}
+  x'(z)=e^{p(z)},\qquad y'(z)=e^{-p(z)},\qquad
+  p\circ Z=\tfrac12\log(v/u),\qquad
+  \rho\circ Z=\sqrt{uv}=:w_0.
+\end{equation}
+Both $p$ and $\rho$ belong to $C^2([0,L])$, and the entropy of $\rho$ is the exact average $\Ent(\rho)=\frac12(\Ent(f)+\Ent(g))$.
+
+Why is $Z$ the unique canonical coordinate? Up to a separable sum of one-variable functions, the cross-cost $(x(z)-y(w))^2$ equals the oriented triangle integral
+\begin{equation}\label{eq:D}
+  D(z,w)=2\int_w^z x'(a)\big(y(a)-y(w)\big)\dd a
+        =2\int_w^z\int_w^a e^{p(a)-p(b)}\dd b\dd a.
+\end{equation}
+Indeed, differentiating $(x(z)-y(w))^2-D(z,w)$ with respect to $z$ removes all dependence on $w$. Moreover, $D(z,z)=0$ and $D(z,w)\ge c(z-w)^2$, so the diagonal $z=w$ minimizes $D$ and the omitted separable terms integrate to $W_2^2$. Decomposing $D=D_s+D_a$ into its symmetric part $D_s=(D+D^\top)/2=(x(z)-x(w))(y(z)-y(w))$ and skew-symmetric part $D_a=(D-D^\top)/2$, we replace $e^{p(a)-p(b)}$ in \eqref{eq:D} by $\cosh(p(a)-p(b))$ and $\sinh(p(a)-p(b))$, respectively. Writing $d_0=z-w$ and parametrizing $a=w+\alpha d_0$, $b=w+\beta d_0$ over $0\le\beta\le\alpha\le1$ (where $\iint(\alpha-\beta)=1/6$ and $\iint(\alpha-\beta)^2=1/12$), we obtain the local jets
+\begin{align}
+  D_s&=d_0^2+\tfrac1{12}p'(z)^2 d_0^4+O(|d_0|^5),\notag\\
+  D_a&=\tfrac13p'(z)d_0^3+O(|d_0|^4).\label{eq:jet}
+\end{align}
+Thus, in the coordinate $Z$, the quadratic term of $D$ matches the Euclidean self-cost $d_0^2$ exactly, while the asymmetry first appears as an odd cubic term of order $d_0^3$.
+
+Let $P_h(z,w)=a(z)a(w)K_h(z,w)$ be the exact optimal self-plan of $\rho$, and write $\mathbb E_h$ for expectation with respect to $P_h$. By the relative-entropy identity preceding \eqref{eq:value} and the fact that $\Ent(\rho)=\frac12(\Ent(f)+\Ent(g))$, we have the exact variational representation
+\begin{equation}\label{eq:relative}
+  F_h(\mu,\nu)-F_h(\rho,\rho)
+  =\inf_{Q\in\Pi(\rho,\rho)}
+      \left\{\KL(Q\mid P_h)+\int (U+V)\dd Q\right\},
+\end{equation}
+where we split the perturbation into a symmetric part $U$ and an adjusted skew part $V$:
+\[
+  U=\frac{D_s-d_0^2}{h^2},\qquad
+  V=\frac{D_a}{h^2}-\frac{p(z)-p(w)}2.
+\]
+Subtracting the separable difference $\frac12(p(z)-p(w))$ leaves the integral over every coupling $Q\in\Pi(\rho,\rho)$ unchanged. Its purpose is conceptual and crucial: in the scaled displacement $r=(z-w)/h$, it removes the linear Gaussian component of $r^3/3$, projecting the leading skew perturbation orthogonally onto the third Hermite polynomial $H(r)=r^3/3-r/2$:
+\begin{equation}\label{eq:UV}
+  U=h^2 p'(z)^2 \frac{r^4}{12}+O(h^3|r|^5),\qquad
+  V=h p'(z) H(r)+O(h^2(r^2+r^4)).
+\end{equation}
+Because the even moments of $G$ are $\int r^2G=1/2$, $\int r^4G=3/4$, and $\int r^6G=15/8$, the polynomial $H$ satisfies $\int r H(r)G(r)\dd r=0$ and $\int H(r)^2G(r)\dd r=1/12$.
+
+\subsection{Matching lower and upper bounds via a stream function}
+Testing $Q=P_h$ in \eqref{eq:relative} drops $V$ by antisymmetry and yields $\mathbb E_h U \approx \frac{h^2}{16}\int\rho p'^2$, which is strictly too large whenever $p'\not\equiv0$. The leading unconstrained variation $-V$ lowers the objective by $\frac12\mathbb E_h V^2\approx \frac{h^2}{24}\int\rho p'^2$, reducing the net coefficient from $\frac1{16}$ to $\frac1{48}$. Realizing this variation to the required energy precision requires an admissible perturbation close to $-V$ that preserves \emph{both} marginals identically.
+
+\begin{proposition}\label{prop:skew}
+Under the hypotheses of Theorem~\ref{th:interval},
+\begin{equation}\label{eq:skew}
+  F_h(\mu,\nu)-F_h(\rho,\rho)
+       =\frac{h^2}{48}\int_0^L \rho(z)p'(z)^2\dd z+O(h^3).
+\end{equation}
+\end{proposition}
+\begin{proof}
+We first record a standard localization lemma for expectations under $P_h$: for any bounded measurable function $F$ on $[0,L]$ and any polynomial $R$,
+\begin{equation}\label{eq:replace}
+  \mathbb E_h[F(z)R(r)]
+  =\int_0^L F\rho\dd z\int_{\R}RG\dd r+O_R(h\norm F_\infty).
+\end{equation}
+Indeed, replacing both factors $a(z),a(w)$ by $q=\sqrt\rho$ costs $O(h)$ in $L^1$ by \eqref{eq:a} and Gaussian moments; replacing $q(w)$ by $q(z)$ costs $O(h)$ by Lipschitz continuity; and extending the $r$-integral to $\R$ omits boundary strips of width $h|r|$, costing at most $O(h\int|rR(r)|G(r)\dd r)$.
+
+\emph{Lower bound.} Applying the elementary scalar inequality $t\log t-t+1+tW\ge 1-e^{-W}$ ($t\ge0$) pointwise to $t=\mathrm dQ/\mathrm dP_h$ and $W=U+V$ gives the unconstrained lower bound $\mathbb E_h[1-e^{-W}]$ for \eqref{eq:relative}. Expanding $1-e^{-W}=W-\frac12 W^2+O(|W|^3(1+e^{-W}))$ and noting that $\mathbb E_h V=0$ by skew symmetry, we obtain
+\begin{equation}\label{eq:taylor}
+  \mathbb E_h[1-e^{-W}]=\mathbb E_h[U-\tfrac12 V^2]+O(h^3).
+\end{equation}
+To control the remainder, observe that $U=O(h^2r^4)$ and $|V|\lesssim h(|r|+|r|^3)$, while in $(z,r)$ coordinates both $P_h$ and the tilted density $e^{-W}P_h$ are bounded by $C'e^{-cr^2}$ (in the tilted measure the full cost $D\ge c(z-w)^2$ is restored, up to the bounded factor $e^{(p(z)-p(w))/2}$). Substituting \eqref{eq:UV} and \eqref{eq:replace} into \eqref{eq:taylor} gives the coefficient
+\[
+  \tfrac1{12}\cdot\tfrac34-\tfrac12\cdot\tfrac1{12}
+        =\tfrac1{48}
+\]
+multiplying $h^2\int_0^L\rho(z)p'(z)^2\dd z$.
+
+\emph{Construction of an admissible variation.} To construct a coupling $(1+\xi)P_h\in\Pi(\rho,\rho)$ with $\xi\approx -V$, we observe that $H(r)G(r)=\psi''(r)$ for the exact odd primitive $\psi(r)=rG(r)/12$. Because taking a mixed partial derivative $\partial_z\partial_w$ of a compactly supported potential automatically annihilates both row and column integrals, we define a smoothed stream function as follows. Let $k(z)=\rho(z)p'(z)\in C^1([0,L])$, choose a smooth even cutoff $\chi:\R\to[0,1]$ equal to $1$ on $[-1,1]$ and $0$ outside $[-2,2]$, and set $\psi_h(r)=\psi(r)\chi(h^{1/8}r)$. Let $\eta_h:[0,L]\to[0,1]$ be a smooth cutoff vanishing within distance $h$ of $\{0,L\}$, equal to $1$ at distance at least $2h$, with $|\eta_h'|\lesssim h^{-1}$. Define
+\begin{align}
+  A_h(z,w)&=\eta_h(z)\eta_h(w)\frac{k(z)+k(w)}2,\notag\\
+  B_h(z,w)&=\partial_z\partial_w\big[h^2 A_h(z,w)\psi_h((z-w)/h)\big],
+  \qquad \xi=B_h/P_h.\label{eq:stream}
+\end{align}
+By construction, $B_h$ is antisymmetric and its row and column integrals vanish identically by the fundamental theorem of calculus; using the additive average $(k(z)+k(w))/2$ ensures that $\partial_z\partial_w A_h$ requires only $k\in C^1$. Expanding the mixed derivative gives
+\begin{equation}\label{eq:mix}
+  B_h=-A_h\psi_h''+
+  h(\partial_w A_h-\partial_z A_h)\psi_h'+h^2(\partial_z\partial_w A_h)\psi_h.
+\end{equation}
+On the support of $\psi_h$, the ratios $\psi_h^{(j)}/G$ ($j=0,1,2$) are bounded by $O(1+|r|^3)$. Using the uniform bounds on $a$ and the cutoffs, we deduce that
+\[
+  |\xi|\lesssim h(1+|r|^3)\mathbf1_{\{|r|\le 2h^{-1/8}\}}=o(1)
+  \qquad\text{uniformly},
+\]
+so $(1+\xi)P_h$ is a valid probability coupling in $\Pi(\rho,\rho)$ for all sufficiently small $h$.
+
+We next show that $\xi$ matches $-V$ to the required precision:
+\begin{equation}\label{eq:match}
+  \mathbb E_h[(\xi+V)^2]=O(h^3).
+\end{equation}
+Indeed, the boundary strips where $\min(\delta(z),\delta(w))\le 2h$ contribute $O(h^3)$ by integrating $O(h^2(1+|r|^6))$ against the Gaussian majorant over strips of width $2h$, while the tail region $|r|\ge h^{-1/8}$ contributes less than any power of $h$. On the remaining interior region, both cutoffs equal $1$ and \eqref{eq:mix} reduces to
+\[
+  \xi=-h\frac{k(z)+k(w)}{2a(z)a(w)} H(r)+O(h^2(1+|r|^3)).
+\]
+The prefactor differs from $p'(z)=k(z)/q(z)^2$ by at most $C'(|z-w|+|a(z)-q(z)|+|a(w)-q(w)|)$. By \eqref{eq:a}, uniform boundedness, and Gaussian moments, the squared errors involving $a-q$ (even weighted by $1+|r|^6$) integrate to $O(h)$, which combined with \eqref{eq:UV} proves \eqref{eq:match}.
+
+\emph{Upper bound.} Testing $Q=(1+\xi)P_h$ in \eqref{eq:relative}, expanding $(1+\xi)\log(1+\xi)=\xi+\frac12\xi^2+O(|\xi|^3)$, and noting that $\mathbb E_h\xi=0$ (by antisymmetry) and $\mathbb E_h|\xi|^3=O(h^3)$, we obtain
+\[
+  \mathbb E_h[U+\xi V+\tfrac12\xi^2]+O(h^3)
+   =\mathbb E_h[U-\tfrac12 V^2]+\tfrac12\mathbb E_h[(\xi+V)^2]+O(h^3).
+\]
+By \eqref{eq:match}, this upper bound matches the lower bound \eqref{eq:taylor} up to $O(h^3)$, completing the proof.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:interval}]
+Apply Proposition~\ref{prop:self} to each of $f$, $g$, and $\rho$, and combine with Proposition~\ref{prop:skew} in $S_{h^2}-W_2^2=h^2(F_h(\mu,\nu)-\frac12 F_h(\mu,\mu)-\frac12 F_h(\nu,\nu))$. At each endpoint $e\in\{0,1\}$, the leading coefficient involves $2w_0-u-v=-(\sqrt u-\sqrt v)^2$, yielding $-CA\e^{3/2}$. For the endpoint-derivative term, changing from physical to quantile coordinates gives $\di\rho=w_0\di w_0$ (and similarly for $f,g$), so the $C_1$ term combines into
+\[
+  2w_0\di w_0-u\di u-v\di v=-(u-v)\di(u-v).
+\]
+Finally, multiplying the bulk integrand of $F_h(\mu,\nu)$ by $16$ and writing it in quantile coordinates gives
+\[
+  w_0'^2+\frac{w_0^2}3\left(\frac{v'/v-u'/u}2\right)^2
+  =\frac v{3u}u'^2+\frac u{3v}v'^2+\frac{u'v'}3.
+\]
+Subtracting $\frac12 u'^2+\frac12 v'^2$ from the two self-costs produces \eqref{eq:main}--\eqref{eq:B}.
+\end{proof}
+
+\section{Higher dimensions: the surface law and affine curvature}\label{sec:surface}
+
+We now prove Theorem~\ref{th:surface} directly in the source coordinates on $\Omega$, and then establish the complete second-order curvature expansion for affine transport (Proposition~\ref{prop:curvature}). Throughout this section, volume integrals are taken over $\Omega$ unless otherwise indicated.
+
+\subsection{Pullback and symmetrization}
+Pulling the target measure $\nu$ back to $\Omega$ along $T=\nabla\Phi$ gives two identical marginals $f$ on $\Omega$, while the squared distance $|x-T(y)|^2$ differs by a separable function from the Bregman-type transport gap
+\[
+  D(x,y)=2\big\{\Phi(x)-\Phi(y)-T(y)\cdot(x-y)\big\}.
+\]
+Since $\Omega$ is convex and $\lambda I_d\le DT\le L I_d$, integrating along the chord joining $y$ to $x$ shows that $D(x,x)=0$ and $\lambda|x-y|^2\le D(x,y)\le L|x-y|^2$. Thus the diagonal minimizes the unregularized cost, and the omitted separable terms integrate to $W_2^2(\mu,\nu)$.
+
+Decompose $D=D_s+D_a$ into its symmetric and skew-symmetric parts, where
+\[
+  D_s(x,y)=(x-y)\cdot\big(T(x)-T(y)\big),\qquad D_a=D-D_s,
+\]
+and define the symmetric kernel $K(x,y)=(h\sqrt\pi)^{-d}e^{-D_s(x,y)/h^2}$. Because $DT$ is Lipschitz on $\overline\Omega$, Taylor expansion along the chord gives $|D_a(x,y)|\lesssim |x-y|^3$. Let $a$ solve $a\,Ka=f$ (Lemma~\ref{lem:scaling}), and set $P(x,y)=a(x)K(x,y)a(y)$. As in \eqref{eq:relative}, the difference between the entropic minima for $D$ and $D_s$, divided by $h^2$, is bounded above by $0$ (testing $P$) and below by $\int(1-e^{-D_a/h^2})\dd P$ (by the scalar entropy inequality). Since $D_a$ is skew-symmetric, the linear term integrates to zero, and the remainder is bounded in absolute value by
+\[
+  C'\iint_{\Omega^2}\frac{|x-y|^6}{h^4}\big(1+e^{-D_a/h^2}\big)\dd P=O(h^2),
+\]
+using the uniform Gaussian upper bounds for both $D_s$ and $D$. Notably, this $O(h^2)$ symmetrization does not require global positive semidefiniteness of the variable-coefficient kernel $K$.
+
+Write $M(x)=DT(x)$ on $\overline\Omega$ and $q(x)=\sqrt{f(x)}\,(\det M(x))^{1/4}$. Because $g(T(x))\det M(x)=f(x)$, we have $\Ent(g)=\Ent(f)-\int f\log\det M$. Combining \eqref{eq:value} and \eqref{eq:center} therefore gives
+\begin{equation}\label{eq:highF}
+  F_h(\mu,\nu)=2\int_\Omega f\log(a/q)\dd x+O(h^2).
+\end{equation}
+
+\subsection{Freezing the normal boundary scale}
+Near a boundary point $p\in\partial\Omega$, the symmetric cost $D_s(x,y)$ behaves locally like $(x-y)\cdot M(p)(x-y)$. Under the Gaussian density $G_p(r)=\pi^{-d/2}(\det M(p))^{1/2}e^{-r\cdot M(p)r}$, the one-dimensional marginal in the outward normal direction $n(p)$ is a Gaussian of scale
+\[
+  \sigma(p)=\sqrt{n(p)\cdot M(p)^{-1}n(p)},\qquad p\in\partial\Omega,
+\]
+which is uniformly bounded above and away from zero by ellipticity. Let $\delta(x)=\operatorname{dist}(x,\partial\Omega)$ and let $\pi(x)$ denote the nearest point on $\partial\Omega$ in a fixed tubular neighborhood. Choose $\tau>0$ small enough that the signed distance is $C^2$ in the $4\tau$-tube, pick a continuous cutoff $\chi:[0,\infty)\to[0,1]$ equal to $1$ on $[0,2\tau]$ and $0$ beyond $3\tau$, and define the trial scaling
+\[
+  M_h(x)=1+\chi(\delta(x))
+  \left[m\!\left(\frac{\delta(x)}{h\sigma(\pi(x))}\right)-1\right],
+  \qquad b_h=qM_h,
+\]
+with $M_h=1$ outside the $3\tau$-tube.
+
+\begin{lemma}\label{lem:freeze}
+Under the hypotheses of Theorem~\ref{th:surface}, the trial scaling $b_h=qM_h$ satisfies
+\[
+  \|b_h K b_h-f\|_\infty=O(h),\qquad
+  \left|\int_\Omega(b_h K b_h-f)\dd x\right|=O(h^2).
+\]
+\end{lemma}
+\begin{proof}
+Set $r=(y-x)/h$, $s=\delta(x)/h$, and $G_x(r)=\pi^{-d/2}(\det M(x))^{1/2}e^{-r\cdot M(x)r}$. Consider first the frozen-coefficient row integral
+\[
+  I(x)=M_h(x)\int_{x+hr\in\Omega} G_x(r) M_h(x+hr)\dd r.
+\]
+We claim that $I(x)=1+O(he^{-cs})$. For $\delta(x)\ge\tau$, splitting the integral at $|r|=s/2$ yields $I(x)=1+O(e^{-c'/h})$. When $\delta(x)<\tau$, put $p=\pi(x)$ so that $x=p-hs\,n(p)$. Replacing $G_x$ by $G_p$ costs $O(he^{-cs})$: their difference integrates to zero on $\R^d$ and is pointwise bounded by $C'hs(1+|r|^2)e^{-c'|r|^2}$, so subtracting $1$ from $\mathbf1_\Omega(x+hr)M_h(x)M_h(x+hr)$ and splitting at $|r|=s/2$ yields the exponential decay via \eqref{eq:decay}. On the tangent half-space $\{r:n(p)\cdot r\le s\}$, substituting $M(p)^{1/2}r$ shows that $n(p)\cdot r$ under $G_p$ has density $G(\cdot/\sigma(p))/\sigma(p)$, and hence the half-line equation \eqref{eq:half} gives the exact identity
+\begin{equation}\label{eq:flat}
+  m(s/\sigma(p))\int_{n(p)\cdot r\le s}
+  G_p(r)\,m\!\left(\frac{s-n(p)\cdot r}{\sigma(p)}\right)\dd r=1.
+\end{equation}
+
+To compare $I(x)$ with \eqref{eq:flat}, restrict to $h|r|\le\tau$ at a cost of $O(e^{-c/h^2})$, choosing $\tau$ small enough that local $C^2$ boundary charts cover balls of radius $2\tau$. In orthonormal coordinates $r=(r',r_n)$ with last axis $n(p)$, the indicator functions of $\Omega$ and the tangent half-space can disagree only in the curved strip $|r_n-s|\le C'h|r'|^2$; since the ball $B_{\delta(x)}(x)$ lies inside both regions, every point of disagreement satisfies $|r|\ge s$, so its Gaussian mass is at most
+\[
+  C'h e^{-cs^2}\int_{\R^{d-1}}|r'|^2 e^{-c|r'|^2}\dd r'=O(he^{-cs^2}).
+\]
+On the common interior, the $C^2$ expansion of the signed distance at $x$ (where $\nabla\delta=-n(p)$) and the Lipschitz continuity of $\sigma\circ\pi$ give
+\[
+  \left|\frac{\delta(x+hr)}{h\sigma(\pi(x+hr))}
+        -\frac{s-r_n}{\sigma(p)}\right|
+  \le C'h(|r|^2+s|r|).
+\]
+For $|r|\le s/2$, both rescaled arguments are at least $cs$, so \eqref{eq:decay} supplies a factor $O(e^{-cs})$ in the difference of profile values; for $|r|>s/2$, the global bound on $m'$ and the Gaussian tail yield the same integrated order $O(he^{-c's})$. This establishes $I(x)=1+O(he^{-cs})$.
+
+To pass from frozen to variable coefficients, set $z=hr$, $\Omega_z=\Omega\cap(\Omega-z)$, and $\overline M=\int_0^1 M(x+\theta z)\dd\theta$. Omitting the common factor $\pi^{-d/2}$ and the boundary profiles, the unfrozen integrand in $(x,r)$ variables is $q(x)q(x+z)e^{-r\cdot\overline M r}$. Freezing $q$ and $\overline M$ at $x$ incurs a pointwise error of $O(h(1+|r|^3)e^{-c|r|^2})$ by Lipschitz continuity and uniform ellipticity, which combined with the frozen row estimate yields $\|b_h K b_h-f\|_\infty=O(h)$.
+
+For the sharper $O(h^2)$ integral bound, we average the frozen integrands at $x$ and $x+z$, which have identical double integrals by symmetry under exchanging the two endpoints. Dropping the profile factor $M_h(x)M_h(x+z)$ from the difference between unfrozen and averaged-frozen integrands costs $O(h^2)$ because $\int_\Omega|M_h-1|=O(h)$. Expanding in the \emph{values} of $q$ and $M$ cancels the linear increment in $q$ and leaves
+\begin{align}
+  &q(x)q(x+z)e^{-r\cdot\overline M r}
+  -\tfrac12\big(q(x)^2 e^{-r\cdot M(x)r}+q(x+z)^2 e^{-r\cdot M(x+z)r}\big)\notag\\
+  &\qquad = -q(x)^2 e^{-r\cdot M(x)r}\,
+  r\cdot\left(\overline M-\tfrac12\big(M(x)+M(x+z)\big)\right)r
+  +O\big(h^2(1+|r|^6)e^{-c|r|^2}\big).\label{eq:frozen}
+\end{align}
+To show that the remaining linear matrix increment integrates to $O(h^2)$ using only Lipschitz regularity of $M$ (without requiring $C^2$ regularity of $M$), set $a_r(x)=q(x)^2e^{-r\cdot M(x)r}$ at fixed $r$, whose bound and Lipschitz constant are both $O((1+|r|^2)e^{-c|r|^2})$. Pairing opposite chords $\theta$ and $1-\theta$ and translating the second term yields
+\begin{align*}
+  &\int_{\Omega_z}a_r(x)
+  \big[M(x+\theta z)-M(x)+M(x+(1-\theta)z)-M(x+z)\big]\dd x\\
+  &\quad=\int_{\R^d}\big[w(x)-w(x-(1-\theta)z)\big]
+         \big[M(x+\theta z)-M(x)\big]\dd x,
+\end{align*}
+where $w=\mathbf1_{\Omega_z}a_r$ and the integrand vanishes outside the union of the two supports (so all matrix evaluations stay on source chords inside the convex domain $\Omega$). The $L^1$ norm of $w(\cdot)-w(\cdot-(1-\theta)z)$ is $O(|z|(1+|r|^2)e^{-c|r|^2})$—using Lipschitz continuity on the overlap and the uniform indicator estimate $|(\Omega_z+v)\triangle\Omega_z|\le 2|(\Omega+v)\triangle\Omega|=O(|v|)$ from the boundary collar—while $|M(x+\theta z)-M(x)|=O(|z|)$. Averaging over $\theta\in[0,1]$ and integrating against $r$ therefore bounds the integral of the linear term in \eqref{eq:frozen} by $O(h^2)$. Finally, $\int_\Omega f(I-1)\dd x=O(h^2)$ by the frozen row estimate and tubular coordinates. The same argument applies to any self-cost on a bounded $C^2$ domain (convex or not), since $M=I_d$ makes the chord term vanish identically.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:surface}]
+Although the variable-coefficient kernel $K$ need not be globally positive semidefinite, we can still extract an $O(h^2)$ quadratic bound for the dual gain by exploiting the lower Gaussian bound in \eqref{eq:gaussian}. Put $l=\log(a/b_h)$ and differentiate the dual functional $\mathcal D$ along the segment $\log b_h+tl$ ($0\le t\le1$). Because all intermediate scalings are uniformly bounded away from zero, the negative second derivative dominates
+\[
+  c'\iint_{\Omega^2}h^{-d}e^{-L|x-y|^2/h^2}\big(l(x)+l(y)\big)^2\dd x\dd y
+  \ge c''\norm l_2^2,
+\]
+where the cross term $2l(x)l(y)$ is nonnegative by positive semidefiniteness of the isotropic Gaussian kernel and the diagonal terms use the uniform lower volume bound $| \Omega\cap B_h(x)|\ge c'''h^d$. Meanwhile, the initial derivative at $t=0$ is bounded by $2\|b_h K b_h-f\|_2\|l\|_2$. Optimizing this concave quadratic bound gives $\mathcal D(\log a)-\mathcal D(\log b_h)=O(\|b_h K b_h-f\|_2^2)=O(h^2)$ by Lemma~\ref{lem:freeze}. Since the integrated defect $\int_\Omega(f-b_h K b_h)$ is also $O(h^2)$, \eqref{eq:highF} yields
+\begin{equation}\label{eq:crosssurface}
+  F_h(\mu,\nu)=2\int_\Omega f\log M_h\dd x+O(h^2)
+             =2Ch\int_{\partial\Omega}f\sigma\dd S+O(h^2),
+\end{equation}
+using normal coordinates $x=p-t\,n(p)$ (with Jacobian $1+O(t)$) and $\int_0^\infty s|\log m(s)|\dd s<\infty$.
+
+For each self-cost, $\sigma\equiv1$. On the target boundary $\partial\Lambda=T(\partial\Omega)$, the tangential Jacobian of $T$ equals $\det M\,|M^{-1}n|$ by the cofactor formula and symmetry of $M$, whence $\int_{\partial\Lambda}g\dd S=\int_{\partial\Omega}f|M^{-1}n|\dd S$. Subtracting the average of the two self-costs from \eqref{eq:crosssurface} and multiplying by $h^2$ yields \eqref{eq:surface}, with the nonnegativity and vanishing criterion established in Section~\ref{sec:main}.
+\end{proof}
+
+\subsection{The second-order curvature coefficient for affine transport}
+We now specialize to affine transport $T(x)=Mx+b$, where $M$ is symmetric positive definite and $b\in\R^d$ is constant, which allows us to drop convexity of the domain and push the expansion to order $\e^2$. Let $U\subset\R^d$ ($d\ge2$) be a bounded domain with $C^3$ boundary, and let $\mu=f\,\mathrm dx$ on $U$, where $f$ is a probability density with a strictly positive minimum on $\overline U$ admitting a $C^2$ extension to an open neighborhood of $\overline U$ (extended by zero as a measure outside $U$). Write $H=\operatorname{tr}(Dn|_{T\partial U})$ for the sum of the principal curvatures (positive on a sphere), $\di f=-n\cdot\nabla f$, and define
+\begin{align*}
+  P(U,f)&=\int_{\partial U} f\dd S,\qquad
+  J(U,f)=\int_{\partial U} H f\dd S,\\
+  B(U,f)&=\frac1{16}\int_U\frac{|\nabla f|^2}{f}\dd x+
+   2C_1\int_{\partial U}\di f\dd S+(\tfrac18-2C_1)J(U,f).
+\end{align*}
+For any symmetric positive definite matrix $A$, denote the pushed-forward density by $f_A(Ax)=f(x)/\det A$, and define the affine difference operator
+\[
+  \Delta_M Q=Q(M^{1/2}U,f_{M^{1/2}})-\tfrac12 Q(U,f)-\tfrac12 Q(MU,f_M).
+\]
+Notice the two competing mechanisms by which mean curvature $H$ enters $B(U,f)$: the tubular volume Jacobian $1-Hhs$ lowers the logarithmic integral by $-2C_1 J(U,f)$, while the quadratic bending of the boundary graph inside the row integral raises the mass defect by $+\frac18 J(U,f)$.
+
+\begin{proposition}\label{prop:curvature}
+Write $F_h[U,f]=F_h(\mu,\mu)$. Under the $C^3$ domain and $C^2$-extendable density assumptions above,
+\begin{equation}\label{eq:curvature}
+  F_h[U,f]=2ChP(U,f)+h^2B(U,f)+O(h^3).
+\end{equation}
+For $\nu=(M\,\cdot+b)_\#\mu$ with $M$ symmetric positive definite and $b\in\R^d$,
+\[
+  S_{h^2}-W_2^2=2Ch^3\Delta_M P+h^4\Delta_M B+O(h^5).
+\]
+For uniform laws (suppressing the density), $P(U)=|\partial U|/|U|$, $J(U)=|U|^{-1}\int_{\partial U}H\dd S$, and $B(U)=(\frac18-2C_1)J(U)$. In particular, for uniform planar laws ($d=2$) with $\det M=1$, the second-order coefficient vanishes identically: $\Delta_M B=0$.
+\end{proposition}
+\begin{proof}
+\emph{Curvature in the row integral.} Let $K(x,y)=(h\sqrt\pi)^{-d}e^{-|x-y|^2/h^2}$, $\delta(x)=\operatorname{dist}(x,\partial U)$, $v(x)=m(\delta(x)/h)$, and $\ell=\log m$. Outside a fixed narrow collar of $\partial U$, \eqref{eq:decay} and the Gaussian tail give $vKv=1+O(e^{-c/h})$. Inside the collar, write $x=p-hs\,n(p)$ with $p\in\partial U$; we claim that
+\begin{equation}\label{eq:curved-row}
+  v(x)(Kv)(x)=1+\tfrac h4 H(p)\ell'(s)+O(h^2e^{-cs}).
+\end{equation}
+
+To see \eqref{eq:curved-row}, parametrize $y=x+h(t+zn(p))$ with $t\in T_p\partial U$, write $r=(t,z)$, and let $b_p(t)=\frac12 t\cdot Dn(p)\,t$ be the quadratic boundary-graph term at $p$. By compactness and $C^3$ regularity of the signed distance $\delta_{\mathrm s}$ in a tubular neighborhood (where the normal row and column of $D^2\delta_{\mathrm s}(p)$ vanish and its tangential block is $-Dn(p)|_{T_p\partial U}$), for small $h|r|$ and $hs$ we have the uniform expansions
+\begin{align*}
+  y\in U&\ \Longleftrightarrow\
+  z<s-hb_p(t)+E_p(h,t),\qquad |E_p(h,t)|\lesssim h^2|t|^3,\\
+  \delta_{\mathrm s}(y)/h&=s-z-hb_p(t)+O\big(h^2(s+|r|)^3\big).
+\end{align*}
+Set $a=s-z-hb_p(t)$. In the Gaussian integral for $(Kv)(x)$, replacing $\mathbf1_U(y)v(y)$ by $\mathbf1_{\{a\ge0\}}m(a)$ incurs an integrated error of $O(h^2e^{-cs})$: on $|r|\le s/2$ both rescaled distances are at least $s/4$ (in a sufficiently narrow collar) so \eqref{eq:decay} controls $m'$; on $|r|>s/2$ the Gaussian absorbs the polynomial distance error; the symmetric difference of indicators lies in $|r|>s/2$ with $z$-width $O(h^2|t|^3)$; and large $h|r|$ contributes $O(e^{-c'/h^2})$.
+
+Define $A(u)=\int_0^\infty G(u-w)m(w)\dd w$ for $u\in\R$. Integrating the replacement in $z$ first yields $A(s-hb_p(t))$. For $u\ge0$, $A(u)=1/m(u)$ and $|A''(u)|\lesssim e^{-cu}$ (writing $m=1+(m-1)$ and using \eqref{eq:decay}), while $A''$ is globally bounded on $\R$. Expanding $A(s-hb_p(t))$ to second order at $s$—again splitting at $|t|=s/2$—and using that the tangential Gaussian has covariance $I_{d-1}/2$ (so $\int b_p(t)\dd\gamma_{d-1}=\frac14 H(p)$) gives
+\[
+  (Kv)(x)=A(s)-\tfrac h4 H(p)A'(s)+O(h^2e^{-cs}).
+\]
+Multiplying by $m(s)$ and noting $m(s)A'(s)=-\ell'(s)$ proves \eqref{eq:curved-row}.
+
+\emph{Trial value for varying density.} Put $q=\sqrt f$ and $J_h(x,y)=v(x)K(x,y)v(y)$. Uniformly in $x\in U$, the moments of $r=(y-x)/h$ up to degree $2$ under $J_h(x,y)\dd y$ differ from those of the full Gaussian of covariance $I_d/2$ by $O(e^{-c\delta(x)/h})$ (split at $|r|=\delta(x)/(2h)$), while higher absolute moments are uniformly bounded. Because $q$ extends $C^2$ to a neighborhood of $\overline U$, its quadratic Taylor remainder is uniform on close pairs, and boundedness covers separated pairs; hence
+\[
+  (qv)K(qv)-f
+  =f(vKv-1)+q(x)\int_U J_h(x,y)\big(q(y)-q(x)\big)\dd y
+  =O\big(h^2+h e^{-c\delta(x)/h}\big).
+\]
+Thus $\norm{R_{qv}}_2^2=O(h^3)$. Since $K$ is positive semidefinite, Lemma~\ref{lem:trial} yields
+\begin{align*}
+  F_h[U,f]
+  &=2\int_U f\log v\dd x+\int_U f(1-vKv)\dd x\\
+  &\qquad+\tfrac12\iint_{U^2} J_h(x,y)\big(q(x)-q(y)\big)^2\dd x\dd y+O(h^3).
+\end{align*}
+By the moment estimate and Taylor expansion, the double integral, including its prefactor $1/2$, equals $\frac{h^2}4\int_U|\nabla q|^2\dd x+O(h^3)=\frac{h^2}{16}\int_U(|\nabla f|^2/f)\dd x+O(h^3)$. In tubular coordinates $x=p-hs\,n(p)$, the volume element expands as
+\[
+  f(x)\dd x=h\Big[f(p)+hs\big(\di f(p)-H(p)f(p)\big)+O(h^2s^2)\Big]\dd s\dd S(p),
+\]
+so the logarithmic integral contributes $2ChP(U,f)+2C_1h^2\int_{\partial U}(\di f-Hf)\dd S+O(h^3)$. Meanwhile, substituting \eqref{eq:curved-row} into $\int_U f(1-vKv)\dd x$ and integrating $-\ell'(s)$ over $s\in[0,\infty)$ gives $\frac{h^2}4 J(U,f)\ell(0)+O(h^3)=\frac{h^2}8 J(U,f)+O(h^3)$ since $\ell(0)=1/2$. Summing the three contributions proves \eqref{eq:curvature}.
+
+\emph{Affine subtraction.} Because $|x-My-b|^2-|M^{1/2}(x-y)|^2$ is separable and $|M^{1/2}(x-y)|^2\ge0$ vanishes on the diagonal, the diagonal is an optimal unregularized coupling on any domain $U$. Changing both variables by $M^{1/2}$ preserves relative entropy and satisfies $\Ent(f_{M^{1/2}})=\frac12(\Ent(f)+\Ent(f_M))$ (since $\Ent(f_A)=\Ent(f)-\log\det A$), giving the exact identity $F_h(\mu,\nu)=F_h[M^{1/2}U,f_{M^{1/2}}]$. Subtraction immediately yields the affine expansion. Finally, for $d=2$, orienting each component of $\partial U$ by rotating the outward normal by $+\pi/2$ identifies $H$ with the arc-length derivative of the normal angle, so $\int_{\partial U}H\dd S$ is $2\pi$ times the sum of turning numbers of the boundary components. Since these integer winding numbers are invariant along the continuous deformation $U\mapsto((1-t)I_2+tM)U$ ($0\le t\le1$) and likewise for $M^{1/2}$, and $\det M=1$ preserves area, $\Delta_M J=0$ and hence $\Delta_M B=0$ even for multiply connected planar domains.
+\end{proof}
+
+\section{Cancellation, the third-order coefficient, and extrapolation}\label{sec:sign}
+
+\begin{corollary}\label{cor:sign}
+Even when all four endpoint densities equal $1$, the bias $S_\e-W_2^2$ can have either strict sign for all sufficiently small $\e$. Moreover, there exist non-translate smooth pairs for which $S_\e-W_2^2=O(\e^{5/2})$.
+\end{corollary}
+\begin{proof}
+Take $X(s)=s$ and define $Y$ by $Y(0)=0$ and $Y'(s)=k(s)^{-2}$, where $k(s)=1-4as(1-s)$ with $0<a<1$. Then $u\equiv1$ and $v=k^2$ both equal $1$ at $s=0,1$, and \eqref{eq:B} evaluates to
+\begin{equation}\label{eq:sign}
+  B=\tfrac1{16}\int_0^1(\tfrac43-2k^2)k'^2\dd s
+   =\frac{a^2}3\left(-\frac23+\frac{8a}5-\frac{16a^2}{35}\right),
+\end{equation}
+as seen by substituting $t=2s-1$ ($k=1-a+at^2$, $k'=4at$). Evaluating at $a=1/4$ and $a=3/4$ gives $B=-31/5040<0$ and $B=29/560>0$, respectively. At the unique intermediate root $a_*=(21-\sqrt{231})/12\in(0,1)$, both the $\e^{3/2}$ and $\e^2$ coefficients vanish even though $Y'$ is nonconstant.
+\end{proof}
+
+\subsection{The third coefficient and resolution of the double zero}\label{sec:fifth}
+We now resolve the behavior at $a=a_*$ by extracting the complete $\e^{5/2}$ coefficient under the same $C^2$ positive-density hypotheses as Theorem~\ref{th:interval}. Conceptually, whereas the $O(h^3)$ and $O(h^4)$ terms in $S_{h^2}-W_2^2$ required only the leading boundary profile $M_h$ and bulk skew variation, at order $O(h^5)$ both the $O(h^3)$ dual gain in the self-cost and the $O(h^3)$ constrained skew energy localize in boundary strips of width $h$ and reduce to two decoupled half-line Hilbert-space variational problems.
+
+Throughout this subsection, derivatives inside endpoint sums in physical coordinates refer to the indicated density's own interval. For each such density $a_0$, define
+\[
+  \mathcal T(a_0)=\sum_{\mathrm{ends}}
+  \left[C_2 a_0''+D\big((\sqrt{a_0})'\big)^2\right],
+  \qquad C_2=\int_0^\infty s^2\log m(s)\dd s,
+\]
+and recall $\rho$ and $p$ from \eqref{eq:coords}. The constants $D$ and $E$ defined below are local to this subsection.
+
+\begin{theorem}[Third-order interval coefficient]\label{th:fifth}
+Under the hypotheses of Theorem~\ref{th:interval}, the remainder in \eqref{eq:main} refines to $h^5 T_5+o(h^5)$, where
+\begin{equation}\label{eq:third}
+  T_5=\mathcal T(\rho)-\tfrac12\mathcal T(f)-\tfrac12\mathcal T(g)
+                 +E\sum_{\mathrm{ends}}\rho(p')^2.
+\end{equation}
+Whenever the endpoint traces match ($u(e)=v(e)$ for $e\in\{0,1\}$), this simplifies to
+\begin{equation}\label{eq:matched}
+  T_5=\mathcal K\sum_{e\in\{0,1\}} u(e)\big(u'(e)-v'(e)\big)^2,\qquad
+  \mathcal K=-C_2/2-D/16+E/4<-10^{-3}.
+\end{equation}
+In particular, at the double-vanishing root $a_*=(21-\sqrt{231})/12$ of Corollary~\ref{cor:sign},
+\[
+  S_\e-W_2^2=128a_*^2\mathcal K\,\e^{5/2}+o(\e^{5/2}),
+\]
+which is strictly negative for all sufficiently small $\e$. Only the strict inequality $\mathcal K<-10^{-3}$ relies on the rational certificates of Appendix~\ref{sec:cert}--\ref{sec:sign-cert}.
+\end{theorem}
+
+\paragraph{Two half-line variational problems.}
+Let $P(s,t)=m(s)G(s-t)m(t)$ denote both the half-line kernel and its integral operator on $L^2(\R_+)$, and set $\ell=\log m$. By Gaussian positive semidefiniteness and unit marginals, $0\le P\le I$ as a bounded self-adjoint operator on $L^2(\R_+)$. Write $r=s-t$ and define
+\[
+  j(s)=\int_0^\infty rP(s,t)\dd t=\frac{\ell'(s)}{2},\qquad
+  R(r)=\frac{r^4}{12}-\frac{H(r)^2}{2},\qquad H(r)=\frac{r^3}{3}-\frac{r}{2}.
+\]
+For any even polynomial $U$, define its half-line moment defect by
+\[
+  J_U=\int_0^\infty\left[\int_0^\infty U(s-t)P(s,t)\dd t
+                   -\int_\R U(r)G(r)\dd r\right]\dd s,\qquad J_2=J_{r^2}.
+\]
+The integrand decays exponentially in $s$ by the split in \eqref{eq:moment-bound}. In fact $J_2=-C$: by symmetry, \eqref{eq:virial}, $\int_0^\infty(s-t)G(s-t)\dd t=-G(s)/2$, and exponential decay (which justifies exchanging the weighted integrals),
+\[
+  \iint_{\R_+^2}(s-t)^2(P-G)\dd s\dd t
+  =\int_0^\infty s\big(\ell'(s)+G(s)\big)\dd s
+  =-C+\frac{1}{2\sqrt\pi},
+\]
+while the missing part of the full second moment integrates to $\int_0^\infty r^3G(r)\dd r=1/(2\sqrt\pi)$. For the symmetric self-cost problem, define
+\[
+  D_+=\langle j,(I+P)^{-1}j\rangle,\qquad D=\frac{J_2}{2}+D_+.
+\]
+
+For the skew problem, work in the Hilbert space $L^2_{\mathrm{anti}}(P)$ of antisymmetric functions on $\R_+^2$ with norm $\|F\|_P^2=\iint_{\R_+^2}F^2P$. Write $(\nabla l)(s,t)=l(s)-l(t)$, and let $\mathcal V\subset L^2_{\mathrm{anti}}(P)$ be the closed span of gradients $\nabla l$ of bounded compactly supported functions $l$ on $\R_+$. Because $H(s-t)$ itself does not belong to $L^2(P)$ on the whole quadrant, we subtract an antisymmetric reference flux $B_0$ that has zero row integrals, is absolutely integrable on strips where one variable is bounded, and satisfies $H-B_0/P\in L^2(P)$. Set
+\begin{equation}\label{eq:projection}
+  D_-=\tfrac12\big\|\operatorname{proj}_{\mathcal V}(H-B_0/P)\big\|_P^2,\qquad
+  E=J_R+D_-.
+\end{equation}
+The zero-margin property of $B_0$ ensures that $\operatorname{proj}_{\mathcal V}(H-B_0/P)$ is independent of the choice of reference flux. A concrete reference compatible with \eqref{eq:stream} is obtained by fixing a smooth cutoff $\eta:\R_+\to[0,1]$ equal to $0$ on $[0,1]$ and $1$ on $[2,\infty)$, and setting
+\[
+  B_0(s,t)=-\partial_s\partial_t\big\{\eta(s)\eta(t)\psi(s-t)\big\},
+  \qquad \psi(r)=rG(r)/12.
+\]
+Both row and column integrals vanish by the fundamental theorem of calculus. On $\{s,t\ge2\}$ we have $B_0=HG$, so \eqref{eq:decay} yields $H-B_0/P\in L^2(P)$ there, while Gaussian decay in $s-t$ controls the boundary strips.
+
+\paragraph{Density of zero-margin fluxes.}
+Let $\mathcal W\subset L^2_{\mathrm{anti}}(P)$ consist of ratios $B/P$ where $B$ is bounded, compactly supported, antisymmetric, and has zero row integrals almost everywhere. We claim that $\overline{\mathcal W}=\mathcal V^\perp$. The inclusion $\mathcal W\subset\mathcal V^\perp$ is immediate by integration. Conversely, suppose $F\in L^2_{\mathrm{anti}}(P)$ satisfies $F\perp\mathcal W$. Testing on each square $[0,N]^2$ against $B(s,t)=a(s)b(t)-b(s)a(t)$ for bounded mean-zero functions $a,b$ on $[0,N]$ (extended by zero) shows that after subtracting its row and column means on $[0,N]^2$, $F$ is orthogonal to all products of mean-zero functions and hence vanishes; thus $F(s,t)=l_N(s)-l_N(t)$ on $[0,N]^2$. Matching additive constants across nested squares yields $F=\nabla l$ for a locally square-integrable $l$ on $\R_+$. Truncating $l$ in amplitude converges to $F$ in $L^2(P)$ by domination by $|F|$. For bounded $l$, multiplying by a cutoff equal to $1$ on $[0,N]$ and $0$ beyond $2N$ with Lipschitz constant $2/N$ produces a cutoff-difference term in $\nabla$ whose squared $L^2(P)$ norm is $O(\|l\|_\infty^2/N)$ (using the second Gaussian moment and $\min(s,t)\le 2N$), while the remaining term converges by domination. Hence $F\in\mathcal V$, proving $\overline{\mathcal W}=\mathcal V^\perp$.
+
+\paragraph{Self-cost to third order.}
+We first refine Proposition~\ref{prop:self}. For any even polynomial $U$ and continuous $F$ on $[0,L]$, shifting to inward endpoint coordinates $hs$ and applying \eqref{eq:moment-bound} with dominated convergence yields
+\begin{align}
+  \iint_{[0,L]^2} F(z)J_h(z,w)U((z-w)/h)\dd z\dd w
+  &=\int_0^L F\dd z\int_\R UG\dd r
+        +hJ_U\sum_{\mathrm{ends}}F+o(h),\label{eq:defect}
+\end{align}
+where evenness of $U$ handles the right endpoint. Taking $q=\sqrt\rho$ and $b=qM_h$ as in Section~\ref{sec:self}, Taylor expansion of $\rho$ at each endpoint adds $h^3C_2\sum\rho''$ to $2\int\rho\log M_h$. For the mass defect, $C^2$ regularity gives $(q(z)-q(w))^2=\frac12(z-w)^2(q'(z)^2+q'(w)^2)+o(|z-w|^3)$ uniformly, so \eqref{eq:defect} contributes the new term $h^3(J_2/2)\sum q'^2$.
+
+To evaluate the $O(h^3)$ dual gain $\mathcal D(\log a)-\mathcal D(\log b)$, perturb $\log b$ by $l_h$, defined near each endpoint $e$ as $h(\di q(e)/q(e))l(s)$ (with $s$ the scaled inward distance and $l$ bounded, compactly supported), and summed over both ends. For any trial $v$ write $vK_hv-\rho=vR_v$. In inward coordinates, the unperturbed row error divided by $h$ is bounded by $O(h+e^{-cs})$ on $[0,L/(2h)]$ and converges in $L^2(\dd s)$ (extended by zero on each half) to $-q(e)\di q(e)j(s)$ by first-order expansion of $q(w)$, while the perturbed row error divided by $h$ converges in $L^2(\dd s)$ to
+\[
+  q(e)\di q(e)\big[(I+P)l-j\big](s),
+\]
+because the $O(h)$ bulk part of the residual has vanishing $L^2$ norm on $[0,L/(2h)]$ and the perturbation is bounded on its compact support with a Gaussian tail outside. Expanding $\mathcal D$ to second order—where the quadratic variation comes from $-\frac12\iint bK_hb\,(l_h(z)+l_h(w))^2$—shows that the gain $\mathcal D(\log b+l_h)-\mathcal D(\log b)$ divided by $h^3$ converges to
+\[
+  \sum_{\mathrm{ends}} q'^2\big(2\langle j,l\rangle-\langle l,(I+P)l\rangle\big),
+\]
+with cubic remainder $O_l(h^4)$. By Lemma~\ref{lem:trial}, the remaining dual gain above $\log b+l_h$, divided by $h^3$, has limsup at most a constant (independent of $l$, since $|l_h|\le1$ eventually) times $\|(I+P)l-j\|_2^2$. Approximating $(I+P)^{-1}j$ in $L^2(\R_+)$ by bounded compactly supported functions yields the exact dual gain $h^3D_+\sum q'^2+o(h^3)$, establishing the self-cost third coefficient $\mathcal T(\rho)$.
+
+\paragraph{Unconstrained part of the skew correction.}
+Returning to \eqref{eq:relative} with $r=(z-w)/h$, we claim that
+\begin{equation}\label{eq:free}
+  \mathbb E_h[U-V^2/2]=\frac{h^2}{48}\int_0^L\rho(p')^2\dd z
+                    +h^3J_R\sum_{\mathrm{ends}}\rho(p')^2+o(h^3).
+\end{equation}
+Expand $p$ around the midpoint $c_0=(z+w)/2$ in the triangle integral \eqref{eq:D}. Under the reflection $(a,b)\mapsto(2c_0-b,2c_0-a)$, the quadratic term of $p(a)-p(b)$ reverses sign while the linear term is invariant. By continuity of $p''$, this yields uniform expansions $D_s-(z-w)^2=p'(c_0)^2(z-w)^4/12+o(|z-w|^5)$ and $D_a=p'(c_0)(z-w)^3/3+o(|z-w|^4)$, together with $p(z)-p(w)=p'(c_0)(z-w)+o(|z-w|^2)$. Thus $U-V^2/2=h^2p'(c_0)^2R(r)$ up to an $o(h^3)$ integrated error under Gaussian domination. Replacing $a$ by $qM_h$ in $\mathbb E_h$ costs $O(h^{7/2})$ by \eqref{eq:a}, and $q(z)q(w)p'(c_0)^2$ differs from the endpoint average of $\rho(p')^2$ at $z,w$ by $o(|z-w|)$ via $C^1$ regularity. Applying \eqref{eq:defect} with $\int_\R RG=1/48$ proves \eqref{eq:free}.
+
+\paragraph{Matching the constrained skew energy.}
+We now show that the excess of \eqref{eq:relative} over \eqref{eq:free} equals $h^3D_-\sum_{\mathrm{ends}}\rho(p')^2+o(h^3)$. In inward coordinates $hs,ht$ at any endpoint $e$, we have on each fixed bounded square
+\[
+  hP_h(z,w)\longrightarrow\rho(e)P(s,t)\quad\text{in }L^2,\qquad
+  V/h\longrightarrow\di p(e)H(s-t)\quad\text{uniformly},
+\]
+by \eqref{eq:a} and \eqref{eq:UV}, with $hP_h$ and $(hP_h)^{-1}$ uniformly bounded there.
+
+For the \emph{lower bound}, subtract from $V$ the separable difference $L_h(z)-L_h(w)$, where $L_h$ is the sum of $h\di p(e)l(s)$ at the two ends for a fixed bounded compactly supported $l$, and call the result $V_0$. By the scalar entropy inequality and the fact that odd cubic terms integrate to zero under $P_h$, we get $\mathbb E_h[1-e^{-U-V_0}]=\mathbb E_h[U-V_0^2/2]+O_l(h^4)$, since $U=O(h^2r^4)$ and $e^{-U-V_0}P_h$ retains the Gaussian majorant of \eqref{eq:taylor} because the additional separable perturbation $L_h(z)-L_h(w)$ is uniformly $O_l(h)$. Subtracting \eqref{eq:free} and dividing by $h^3$, only strips intersecting the support of $l$ contribute (with integrable Gaussian tails in the other variable), and the $B_0$ term integrates to zero, giving the limiting lower bound
+\[
+  \sum_{\mathrm{ends}}\rho(p')^2\Big(
+  \langle H-B_0/P,\nabla l\rangle_P-\tfrac12\|\nabla l\|_P^2\Big).
+\]
+Taking the supremum over $l$ yields the lower bound $D_-\sum_{\mathrm{ends}}\rho(p')^2$.
+
+For the \emph{upper bound}, choose $\eta_h(z)=\eta(z/h)\eta((L-z)/h)$ in \eqref{eq:stream}. To its zero-margin density $B_h$, add at each endpoint $\rho(e)\di p(e)B(s,t)$ with $B/P\in\mathcal W$, and let $\xi$ be the resulting relative perturbation. For small $h$, these compactly supported additions fit inside $[0,L]$, maintain identically zero margins, and are $O_B(h)$ after dividing by $P_h$, so $1+\xi>0$. Expanding the entropy of $(1+\xi)P_h$ (with $\xi$ antisymmetric and $\mathbb E_h\xi^4=O_B(h^4)$) gives the upper bound
+\[
+  \mathbb E_h[U-V^2/2]+\tfrac12\mathbb E_h[(\xi+V)^2]+O_B(h^4).
+\]
+In inward coordinates, \eqref{eq:mix} gives $B_h\to-\rho(e)\di p(e)B_0(s,t)$ on fixed squares (at the right end, the sign flip of $\psi$ is absorbed into $\di p$), whence
+\begin{equation}\label{eq:strong-match}
+  \lim_{h\downarrow0}h^{-3}\mathbb E_h[(\xi+V)^2]
+  =\sum_{\mathrm{ends}}\rho(p')^2\|H-B_0/P+B/P\|_P^2.
+\end{equation}
+Indeed, on any strip of scaled width $N$, the local limit extends to all values of the other variable by polynomial bounds on $\xi/h,V/h$ and Gaussian domination, while overlaps between opposite-end strips are exponentially small. Choosing $N>2$ larger than the support of $B$, the proof of \eqref{eq:match} bounds the off-strip contribution by
+\[
+  O(h)+O\!\left(h^{-1}\int_{\delta(z)>Nh}|a(z)-q(z)|^2\dd z\right)
+  \le O(h)+O(e^{-cN}),
+\]
+using $\|a-qM_h\|_2^2=O(h^3)$ and \eqref{eq:decay}. Sending $h\downarrow0$ and then $N\to\infty$ proves \eqref{eq:strong-match}. Taking the infimum over $B/P\in\mathcal W$ and invoking $\overline{\mathcal W}=\mathcal V^\perp$ matches the lower bound.
+
+\begin{proof}[Conclusion of the proof of Theorem~\ref{th:fifth}]
+Combining the third-order self-costs of $f,g,\rho$ with the skew correction and multiplying by $h^2$ yields \eqref{eq:third}. When $u(e)=v(e)$ at an endpoint, let $w_0=\sqrt{uv}$. Converting physical derivatives to quantile derivatives gives $\rho''=w_0(uv)''/2$ and $((\sqrt\rho)')^2=w_0(w_0')^2/4$ (with $u^2,v^2$ for the self-terms). At a matched trace $u=v$, we have $w_0'=(u'+v')/2$ and physical $p'=(v'-u')/2$; direct algebraic subtraction yields \eqref{eq:matched}, whose strict bound $\mathcal K<-10^{-3}$ is certified in Appendix~\ref{sec:sign-cert}. For the family \eqref{eq:sign} of Corollary~\ref{cor:sign}, both endpoints have $u=v=1$ and $(u'-v')^2=64a^2$, giving $128a_*^2\mathcal K$.
+\end{proof}
+
+\subsection{Population-level Richardson extrapolation}
+For a fixed geometric step $r>1$, define the Richardson operator $(\mathcal R_\alpha S)_\e=(r^\alpha S_\e-S_{r\e})/(r^\alpha-1)$, which preserves constants and eliminates the power $\e^\alpha$. Under the hypotheses of Theorem~\ref{th:surface}, $\mathcal R_{3/2}S$ reduces the error to $O(\e^2)$; on intervals under Theorem~\ref{th:interval}, the three-scale combination $\mathcal R_2\mathcal R_{3/2}S$ achieves $O(\e^{5/2})$, and Theorem~\ref{th:fifth} further shows that the four-scale combination $\mathcal R_{5/2}\mathcal R_2\mathcal R_{3/2}S$ achieves $o(\e^{5/2})$. By contrast, applying $\mathcal R_2$ alone—as appropriate in the finite-Fisher regime \cite[\S4]{Chizat} % [P004-p2-s2][P004-p7-s4]
+—merely multiplies a nonzero $\e^{3/2}$ boundary bias by $(r^2-r^{3/2})/(r^2-1)$ rather than removing it. These statements concern exact population values without sampling or discretization error.
+
+\section{Sharp interior regularity threshold}\label{sec:rough}
+
+We now relax the $C^2$ assumption on the interval densities and ask how much interior regularity is strictly necessary to separate the $\e^{3/2}$ boundary layer from interior oscillations. Keep the compact-interval setting of Section~\ref{sec:main}, but assume only that $f,g$ are continuous and strictly positive on their respective closed intervals. For a function $q$ on a compact interval $I$, measure its interior oscillation at scale $h$ by the Gaussian increment energy
+\begin{equation}\label{eq:increment}
+  Q_h(q)=\iint_{I^2}h^{-1}G((x-y)/h)|q(x)-q(y)|^2\dd x\dd y,
+\end{equation}
+which intentionally ignores the jump to zero outside $I$. Call the asymptotic relation
+\begin{equation}\label{eq:endpoint}
+  S_{h^2}-W_2^2=-CAh^3+o(h^3)
+\end{equation}
+the \emph{endpoint law}, with $A$ as in \eqref{eq:main}.
+
+\begin{theorem}[Increment criterion and sharp H\"older threshold]\label{th:rough}
+Assume $f,g$ are continuous and strictly positive on their respective compact intervals.
+\begin{enumerate}
+  \item If $Q_h(\sqrt f)+Q_h(\sqrt g)=o(h)$, then the endpoint law \eqref{eq:endpoint} holds. Conversely, for any fixed dilation factor $a>1$ and $\nu=(a^2\mathrm{id})_\#\mu$, the endpoint law holds if and only if $Q_h(\sqrt f)=o(h)$.
+  \item If $f,g\in C^{0,\beta}$ on their closed intervals for some $0<\beta\le1$, then
+  \begin{equation}\label{eq:holder}
+    S_{h^2}-W_2^2+CAh^3=O(h^{2+2\beta}).
+  \end{equation}
+  Moreover, for every $0<\beta\le1$ and every fixed $a>1$, there exists a positive $C^{0,\beta}$ density $f$ such that for $\nu=(a^2\mathrm{id})_\#\mu$, the left-hand side of \eqref{eq:holder} is not $o(h^{2+2\beta})$. In particular, the endpoint law holds across all positive $C^{0,\beta}$ densities if and only if $\beta>1/2$.
+\end{enumerate}
+\end{theorem}
+
+As an immediate corollary, finite intrinsic $H^{1/2}$ seminorm of $\sqrt f$ and $\sqrt g$ suffices for \eqref{eq:endpoint}: in $Q_h(q)/h$, the kernel multiplying $|q(x)-q(y)|^2/|x-y|^2$ is $r^2G(r)$ with $r=(x-y)/h$, so dominated convergence yields $Q_h(q)=o(h)$. Note also that necessity requires a non-degenerate comparison such as a dilation, because two identical rough measures always have identically zero bias.
+
+\begin{proof}
+\emph{Two-sided sandwich for the self-cost.} For a positive continuous density $\rho$ on $[0,L]$, write $q=\sqrt\rho$ and take $b=qM_h$ and $J_h$ as in Section~\ref{sec:self}. We claim that there exist constants $c_0,c_1,c>0$ such that
+\begin{equation}\label{eq:sandwich}
+  c_0 Q_h(q)-O(e^{-c/h})\le
+  F_h(\rho,\rho)-2\int_0^L\rho\log M_h\dd z
+  \le c_1Q_h(q)+O(e^{-c/h}).
+\end{equation}
+Indeed, by \eqref{eq:row}, the trial mass defect $1-\langle b,K_h b\rangle$ equals $\frac12\iint J_h(z,w)(q(z)-q(w))^2\dd z\dd w+O(e^{-c/h})$, and $J_h$ is uniformly comparable to $K_h$. Meanwhile, the dual gain above $b$ is nonnegative and bounded by $O(\norm{R_b}_2^2)$ (Lemma~\ref{lem:trial}); applying Cauchy--Schwarz row by row in $J_h$ gives
+\[
+  |bK_hb-\rho|^2(z)\lesssim
+  \int_0^L J_h(z,w)|q(w)-q(z)|^2\dd w+O(e^{-c/h}),
+\]
+which integrates to $O(Q_h(q))+O(e^{-c/h})$, proving \eqref{eq:sandwich}. By dominated convergence and the absolute moments of $\log m$, the logarithmic boundary integral satisfies
+\begin{equation}\label{eq:trace}
+  2\int_0^L\rho\log M_h\dd z=2Ch\big(\rho(0)+\rho(L)\big)+o(h),
+\end{equation}
+with the remainder sharpening to $O(h^{1+\beta})$ whenever $\rho\in C^{0,\beta}$.
+
+\emph{Cross-term control.} In the geometric-mean coordinate \eqref{eq:coords}, $Z$ and its inverse remain bi-Lipschitz $C^1$ maps and $p$ is continuous. We claim that for some fixed $b_0>0$,
+\begin{equation}\label{eq:roughskew}
+  |F_h(\mu,\nu)-F_h(\rho,\rho)|\lesssim Q_{b_0h}(p).
+\end{equation}
+In \eqref{eq:relative}, omit the separable correction and put $W=(D-(z-w)^2)/h^2$, whose symmetric part is $U$. Let $I_{zw}$ be the interval between $z$ and $w$, and define $J(z,w)=\iint_{I_{zw}^2}|p(t)-p(u)|^2\dd t\dd u$. From \eqref{eq:D}, boundedness of $p$, $\cosh s-1\lesssim s^2$, and Cauchy--Schwarz on the triangle, we have
+\[
+  0\le U\lesssim h^{-2}J(z,w),\qquad
+  W^2\lesssim r^2 h^{-2}J(z,w),\qquad r=(z-w)/h.
+\]
+Testing $P_h$ gives the upper bound $\mathbb E_h U$, while the scalar entropy inequality gives the lower bound $\mathbb E_h[1-e^{-W}]\ge \mathbb E_h U-O(\mathbb E_h[W^2(1+e^{-W})])$, where both $P_h$ and $e^{-W}P_h$ obey the Gaussian majorant of \eqref{eq:taylor}. Hence the absolute difference is bounded by a constant times
+\[
+  h^{-2}\int_{\R}(1+r^2)e^{-cr^2}
+     \int_{z,z-hr\in[0,L]} J(z,z-hr)\dd z\dd r.
+\]
+For fixed $t,u,r$, the set of $z$ for which $t,u\in I_{z,z-hr}$ has length at most $h|r|$ and is empty whenever $|r|<|t-u|/h$. Exchanging the order of integration and using $\int_{|r|\ge v}|r|(1+r^2)e^{-cr^2}\dd r\lesssim e^{-c'v^2}$ yields \eqref{eq:roughskew}.
+
+Because both properties $Q_h(q)=o(h)$ and $Q_h(q)=O(h^{2\beta})$ are preserved under Lipschitz post-composition, bi-Lipschitz coordinate changes (up to a fixed bandwidth factor), and addition, they transfer via \eqref{eq:coords} from $\sqrt f,\sqrt g$ to $\sqrt\rho,p$. Since $1+\beta\ge 2\beta$ for $\beta\in(0,1]$, combining \eqref{eq:sandwich}--\eqref{eq:roughskew} establishes sufficiency and \eqref{eq:holder}.
+
+\emph{Necessity via dilation inversion.} Write $F(h)=F_h(\mu,\mu)$ and $D_*(h)=F(h)-2Ch\sum_e u(e)$, so $D_*(h)\to0$ by \eqref{eq:sandwich}--\eqref{eq:trace}. For $\nu=(a^2\mathrm{id})_\#\mu$ ($a>1$), we have $A=(1-1/a)^2\sum_e u(e)$. In source coordinates, $(x-a^2y)^2$ differs from $a^2(x-y)^2$ by a separable function, so the centered cross-cost equals $F(h/a)$ while the target self-cost equals $F(h/a^2)$ (using $\Ent(g)=\Ent(f)-2\log a$). Therefore, the rescaled bias becomes an exact discrete second difference along the geometric scale orbit $\{h/a^j\}$:
+\begin{align}
+  R(h)&:=h^{-2}\big(S_{h^2}-W_2^2+CAh^3\big)\notag\\
+  &=D_*(h/a)-\tfrac12 D_*(h)-\tfrac12D_*(h/a^2).
+  \label{eq:second-difference}
+\end{align}
+For any $\gamma>0$, if $R(h)=O(h^\gamma)$, then the series $\sum_{j\ge0}(j+1)|R(h/a^j)|$ converges geometrically. Since $D_*(h/a^j)$ and its first differences vanish as $j\to\infty$ and the second differences of $D_*(h/a^j)$ equal $-2R(h/a^j)$, summing twice from infinity is justified by absolute convergence and yields
+\[
+  D_*(h)=-2\sum_{j\ge0}(j+1)R(h/a^j),
+\]
+together with the quantitative bound
+\[
+  |D_*(h)|\le\frac{2h^\gamma}{(1-a^{-\gamma})^2}
+             \sup_{0<t\le h}\frac{|R(t)|}{t^\gamma}.
+\]
+In particular, $R(h)=o(h^\gamma)$ implies $D_*(h)=o(h^\gamma)$. Taking $\gamma=1$ and invoking the lower bound of \eqref{eq:sandwich} together with \eqref{eq:trace} yields necessity of $Q_h(\sqrt f)=o(h)$.
+
+\emph{Sharpness for all $0<\beta\le1$.} Fix $0<\beta<1$. On $[0,1]$, define the lacunary square-root density
+\[
+  q(x)=c_\beta\left(B_0+\sin^2(\pi x)
+              \sum_{j\ge1}2^{-j\beta}\cos(2\pi\,2^j x)\right),
+  \qquad B_0>\sum_{j\ge1}2^{-j\beta},
+\]
+with $c_\beta>0$ chosen so that $f=q^2$ integrates to $1$. Splitting the series at $2^j|t|=1$ shows that $q$ is periodic and belongs to $C^{0,\beta}([0,1])$, while the factor $\sin^2(\pi x)$ forces vanishing endpoint derivatives. Because the side frequencies $2^j\pm1$ are odd, the Fourier coefficient at $2^n$ ($n\ge1$) is exactly $c_\beta 2^{-n\beta}/4$.
+
+At scale $h_n=2^{-n}$, replacing the truncated Gaussian in $Q_{h_n}(q)$ by its periodization adds at most $O(h_n^{1+2\beta})$ (for each displacement $t$, the lost interval has length at most $\min(1,|t|)$ and $|q(x+t)-q(x)|^2=O(|t|^{2\beta})$). By Parseval's identity, the periodized integral equals
+\[
+  2\sum_{k\in\mathbb Z}(1-e^{-\pi^2 k^2h_n^2})|\widehat q(k)|^2
+  \gtrsim h_n^{2\beta},
+\]
+whence $Q_{h_n}(q)\gtrsim h_n^{2\beta}$. Since $1+\beta>2\beta$, \eqref{eq:sandwich}--\eqref{eq:trace} give $D_*(h_n)\gtrsim h_n^{2\beta}$ for large $n$. Applying the dilation inversion with $\gamma=2\beta$ rules out $R(h)=o(h^{2\beta})$ for every $a>1$—including at the critical exponent $\beta=1/2$. Finally, for $\beta=1$, taking $f(x)=1+\frac12\cos(2\pi x)$ on $[0,1]$ (whose endpoint derivatives vanish) gives $D_*(h)=h^2\FI_{\mathrm{int}}(f)/16+O(h^3)$ by \eqref{eq:self}, so \eqref{eq:second-difference} yields $R(h)/h^2\to-(1-a^{-2})^2\FI_{\mathrm{int}}(f)/32<0$.
+\end{proof}
+
+\section{Numerical verification and open questions}\label{sec:num}
+
+The numerical experiments reported below are exploratory double-precision diagnostics, separate from the rigorous rational certificates in Appendix~\ref{sec:cert}--\ref{sec:sign-cert}. All algorithms, CSV tables, cutoff checks, Lean~4 auxiliary checks (\texttt{BoundaryChecks.lean}), and certificate programs (\texttt{certify.py}, \texttt{sign.py}, and \texttt{trial.txt}) are included in the accompanying ancillary files (\texttt{anc/}). None of the floating-point transport diagnostics below provide a certified continuum error bound.
+
+\paragraph{Half-line profile and one-dimensional transport.}
+Prescribing $m\equiv1$ beyond a cutoff $R$, integrating the tail analytically, and solving $Km+\mathrm{tail}=1/m$ by Newton's method with composite Gauss--Legendre quadrature ($k$ nodes per unit panel on $[0,R]$) yields at $(R,k)=(18,12)$:
+\[
+  C\simeq 0.1758260022,\qquad C_1\simeq 0.0431464981,
+\]
+agreeing to all quoted digits with $(R,k)=(14,10)$. Evaluating the reciprocal convolution at $s=0$ yields $1.6487212707$ (consistent with $\sqrt e$) as an independent check, and a two-ended finite-interval iteration on $[0,32]$ without tail gives $m(0)^2\simeq 2.7182818285$.
+
+For one-dimensional transport we fix $X(s)=s$ and test five targets:
+\[
+  4s,\qquad 4s-\tfrac32 s^2,\qquad s+\tfrac12s^2,\qquad
+  Y_{1/4},\qquad Y_{3/4},
+\]
+where $Y_a$ is the family of Corollary~\ref{cor:sign}. For $Y=4s-\frac32 s^2$, Theorem~\ref{th:interval} gives $A=1/4$ and $B=9C_1/64-3/2048\simeq 0.004603$. Define the rescaled diagnostics
+\[
+  L_h=(W_2^2-S_{h^2})/h^3,\qquad
+  B_h^{\mathrm{obs}}=(CA-L_h)/h,
+\]
+whose theoretical limits are $CA$ and $B$, respectively (Figures~\ref{fig:profile} and~\ref{fig:convergence}).
+
+\begin{figure}[htbp]
+\centering\includegraphics[width=.98\linewidth]{figures/convergence.pdf}
+\caption{Left: $L_h=(W_2^2-S_{h^2})/h^3$ for $Y=4s-3s^2/2$ on two fixed grids and a scale-refined grid. Right: $B_h^{\mathrm{obs}}=(CA-L_h)/h$ for that target and two endpoint-matched targets ($Y_{1/4},Y_{3/4}$). Dashed lines indicate the theoretical limits of Theorem~\ref{th:interval}. Noise $h$ decreases from right to left.}
+\label{fig:convergence}
+\end{figure}
+
+Our refined discretizations use $\lceil D/(2h)\rceil$ equal panels in quantile space ($D=4,4,2,2,16$, respectively) with six or ten Gauss nodes per panel (ten in the refined curves). Subtracting unregularized potentials, truncating at transport gap $>(7.5h)^2$, and eliminating row variables produces a column Newton iteration whose Jacobian is a weighted sum of row covariances. Cross-checking at $h=1/4$ on a 60-node grid (cutoff $(9h)^2$) against untruncated alternating scaling in physical coordinates gives absolute bias discrepancies below $6\cdot 10^{-15}$ for both $4s-\frac32s^2$ and $Y_{3/4}$. Importantly, discrete marginal residuals do not guarantee continuum accuracy: for $Y=4s-\frac32s^2$ at $h=0.0125$, a 192-node rule achieves relative marginal error below $4\cdot 10^{-15}$ yet returns the wrong sign $L_h=-1.486$, whereas refining to $1536$ nodes yields $0.043905$ against the predicted limit $0.043957$.
+
+We also test two nonconstant densities, $X=s+s^2/2$ and $Y=2s-s^2/2$, via a dense two-potential Newton solver, where $A=2(1-1/\sqrt2)^2$ and $B=5C_1/4-5/384\simeq 0.04091$. As $h$ halves from $0.1$ to $0.0125$, $B_h^{\mathrm{obs}}$ progresses through $0.03885$, $0.03989$, $0.04041$, and $0.04066$.
+
+\paragraph{The double-vanishing root.}
+Evaluating the finite-interval analogue of \eqref{eq:projection} on intervals of lengths $16,24,32,40$ (solving the normal equation $(I-P)l=\int P(s,t)H(s-t)\dd t$ with zero mean and halving the two-ended energies) yields $\mathcal K\simeq -0.00405078$ and $128a_*^2\mathcal K\simeq -0.121182$. Independently, our transport solver at $a=a_*$ produces:
+\begin{center}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+$h$ & $.1$ & $.05$ & $.025$ & $.0125$ & $.00625$ & $.003125$\\
+\midrule
+$(S_{h^2}-W_2^2)/h^5$ & $-.12778$ & $-.12794$ & $-.12579$ &
+$-.12386$ & $-.12262$ & $-.12193$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Increasing from eight to ten Gauss nodes per panel alters these ratios by less than $4\cdot 10^{-9}$. While the strict negative sign in Theorem~\ref{th:fifth} is certified separately in Appendix~\ref{sec:sign-cert}, the decimal estimates of $\mathcal K$ and the transport ratios above are exploratory.
+
+\paragraph{Two-dimensional test: unit disk to equal-area ellipse.}
+Let $D\subset\R^2$ be the unit disk and $M=\operatorname{diag}(2,1/2)$, with uniform densities $1/\pi$ on $D$ and $MD$ (so $W_2^2=5/16$). By Proposition~\ref{prop:curvature}, $\Delta_M B=0$ and
+\[
+  L_h=L_*+O(h^2),\qquad
+  L_*=\frac C\pi\left(2\pi+|\partial(MD)|-2|\partial(M^{1/2}D)|\right)
+  \simeq 0.06492594.
+\]
+Solving the scaling equations for $U=D,M^{1/2}D,MD$ in polar coordinates on $D$ (with quadratic forms $I_2,M,M^2$, exploiting biaxial reflection symmetry up to $31\,106$ nodes on the finest grid and achieving relative marginal error below $2.1\cdot 10^{-13}$) gives the table below and Figure~\ref{fig:ellipse}. The last three columns report $(F_h[U]-2ChP(U))/h^2$ on the fine grid, all converging to the common curvature limit $1/4-4C_1\simeq 0.077414$ predicted by Proposition~\ref{prop:curvature}.
+\begin{center}
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+$h$ & $L_h$ (coarse) & $L_h$ (fine) & $D$ & $M^{1/2}D$ & $MD$\\
+\midrule
+$0.200$ & $0.06458083$ & $0.06458087$ & $0.07360$ & $0.07205$ & $0.06705$\\
+$0.100$ & $0.06480814$ & $0.06480818$ & $0.07544$ & $0.07456$ & $0.07132$\\
+$0.050$ & $0.06489145$ & $0.06489151$ & $0.07641$ & $0.07594$ & $0.07409$\\
+$0.025$ & $0.06491652$ & $0.06491663$ & $0.07691$ & $0.07667$ & $0.07568$\\
+\bottomrule
+\end{tabular}
+\end{center}
+At $h=0.025$, passing from eight to ten radial Gauss nodes per panel (with simultaneous angular refinement) shifts $L_h$ by $1.16\cdot 10^{-7}$, compared with a gap of $9.31\cdot 10^{-6}$ to $L_*$. These comparisons probe discretization and scaling separately and provide no certified continuum error bound.
+
+\begin{figure}[htbp]
+\centering\includegraphics[width=.98\linewidth]{figures/ellipse.pdf}
+\caption{Left: the unit disk $D$, equal-area target ellipse $MD$, and intermediate cross-cost domain $M^{1/2}D$ (dashed), all with uniform density $1/\pi$. Right: $L_h$ approaching the nonzero surface prediction $L_*$ from below as $h\downarrow0$.}
+\label{fig:ellipse}
+\end{figure}
+
+\paragraph{Open questions.}
+Three natural questions remain open: (i) determining the full $O(\e^2)$ coefficient for general non-affine optimal transport maps in dimensions $d\ge2$; (ii) identifying the leading nonvanishing term when $u(e)=v(e)$, $u'(e)=v'(e)$, and $B=0$ hold simultaneously for non-translate interval densities; and (iii) analyzing the boundary layer when the densities vanish degenerately at an endpoint (e.g., $f(x)\sim x^\alpha$).
+
+\newpage
+\appendix
+\section{Computer-assisted rational certificates}
+
+\subsection{Rigorous enclosures for the half-line moments}\label{sec:cert}
+\begin{proposition}[Certified half-line moments]\label{prop:certificate}
+Write $C_j=\int_0^\infty s^j\log m(s)\dd s$ ($C_0=C$). Then
+\[
+\begin{aligned}
+  0.175826002153574483&\le C   \le 0.175826002153574484,\\
+  0.043146498057329643&\le C_1 \le 0.043146498057329644,\\
+  0.010971035572503114&\le C_2 \le 0.010971035572503116.
+\end{aligned}
+\]
+Moreover, the piecewise-polynomial trial $b$ stored in \texttt{trial.txt} satisfies $0.98\le b\le 1.65$, $\|e^{s/8}(m-b)\|_2<10^{-22}$, and $\|m-b\|_\infty<2.1\cdot 10^{-21}$.
+\end{proposition}
+\begin{proof}
+We establish the analytic stability bounds and specify the finite rational checks executed by \texttt{certify.py}. Let $K$ be convolution with $G$ on $\R_+$. First, we obtain explicit a priori bounds $1/5\le m\le 10$: integrating $mKm=1$ over any unit interval $J\subset\R_+$ gives $(\int_J m)^2\le e\sqrt\pi$, so $\int_J m<5/2$; summing over unit intervals on both sides of $s$ yields $Km(s)\le (5/\sqrt\pi)\sum_{k\ge0}e^{-k^2}<5$, whence $m\ge 1/5$, and then $K1\ge 1/2$ gives $Km\ge 1/10$, so $m\le 10$.
+
+\emph{Weighted stability.} Set $R=Kb-1/b$ and $d=b-m$, so that $Kd+d/(bm)=R$. Applying the folded exponential weight $\omega$ of Proposition~\ref{prop:m} with exponent $\alpha=1/8$, symmetrization replaces $\omega(s)/\omega(t)$ in $\langle\omega d,\omega Kd\rangle$ by $\cosh(\log\omega(s)-\log\omega(t))$. Subtracting $1$ from this kernel costs at most $(e^{1/256}-1)\|\omega d\|_2^2$ by Young's inequality (since $\int_\R G(r)\cosh(r/8)\dd r=e^{1/256}$), while the remaining quadratic form is nonnegative. Since $1/(bm)\ge 1/20$, pairing and passing to the limit via Fatou's lemma yield
+\[
+  \|e^{s/8}d\|_2\le 25\|e^{s/8}R\|_2.
+\]
+Suppose $|bKb-1|\le\rho$ on $[0,24)$ and $|R(24+x)|\le\gamma e^{-x^2}$ for $x\ge0$. Using $1/b\le2$, $e^3<21$, and $\int_0^\infty e^{x/4-2x^2}\dd x<4$, together with $d=bm(R-Kd)$ and $\|G\|_2<1$, we obtain
+\begin{equation}\label{eq:cert-weight}
+  \|e^{s/8}d\|_2\le W:=25(210\rho+42\gamma),\qquad
+  \|d\|_\infty\le 20\big(W+\max(2\rho,\gamma)\big).
+\end{equation}
+
+\emph{Finite residual verification.} Set $Q=2^{160}$ and $E=10^{-28}$. On each of the 96 panels $[i/4,(i+1)/4)$ in local coordinate $u=8s-(2i+1)$, \texttt{trial.txt} stores the integer coefficients of $Qb_i(u)$ up to degree $26$, with $b\equiv 1$ on $[24,\infty)$. Writing $|p|_*=\sum_j|p_j|$ confirms $0.98\le b\le 1.65$.
+
+For integral $|k|\le 192$ and $|z|\le2$, we replace $G((k+z)/8)$ by its degree-30 Taylor polynomial at $z=0$ with rounded coefficients. Cauchy's estimate on $|z|=24$ bounds the truncation remainder by $3^9(12/11)12^{-31}$. The exact coefficients are $G(k/8)T_j/(32^j j!)$, where $T_0=1$, $T_1=-k$, and $T_j=-kT_{j-1}-32(j-1)T_{j-2}$. Alternating series for $e^{-1/64}$ and Machin's formula $\pi=16\arctan(1/5)-4\arctan(1/239)$ (with rational square comparisons) certify downward roundings of the positive factors $e^{-1/64}$ and $1/\sqrt\pi$ to multiples of $1/Q$; $k^2$ rounded multiplications of the former and one of the latter incur at most $(2k^2+2)/Q$, giving a total absolute coefficient-rounding error (including final signed-coefficient roundings) of at most
+\[
+  Q^{-1}\left((2k^2+2)\sum_{j=0}^{30}\frac{2^j|T_j|}{32^j j!}+2^{31}\right).
+\]
+The verifier confirms that the combined truncation and rounding error is at most $E$.
+
+Evaluating $Kb=\frac12+\int_0^s G+K(b-1)$ on each panel by exact polynomial integration (with $k=2(i-j)$ and $z=u-v$) incurs at most $24E$ for each integral since $|b-1|\le1$. Adding $96E$ to the largest panel coefficient norm of $bKb-1$ certifies $\rho<10^{-26}$. On the tail $[24,\infty)$, using $\int_s^\infty G\le \frac12 e^{-s^2}$ and $(24+x-t)^2\ge x^2+(24-t)^2$ for $t\le 24$ yields
+\[
+  \gamma=\tfrac12 e^{-24^2}+
+  \tfrac14\sum_{i=0}^{95}|b_i-1|_*e^{-(24-(i+1)/4)^2}.
+\]
+Rounding the exponentials upward using the preceding power bounds certifies $\gamma<4.2\cdot 10^{-26}$, which via \eqref{eq:cert-weight} proves the stated $L^2$ and $L^\infty$ bounds on $m-b$.
+
+\emph{Integration of $\log m$.} On each panel, verifying $\sum_{j\ge1}2^j|(b_i)_j|\le b_i(0)/2$ bounds $|\log(b_i(u)/b_i(0))|\le\log 2$ on $|u|\le2$, so degree-100 truncation costs at most $2^{-100}$ on $[-1,1]$. The constant term $\log b_i(0)$ is computed via $2\sum_{\ell=1,3,\ldots,63}z^\ell/\ell$ with $z=(b_i(0)-1)/(b_i(0)+1)$ ($|z|\le 1/3$, tail $\le 3/3^{65}$), while nonconstant terms come from dividing $ub_i'$ by $b_i$ as a power series rounded down to $1/Q$ (at most $2/Q$ per coefficient by induction, plus $1/Q$ upon dividing by $n$), keeping the total uniform error below $E$. Integrating exactly against $s^j$ and widening each interval by
+\[
+  E\,\frac{24^{j+1}}{j+1}+5W\sqrt{(2j)!\,4^{2j+1}}
+\]
+(using $|\log b-\log m|\le 5|d|$ and Cauchy--Schwarz over $\R_+$, with upper bounds $2,12,157$ for the three square roots) yields the certified enclosures.
+\end{proof}
+
+\subsection{Certifying the strict sign in Theorem~\ref{th:fifth}}\label{sec:sign-cert}
+We now detail the second rational certificate, executed by \texttt{sign.py}, for the continuous half-line problem. Set $r=s-t$, $A=m(s)m(t)-1$, $d=r(1+2st)/6$, and
+\[
+  Z_{\mathrm{test}}=\iint_{\R_+^2}G(r)
+        \big(AH(r)-d e^{-2st}\big)^2\dd s\dd t.
+\]
+We certify the four continuous inequalities
+\begin{equation}\label{eq:rounded-tests}
+  J_2>-.176,\qquad J_R<-.008,\qquad Z_{\mathrm{test}}<.015,\qquad
+  \norm{m-1}_2<.28.
+\end{equation}
+These four bounds immediately force $\mathcal K<-10^{-3}$. Indeed, integrating $j=\ell'/2$ by parts against $e^{-s}$ and using $\log m\le m-1$ gives
+\[
+  2\langle -j,e^{-s}\rangle
+  =\tfrac12-\int_0^\infty e^{-s}\ell(s)\dd s
+  \ge\tfrac12-\norm{m-1}_2/\sqrt2>.3,
+\]
+so $0\le P\le I$ implies $D_+\ge\norm{j}_2^2/2>.02$. For $D_-$, test the explicit antisymmetric zero-margin flux
+\[
+  B_*(s,t)=\partial_s\partial_t
+  \big[-\psi(s-t)+\psi(s)e^{-t^2}-\psi(t)e^{-s^2}\big]
+  =G(r)\big(H(r)+d e^{-2st}\big),
+\]
+whose primitive vanishes on the axes and decays along each strip. Because $P\ge (19/20)^2 G$ by Proposition~\ref{prop:certificate}, we obtain $D_-\le \frac12\iint(PH-B_*)^2/P\le \frac12(20/19)^2 Z_{\mathrm{test}}$. Combined with $C_2>.01097$, this yields
+\[
+  \mathcal K<-\frac{.01097}{2}+\frac{.176}{32}
+              -\frac{.02}{16}-\frac{.008}{4}
+              +\frac{.015}{8}(20/19)^2<-.001.
+\]
+
+\paragraph{Reduction to $[0,24]^2$.}
+For $U(r)\in\{r^2,R(r)\}$, we write
+\[
+  J_U=\iint_{\R_+^2}G(r)A U(r)\dd s\dd t
+             -\int_0^\infty rG(r)U(r)\dd r,
+\]
+where the subtracted constants are $1/(2\sqrt\pi)$ and $1/(48\sqrt\pi)$, respectively (the $J_2$ enclosure below is also consistent with the exact identity $J_2=-C$ proved analytically in Section~\ref{sec:fifth}). Exact polynomial integration verifies $\|b-1\|_2^2<.078$ (giving $\norm{m-1}_2<.28$) and $|b-1|<10^{-15}$ for $s\ge16$. Since $\norm{m-b}_1\le 2\|e^{s/8}(m-b)\|_2$ and the difference integrands are bounded by $100G(r)(1+|r|^6)(|m-b|(s)+|m-b|(t))$, replacing $m$ by $b$ alters each of the three double integrals by less than $10^{-15}$. Truncating to $[0,24]^2$ costs below $10^{-9}$: terms involving $b(s)b(t)-1$ outside the square have one argument in $[0,24]$ (if $\ge16$, use $|b-1|<10^{-15}$; if $<16$, then $|r|\ge8$, where $\int_{|r|\ge8}G(r)(1+|r|^6)\dd r<10^{-19}$), while the residual $d^2G(s+t)$ tail is bounded by $\int_{24}^\infty x^3(1+x^2)^2G(x)\dd x$.
+
+\paragraph{Rational cubature.}
+On each pair of panels we apply the tensor product of a positive 14-point rational rule in local coordinate $u$, whose moments through degree $27$ match the uniform measure on $[-1,1]$ to within $10^{-29}$. Coefficient checks confirm $|b|\le 3$ on the complex disk $|u|\le4$ in either variable with the other fixed on its real panel, bounding each integrand by $10^6$ on that disk. Specifically, expand the square using the three Gaussian factors $G(s-t)$, $e^{-s^2-t^2}/\sqrt\pi$, and $G(s+t)$, setting $x=|\Re(s-t)|$ for the first and $x=|\Re s|+|\Re t|$ for the other two. These factors are bounded by $2e^{-x^2/2}$, with $|r|\le x+1$, $|A|\le10$, $|H|\le(x+1)^3$, $|R|\le(x+1)^6$, and $|d|\le(x+1)^3$ for the last two factors. For $G(s+t)$ on the first disks, where $\Re s=-a<0$ can occur, one has $a\le 3/8$ and $(a+t)^2/2-(t-a)^2\le 4a^2\le 9/16$, which together with $|\Im s|\le 1/2$ yields the same bound; hence $300\sup_{x\ge0}(x+1)^6e^{-x^2/2}<10^6$ suffices. By Cauchy's estimate, each one-dimensional panel average has error at most $10^6(4\cdot 4^{-28}+2\cdot 10^{-29})$ (including both Taylor tails), so positivity and the mass check bound the total cubature error on $[0,24]^2$ by $3\cdot 24^2$ times this amount, well below $10^{-6}$.
+
+At the cubature nodes, $b$ is rounded down to the grid $1/Q'$ with $Q'=8\cdot 10^{32}$, while $1/\sqrt\pi$ and $e^{-x^2}$ ($0\le x\le48$) are certified to within $2/Q'$. For the exponential, we evaluate the degree-20 Taylor series at $-x^2/2^{16}$ (of magnitude below $1/25$) by nested multiplication on the grid $10^{-52}$ and square $16$ times; the roundoff before squaring is at most $20\cdot 10^{-52}$ with all intermediate values in $[0,1]$, so the total error before final rounding is at most
+\[
+  2^{16}\left(\frac{(1/25)^{21}}{21!}+40\cdot 10^{-52}\right)<\frac{1}{Q'}.
+\]
+All remaining arithmetic is exact in integers or rationals. On the real square $[0,24]^2$ we have $|H|,|d|\le 10^4$ and $|R|\le 10^8$, bounding the integrated roundoff by $10^{16}/Q'$. Allowing a combined error budget of $10^{-5}$, \texttt{sign.py} certifies the outward bounds
+\[
+  -175838<10^6J_2<-175815,\qquad -8042<10^6J_R<-8019,\qquad
+  14732<10^6 Z_{\mathrm{test}}<14755,
+\]
+establishing \eqref{eq:rounded-tests} and completing the proof of Theorem~\ref{th:fifth}.
+
+\section*{Acknowledgments and AI disclosure}
+The author proposed the research direction and commissioning framework (including the leading interval boundary law, the geometric-mean coordinate, and the symmetric comparison), studied and reviewed the mathematical arguments, guided the mathematical exposition, and takes responsibility for the presentation of this manuscript.
+
+Substantive AI assistance was used throughout the research and production workflow. The initial working derivations, examples, computations, and independent read-only checks (including the lacunary counterexample and dilation argument of Section~\ref{sec:rough}) were developed in OpenCode using OpenAI GPT-6.3 Astra (Max). Subsequent mathematical extensions—comprising the third-order interval coefficient, the rational moment and sign certificates, the relaxed $C^{1,1}$ surface hypotheses, the affine curvature expansion, the two-dimensional numerical experiments, literature checks, and code—were developed using OpenAI Codex with separate read-only AI review. The exposition was reorganized and typeset in \LaTeX\ and PDF using Antigravity (Google DeepMind), followed by an independent read-only referee audit via Codex (\texttt{gpt-6.3-astra}, \texttt{xhigh}).
+
+All numerical scripts, rational certificate verifiers (\texttt{certify.py}, \texttt{sign.py}, \texttt{trial.txt}), and auxiliary Lean~4 files (\texttt{BoundaryChecks.lean}) are provided in the accompanying ancillary files (\texttt{anc/}) to facilitate independent verification. This preprint has not yet undergone external peer review.
+
+\input{references.tex}
+\end{document}
