@@ -1,0 +1,4 @@
+Formalization.NonAffineSinkhorn: 159 modules, 3283 declarations, 2638 theorem declarations.
+Formalization.SinkhornBoundary: 134 modules, 2534 declarations, 1971 theorem declarations.
+Axioms used: [propext, Classical.choice, Quot.sound]
+Axiom audit passed for 5817 declarations in 294 project modules (4609 theorem declarations including generated helpers).

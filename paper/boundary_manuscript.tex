@@ -46,7 +46,7 @@
 \begin{center}
   {\LARGE\bfseries\color{ink} Boundary Terms in the Sinkhorn Divergence\par}
   \medskip
-  {\large Three Interval Coefficients, a Sharp Regularity Threshold, and a Surface Law\par}
+  {\large Interval Expansions, Non-Affine Hessian Geometry, and Regularity Obstructions\par}
   \bigskip
   {\normalsize\bfseries Zhide Duan\par}
   \smallskip
@@ -59,11 +59,9 @@
 \bigskip
 
 \begin{abstract}
-We investigate the small-regularization asymptotics of the Sinkhorn divergence $S_\e(\mu,\nu)$ with squared Euclidean cost $|x-y|^2$ and entropy multiplier $\e>0$ for fixed compactly supported probability measures. When $\mu$ and $\nu$ have strictly positive $C^2$ densities on compact intervals and vanish outside, debiasing fails to cancel the boundary layer of width $h=\sqrt\e$: unless corresponding endpoint densities coincide, the bias $S_\e-W_2^2$ is strictly negative of order $\e^{3/2}$, with coefficient equal to minus a universal positive constant $C$ times the sum of squared differences of endpoint square roots. At order $\e^2$, the second coefficient combines the interior displacement-interpolated Fisher information with an explicit endpoint-derivative correction. When the endpoint traces match, the $\e^2$ term can take either sign and can vanish for non-translates; we then identify the full $\e^{5/2}$ coefficient, which simplifies under matched traces to a strictly negative universal constant $\mathcal K<-10^{-3}$ times a weighted sum of squared endpoint slope differences, certified via rational arithmetic for the continuous half-line problem.
+We investigate the small-regularization asymptotics of the Sinkhorn divergence $S_\e(\mu,\nu)$ with squared Euclidean cost $|x-y|^2$ and entropy multiplier $\e>0$ for fixed compactly supported probability measures. When $\mu$ and $\nu$ have strictly positive $C^2$ densities on compact intervals and vanish outside, debiasing fails to cancel the boundary layer of width $h=\sqrt\e$: unless corresponding endpoint densities coincide, the bias $S_\e-W_2^2$ is strictly negative of order $\e^{3/2}$, with coefficient equal to minus a universal positive constant $C$ times the sum of squared differences of endpoint square roots. At order $\e^2$, the second coefficient combines the interior displacement-interpolated Fisher information with an explicit endpoint-derivative correction. When the endpoint traces match, the $\e^2$ term can take either sign and can vanish for non-translates; we then identify the full $\e^{5/2}$ coefficient, which simplifies under matched traces to a strictly negative universal constant $\mathcal K<-10^{-3}$ times a weighted sum of squared endpoint slope differences, certified via rational arithmetic for the continuous half-line problem. We also determine the sharp class-wide interior regularity threshold for isolating the leading endpoint law in one dimension, obtaining a sharp H\"older threshold at $\beta=1/2$ and sharp remainder $O(\e^{1+\beta})$ for $0<\beta\le1$.
 
-The one-dimensional proof introduces a geometric-mean coordinate that reduces the quadratic part of the cross-cost to a self-cost, isolates the skew cubic residual along the third Hermite direction, and constructs an exactly marginal-preserving mixed-derivative variation to match the sharp lower bound. We also determine the sharp class-wide interior regularity threshold for isolating the leading endpoint law: a Gaussian increment condition is sufficient for general continuous positive densities and necessary when comparing a measure with a fixed dilation of factor $a^2>1$, yielding a sharp class-wide H\"older threshold at $\beta=1/2$ and sharp remainder $O(\e^{1+\beta})$ for $0<\beta\le1$.
-
-In dimensions $d\ge2$, for a convex source domain $\Omega$, $C^2$ boundaries, strictly positive Lipschitz densities, and a uniformly elliptic $C^{1,1}$ gradient transport diffeomorphism $T=\nabla\Phi$, we establish the leading surface law of order $\e^{3/2}$ with remainder $O(\e^2)$ and prove that the surface coefficient vanishes if and only if $DT(x)\,n(x)=n(x)$ everywhere on $\partial\Omega$. For symmetric positive definite affine transport on $C^3$ (possibly nonconvex) domains with a strictly positive density admitting a $C^2$ extension to a neighborhood of the closure, we further compute the complete $\e^2$ coefficient, incorporating boundary mean curvature and inward density derivatives; in particular, for planar uniform laws related by an area-preserving symmetric positive definite linear map, the second-order coefficient vanishes identically.
+In dimensions $d\ge2$, for a convex source domain $\Omega$, $C^2$ boundaries, strictly positive Lipschitz densities, and a uniformly elliptic $C^{1,1}$ gradient transport diffeomorphism $T=\nabla\Phi$, we establish the leading surface law of order $\e^{3/2}$ with remainder $O(\e^2)$ and prove that the surface coefficient $L_\partial$ vanishes if and only if $DT(x)\,n(x)=n(x)$ everywhere on $\partial\Omega$. We then analyze the second-order $\e^2$ regime for both smooth and Lipschitz data. First, when $f\in C^1(\overline\Omega)$ and $\Phi|_{\overline\Omega}$ admits a $C^3$ extension to a neighborhood of $\overline\Omega$ (with possibly nonconvex target $\Lambda$), we prove the complete expansion $S_\e-W_2^2=L_\partial\e^{3/2}+B\e^2+o(\e^2)$ in terms of the Hessian Riemannian metric $G=M=DT$, its cubic tensor $A_{ijk}=\partial_k M_{ij}$, its boundary $G$-mean curvature $H_G$, and normal derivatives; moreover, whenever $L_\partial=0$, every boundary contribution to $B$ cancels pointwise, leaving a pure interior functional. Second, under the original Lipschitz regularity of the surface law, we show that a constant $\e^2$ coefficient need not exist: an explicit smooth polynomial map $T(x)=(\frac38+\frac58|x|^2)x$ on the unit ball with a positive Lipschitz radially oscillating density produces a nondegenerate compact cluster interval $[b_*-a_{\mathrm{osc}},b_*+a_{\mathrm{osc}}]$ ($a_{\mathrm{osc}}>0$) for $(S_\e-W_2^2-L_\partial\e^{3/2})/\e^2$. In general, under the surface-law hypotheses, the cluster set of this normalized remainder is always a nonempty compact interval captured by the fixed mesh $s_n=(n+1)^{-1/4}$. Finally, via finite-round Sinkhorn kernel normalizations on finite cell partitions, we construct explicit finite-sum sequences—using only exact cell masses and pairwise distances, without knowledge of $T$ or $\Phi$—whose Cauchy property is equivalent to the existence of a constant $\e^2$ coefficient and whose subsequential limits recover the entire cluster interval. The main higher-dimensional theorems (and the two-term interval expansion) are formally verified in Lean~4.
 \end{abstract}
 
 \noindent{\small\textbf{MSC 2020.} 49Q22, 45G10, 41A60.\\
@@ -147,16 +145,17 @@ where the strict negativity of $\mathcal K$ is certified in Appendix~\ref{sec:si
 
 Finally, it is natural to ask how much interior regularity is actually needed for the leading endpoint law $S_\e-W_2^2=-CA\e^{3/2}+o(\e^{3/2})$ to hold. In Section~\ref{sec:rough}, Theorem~\ref{th:rough} characterizes this threshold via the interior Gaussian increment energy $Q_h(\sqrt f)$: the condition $Q_h(\sqrt f)+Q_h(\sqrt g)=o(h)$ is always sufficient, and is also \emph{necessary} when comparing $\mu$ against any fixed dilation $(a^2\mathrm{id})_\#\mu$ with $a>1$. In H\"older spaces $C^{0,\beta}$ ($0<\beta\le1$), the remainder after subtracting $-CA\e^{3/2}$ is $O(\e^{1+\beta})$, and this rate is sharp for every $0<\beta\le1$. Thus positivity and continuity alone do not isolate the endpoints: the boundary law persists throughout $C^{0,\beta}$ if and only if $\beta>1/2$, and can fail at the critical exponent $\beta=1/2$.
 
-\subsection{The higher-dimensional surface law}
-We now turn to dimensions $d\ge2$. Let $\Omega,\Lambda\subset\R^d$ be bounded domains with $C^2$ boundaries, and assume that the source domain $\Omega$ is convex (convexity of $\Lambda$ is not required). Let $f$ and $g$ be strictly positive Lipschitz probability densities on $\overline\Omega$ and $\overline\Lambda$, respectively, extended by zero outside. Suppose that $T=\nabla\Phi$ pushes $\mu=f\,\mathrm dx$ forward to $\nu=g\,\mathrm dy$ and defines a $C^{1,1}$ diffeomorphism between $\overline\Omega$ and $\overline\Lambda$ satisfying the uniform ellipticity bounds $\lambda I_d\le DT\le L I_d$ for some $0<\lambda\le L<\infty$ (with $DT$ Lipschitz up to $\partial\Omega$). Notice that these are direct hypotheses on the transport map; we do not invoke Caffarelli's boundary regularity theory. Convexity of $\Omega$ is used solely to integrate $DT$ along chords in the source domain.
+\subsection{Higher dimensions: surface law, Hessian geometry, and regularity obstructions}
+We now turn to dimensions $d\ge2$. Let $\Omega,\Lambda\subset\R^d$ be bounded domains with $C^2$ boundaries, and assume that the source domain $\Omega$ is convex (convexity of $\Lambda$ is not required). Let $f$ and $g$ be strictly positive Lipschitz probability densities on $\overline\Omega$ and $\overline\Lambda$, respectively, extended by zero outside. Suppose that $T=\nabla\Phi$ pushes $\mu=f\,\mathrm dx$ forward to $\nu=g\,\mathrm dy$ and defines a $C^{1,1}$ diffeomorphism between $\overline\Omega$ and $\overline\Lambda$ satisfying the uniform ellipticity bounds $\lambda I_d\le DT\le L I_d$ for some $0<\lambda\le L<\infty$ (with $DT$ Lipschitz up to $\partial\Omega$). Notice that these are direct hypotheses on the transport map; we do not invoke Caffarelli's boundary regularity theory. Convexity of $\Omega$ is used to integrate $DT$ along chords in the source domain (and, in Section~\ref{sec:nonaffine}, to parametrize $\overline\Omega$ by rays from an interior point).
 
 \begin{theorem}[Higher-dimensional surface law]\label{th:surface}
 Under the hypotheses above, let $n(x)$ denote the outward unit normal to $\partial\Omega$, set $M(x)=DT(x)$, and write $b(x)=M(x)^{-1}n(x)$. Then
 \begin{equation}\label{eq:surface}
-  S_\e-W_2^2=-C\e^{3/2}\int_{\partial\Omega}
-  f(x)\left(1+|b(x)|-2\sqrt{n(x)\cdot b(x)}\right)\dd S(x)+O(\e^2).
+  S_\e-W_2^2=L_\partial\e^{3/2}+O(\e^2),
+  \qquad L_\partial=-C\int_{\partial\Omega}
+  f(x)\left(1+|b(x)|-2\sqrt{n(x)\cdot b(x)}\right)\dd S(x).
 \end{equation}
-The integrand is nonnegative everywhere on $\partial\Omega$, and the leading coefficient vanishes if and only if $DT(x)\,n(x)=n(x)$ for all $x\in\partial\Omega$.
+The integrand is nonnegative everywhere on $\partial\Omega$, and $L_\partial=0$ if and only if $DT(x)\,n(x)=n(x)$ for all $x\in\partial\Omega$.
 \end{theorem}
 
 The geometry of the integrand in \eqref{eq:surface} becomes transparent upon rewriting the bracket as
@@ -166,7 +165,79 @@ The geometry of the integrand in \eqref{eq:surface} becomes transparent upon rew
 \]
 By Cauchy--Schwarz, both terms are nonnegative: the first measures the mismatch in the normal stretch $\sqrt{n\cdot M^{-1}n}$, while the second measures the misalignment between $M^{-1}n$ and the outward normal $n$. Equality holds if and only if $b=n$, i.e., $DT(x)n(x)=n(x)$, and continuity with $f>0$ yields the global vanishing criterion. In one dimension $T'=u/v$, so $f(1+|b|-2\sqrt{n\cdot b})$ reduces to $(\sqrt u-\sqrt v)^2$.
 
-In higher dimensions, however, matching boundary density values no longer guarantees cancellation. For instance, if $\Omega$ is the unit ball and $\Lambda=M\Omega$ is its image under a symmetric positive definite linear map $M\ne I_d$ with $\det M=1$, both uniform densities are identical, yet the surface integral in \eqref{eq:surface} is strictly positive because the unit normals of the sphere span $\R^d$. For symmetric positive definite affine transport on $C^3$ domains (without assuming convexity) with a strictly positive density admitting a $C^2$ extension to a neighborhood of the closure, Proposition~\ref{prop:curvature} in Section~\ref{sec:surface} pushes this expansion to order $\e^2$, isolating the exact boundary mean-curvature contribution and showing that for planar uniform laws with $\det M=1$ the $\e^2$ coefficient vanishes identically. Section~\ref{sec:num} tests both orders numerically on the unit disk and an equal-area ellipse.
+In higher dimensions, however, matching boundary density values no longer guarantees cancellation. For instance, if $\Omega$ is the unit ball and $\Lambda=M\Omega$ is its image under a symmetric positive definite linear map $M\ne I_d$ with $\det M=1$, both uniform densities are identical, yet the surface integral in \eqref{eq:surface} is strictly positive because the unit normals of the sphere span $\R^d$. For symmetric positive definite affine transport on $C^3$ domains (without assuming convexity) with a strictly positive density admitting a $C^2$ extension to a neighborhood of the closure, Proposition~\ref{prop:curvature} in Section~\ref{sec:surface} pushes this expansion to order $\e^2$, isolating the exact boundary mean-curvature contribution and showing that for planar uniform laws with $\det M=1$ the $\e^2$ coefficient vanishes identically.
+
+For general \emph{non-affine} transport maps under the strengthened regularity $f\in C^1(\overline\Omega)$ and a $C^3$ neighborhood extension of $\Phi|_{\overline\Omega}$, the geometry of the second-order $\e^2$ coefficient is governed by the Hessian Riemannian metric $G=M=DT$ on $\Omega$. Define its volume element, relative density, cubic tensor (in the ambient affine connection), and trace 1-form by
+\[
+  \mathrm dV_G=\sqrt{\det M}\dd x,\qquad
+  \rho=\frac{f}{\sqrt{\det M}},\qquad
+  A_{ijk}=\partial_k M_{ij},\qquad
+  \tau_k=M^{ij}A_{ijk}=\partial_k\log\det M,
+\]
+with all pointwise norms $|\cdot|_G$ computed in the metric $G$. On $\partial\Omega$, put $\sigma=(n\cdot M^{-1}n)^{1/2}$, let $N=M^{-1}n/\sigma$ be the $G$-unit outward normal, let $\mathrm dS_G=\sqrt{\det M}\,\sigma\dd S$ be the induced $G$-surface measure, and let $H_G$ be the $G$-mean curvature of $\partial\Omega$ (the tangential trace of the Levi-Civita covariant derivative $\nabla^G N$ with Christoffel symbols $\Gamma(v,w)=\frac12 M^{-1}A(v,w,\cdot)$, positive for a Euclidean sphere). Define the geometric second-order functional
+\begin{equation}\label{eq:B-hessian}
+  \mathcal B(G,\rho)=\int_\Omega \rho\left[
+    \frac{|d\log\rho|_G^2}{16}+\frac{|A|_G^2}{48}-\frac{|\tau|_G^2}{64}
+  \right]\mathrm dV_G
+  +\int_{\partial\Omega}\left[
+    -2C_1\,d\rho(N)+\big(\tfrac18-2C_1\big)H_G\rho
+  \right]\mathrm dS_G,
+\end{equation}
+and write $\mathcal B(I,f)$ on $\Omega$ and $\mathcal B(I,g)$ on $\Lambda$ for the corresponding Euclidean functionals (where $A=0$ and $\tau=0$).
+
+\begin{theorem}[Second-order bias for non-affine transport]\label{th:nonaffine}
+Assume the hypotheses of Theorem~\ref{th:surface} (valid for all $d\ge1$), and suppose further that $f\in C^1(\overline\Omega)$ and that $\Phi|_{\overline\Omega}$ admits a $C^3$ extension to an open neighborhood of $\overline\Omega$ (convexity of $\Lambda$ is still not required). Then
+\begin{equation}\label{eq:nonaffine}
+  S_\e(\mu,\nu)-W_2^2(\mu,\nu)=L_\partial\,\e^{3/2}+B\,\e^2+o(\e^2),
+  \qquad B=\mathcal B(M,\rho)-\tfrac12\mathcal B(I,f)-\tfrac12\mathcal B(I,g).
+\end{equation}
+Moreover, if $L_\partial=0$ (equivalently, $DT(x)\,n(x)=n(x)$ for all $x\in\partial\Omega$), then all boundary contributions to $B$ cancel pointwise on $\partial\Omega$, leaving the pure interior limit
+\begin{equation}\label{eq:matched-limit}
+  \lim_{\e\downarrow0}\frac{S_\e-W_2^2}{\e^2}
+  =\int_\Omega f\left(\frac{|d\log\rho|_G^2}{16}+\frac{|A|_G^2}{48}-\frac{|\tau|_G^2}{64}\right)\dd x
+   -\frac1{32}\int_\Omega\frac{|df|^2}{f}\dd x
+   -\frac1{32}\int_\Lambda\frac{|dg|^2}{g}\dd y.
+\end{equation}
+\end{theorem}
+
+Theorem~\ref{th:nonaffine} unifies the entire second-order picture: when $M$ is constant it reduces to the affine curvature formula of Proposition~\ref{prop:curvature}, and when $d=1$ it reproduces the interval coefficient \eqref{eq:B} of Theorem~\ref{th:interval}. Remarkably, the extra $C^1$ regularity on $f$ cannot be dropped back to the Lipschitz hypotheses of Theorem~\ref{th:surface}: without it, the normalized second-order remainder can oscillate persistently across scales.
+
+\begin{theorem}[Lipschitz obstruction and cluster-interval structure]\label{th:obstruction}
+\begin{enumerate}
+  \item For every dimension $d\ge2$, let $U=\{x\in\R^d:|x|<1\}$ be the unit ball, and define the smooth polynomial transport $T=\nabla\Phi$ and positive Lipschitz density $f_{1/2}$ on $U$ by
+  \[
+    \Phi(x)=\frac{3}{16}|x|^2+\frac{5}{32}|x|^4,\quad
+    T(x)=\left(\frac38+\frac58|x|^2\right)x,\quad
+    f_{1/2}(x)=\frac{1+\tfrac12 t\chi(t)}{Z_{1/2}},
+  \]
+  where $t=1-|x|$, $\chi(t)=\sin(\log(1+|\log t|))$ (with $t\chi(t)$ extended continuously by $0$ on $\partial U$), $Z_{1/2}=\int_U(1+\frac12 t\chi(t))\dd x$, and $\nu=T_\#\mu$. Then $(\mu,\nu,T)$ satisfies every hypothesis of Theorem~\ref{th:surface}, $T$ is non-affine, $L_\partial<0$, and there exist explicit constants $b_*\in\R$ and $a_{\mathrm{osc}}=\frac{25|\partial U|C_1}{162 Z_{1/2}}>0$ such that
+  \begin{equation}\label{eq:wave-drift}
+    \frac{S_\e(\mu,\nu)-W_2^2(\mu,\nu)-L_\partial\e^{3/2}}{\e^2}
+    =b_*-a_{\mathrm{osc}}\chi(\sqrt\e)+o(1)\qquad(\e\downarrow0).
+  \end{equation}
+  In particular, for every $A\in\R$, the quotient $(S_\e-W_2^2-A\e^{3/2})/\e^2$ has no finite limit as $\e\downarrow0$, and for $A=L_\partial$ its set of subsequential limits is the nondegenerate compact interval $[b_*-a_{\mathrm{osc}},b_*+a_{\mathrm{osc}}]$.
+  \item Conversely, for \emph{every} triple $(\mu,\nu,T)$ satisfying the hypotheses of Theorem~\ref{th:surface}, the set of subsequential limits of $q(\e)=(S_\e-W_2^2-L_\partial\e^{3/2})/\e^2$ as $\e\downarrow0$ is a nonempty compact interval $[\liminf_{\e\downarrow0} q(\e),\limsup_{\e\downarrow0} q(\e)]$, and this entire cluster set coincides with the set of subsequential limits of $q(s_n)$ along the fixed mesh $s_n=(n+1)^{-1/4}$ ($n\ge0$).
+\end{enumerate}
+\end{theorem}
+
+Finally, even under the original Lipschitz hypotheses of Theorem~\ref{th:surface}—where a constant $\e^2$ coefficient may or may not exist—we characterize both its existence and the full cluster interval using finite-round Sinkhorn kernel normalizations evaluated on finite cell partitions, without requiring knowledge of $W_2^2$, $T$, or $\Phi$. Let $K=\overline\Omega\cup\overline\Lambda$ and $d_K=\operatorname{diam}(K)$. For each $t>0$, set $N(t)=\lceil t^{-4}\rceil$ and choose any finite-valued measurable partition map $P_t:K\to K$ with $\sup_{x\in K}|P_t(x)-x|\le \rho_t:=t^3/(4N(t)+1)$. On the finite support $\operatorname{range}(P_t)=\{x_1,\dots,x_M\}$ with exact cell masses $p_i=\mu(P_t^{-1}\{x_i\})$ and $r_j=\nu(P_t^{-1}\{x_j\})$, initialize $v^{(0)}\equiv0$, run $N(t)$ alternating logarithmic row/column normalizations followed by one final row update, and form the debiased dual score $J(t)=F_t(p,r)-\frac12 F_t(p,p)-\frac12 F_t(r,r)$ (Section~\ref{sec:obstruction}).
+
+\begin{theorem}[Finite-sum Cauchy criterion and oscillation recovery]\label{th:cauchy}
+Under the hypotheses of Theorem~\ref{th:surface}, every admissible family of finite partitions $(P_t)_{t>0}$ satisfies the uniform approximation bound
+\begin{equation}\label{eq:grid-error}
+  |S_t(\mu,\nu)-J(t)|\le(16d_K^4+8d_K)t^3\qquad(t>0).
+\end{equation}
+On the fixed mesh $s_n=(n+1)^{-1/4}$, define the three-scale finite-sum sequence
+\[
+  Z_n=\frac{J(s_n)-9J(s_n/4)+8J(s_n/16)}{120(s_n/16)^2},
+\]
+together with $W_J(t)=(8J(t)-J(4t))/7$, $A_J(t)=(J(4t)-J(t))/(7t^{3/2})$, and $B_J(t)=(J(t)-W_J(t^3)-A_J(t^3)t^{3/2})/t^2$. Then:
+\begin{enumerate}
+  \item A constant second-order coefficient $B\in\R$ satisfying $S_\e-W_2^2=L_\partial\e^{3/2}+B\e^2+o(\e^2)$ exists if and only if $(Z_n)$ is a Cauchy sequence, in which case $B=\lim_{n\to\infty}Z_n$ (matching Theorem~\ref{th:nonaffine} on the smoother class).
+  \item In general, $S_t-W_2^2=L_\partial t^{3/2}+B_J(t)t^2+O(t^3)$ as $t\downarrow0$ (with scale-dependent $B_J(t)$), and the cluster set of $q(\e)$ as $\e\downarrow0$ coincides identically with the set of subsequential limits of $(B_J(s_n))_{n\ge0}$.
+\end{enumerate}
+\end{theorem}
+Notice that Theorem~\ref{th:cauchy} assumes exact cell masses in exact arithmetic and tests the Cauchy property of the entire infinite sequence $(Z_n)$; it does not provide a finite-step decision algorithm or finite-sample statistical bound.
 
 \subsection{Relation to the literature}
 To place our results in context, define the centered entropic cost for $\Ent(f)=\int f\log f$ by
@@ -177,11 +248,11 @@ To place our results in context, define the centered entropic cost for $\Ent(f)=
 The logarithmic and entropy shifts cancel identically in the Sinkhorn divergence \eqref{eq:debias}, so $S_{h^2}-W_2^2 = h^2\big(F_h(\mu,\nu)-\frac12 F_h(\mu,\mu)-\frac12 F_h(\nu,\nu)\big)$. Under finite entropies and global map and moment hypotheses, Cardoso-Perell\'o, Gonz\'alez-Sanz, and Nutz \cite[Theorem 2.2 and Remark 2.3(i)]{CGN} % [P001-p5-s1][P001-p6-s2][P001-p7-s3][P001-p7-s4]
 showed that $F_h(\mu,\nu)\to0$ (for our interval data, extending $T$ linearly beyond each endpoint with its endpoint slope supplies the required global gradient); see also Pal \cite[Theorem 1]{Pal} % [P011-p4-s1][P011-p5-s2]
 for an earlier cost limit. First-order $\Gamma$-expansions on the torus and for compactly supported Euclidean marginals—where hypothesis (H4$'$) allows density jumps across the support boundary—were established by Nenna, Pass, Pegon, and Tocquec \cite[Theorems A and 5.3]{NPP}. % [P007-p4-s1][P007-p32-s2][P007-p33-s3][P007-p28-s4]
-Our work resolves the next terms—of orders $h$, $h^2$, and $h^3$ in $F_h$ on intervals, and of order $h$ (and order $h^2$ for affine maps) in higher dimensions.
+Our work resolves the next terms—of orders $h$, $h^2$, and $h^3$ in $F_h$ on intervals, and of orders $h$ and $h^2$ in higher dimensions (both the full Hessian-metric $h^2$ coefficient for smooth non-affine gradient maps and the Lipschitz obstruction, cluster-interval law, and finite-sum criteria).
 
 In the smooth whole-space regime, Conforti and Tamanini \cite[Theorem 1.6]{CT} % [P012-p9-s1]
 derived a short-time expansion of the rescaled Schr\"odinger cost governed by integrated Fisher information, and Chizat et al.\ \cite[Theorem 1 and \S4]{Chizat} % [P004-p2-s1][P004-p2-s2][P004-p3-s3][P004-p7-s4]
-obtained the corresponding $O(\e^2)$ Sinkhorn bias formula and Richardson extrapolation (in their convention $2\lambda=\e$, so $\lambda^2/4=\e^2/16$). For compactly supported densities with positive boundary traces, the whole-space Fisher condition fails even for uniform laws, and naively substituting interior Fisher information misses both the $\e^{3/2}$ boundary term and the endpoint-derivative correction in \eqref{eq:B}.
+obtained the corresponding $O(\e^2)$ Sinkhorn bias formula and Richardson extrapolation (in their convention $2\lambda=\e$, so $\lambda^2/4=\e^2/16$). For compactly supported densities with positive boundary traces, the whole-space Fisher hypotheses fail even for uniform laws, and retaining only interior Fisher information omits both the $\e^{3/2}$ boundary layer and the $\e^2$ boundary curvature and normal-derivative terms of Theorem~\ref{th:nonaffine}, whose bulk contribution is expressed directly via the Hessian metric $(G,\rho,A,\tau)$.
 
 The loss of Gaussian mass near boundaries in self-potentials was noted by Mordant \cite[Proposition 6 and Remark 7]{Mordant} % [P002-p2-s1][P002-p10-s2][P002-p10-s3]
 for the half-squared cost. In a recent public manuscript, Schubr \cite[Theorems 1.3--1.4 and Lemma 3.8]{Schubr} % [P003-p4-s1][P003-p4-s2][P003-p6-s3][P003-p11-s4][P003-p11-s5]
@@ -200,8 +271,13 @@ The paper is organized around a sequence of variational reductions.
   \item \emph{Half-line layer and trial stability (Section~\ref{sec:profile}).} We first prove a general trial-value formula (Lemma~\ref{lem:trial}) showing that because the dual entropic functional is stationary at the true scaling $a$, an $L^2$ residual $R_b$ produces only a quadratic error $O(\norm{R_b}_2^2)$ when the kernel is positive semidefinite. For the half-line equation \eqref{eq:half}, a folded exponential weight avoids circular $L^2$ assumptions and yields exponential decay of $m-1$ and $m'$, while a weighted relative-entropy identity establishes $C>1/(4\sqrt\pi)$ and $C_1>1/32$.
   \item \emph{Self-cost and geometric-mean coordinates (Sections~\ref{sec:self}--\ref{sec:cross}).} On an interval, multiplying $\sqrt\rho$ by the two-sided boundary profile $M_h$ produces an $O(h^{3/2})$ residual, immediately giving the self-cost $F_h(\rho,\rho)$ to $O(h^3)$. For two unequal marginals, we introduce the canonical coordinate $Z$ with $Z'=\sqrt{X'Y'}$, in which the quadratic part of the cross-cost $D(z,w)$ matches the Euclidean self-cost $(z-w)^2$ and the remaining skew part $D_a$ starts at cubic order. Subtracting $\frac12(p(z)-p(w))$ projects the cubic term onto the third Hermite direction $H(r)=r^3/3-r/2$. Although $\mathbb E_h V=0$, the leading unconstrained variation $-V$ lowers the cost by $\frac12\mathbb E_h V^2$ at order $h^2$; we realize this variation to the required energy precision by constructing an explicit mixed-derivative stream function $B_h$ whose row and column integrals vanish identically.
   \item \emph{Higher dimensions and curvature (Section~\ref{sec:surface}).} Pulling $\nu$ back to $\Omega$ via $T$ yields a symmetric comparison accurate to $O(h^2)$ without requiring global positive semidefiniteness of the variable-coefficient kernel. Freezing the normal Gaussian marginal at each boundary point $p\in\partial\Omega$ fixes the local layer width $\sigma(p)=\sqrt{n(p)\cdot M(p)^{-1}n(p)}$, while the cofactor formula gives the tangential Jacobian $\det M\,|M^{-1}n|$ of $T$ on $\partial\Omega$ (whose determinant cancels against the transported density $g\circ T=f/\det M$). For affine maps on $C^3$ domains, expanding both the curved boundary graph and the tubular Jacobian yields the exact $\e^2$ curvature coefficient.
-  \item \emph{Third-order localization and rough interiors (Sections~\ref{sec:fifth}--\ref{sec:rough}).} At order $\e^{5/2}$, both the self-cost dual gain and the constrained skew energy localize in boundary strips of width $h$ and reduce to two half-line Hilbert-space projections ($D_+$ and $D_-$), whose sign combination $\mathcal K<-10^{-3}$ is certified by rational arithmetic in Appendix~\ref{sec:cert}--\ref{sec:sign-cert}. Finally, for rough continuous densities, sandwiching the self-cost by $Q_h(\sqrt\rho)$ and comparing $\mu$ with a fixed dilation converts the Sinkhorn bias into an invertible discrete second difference along a geometric scale orbit.
+  \item \emph{Non-affine Hessian geometry and feasibility (Section~\ref{sec:nonaffine}).} To compute the full $\e^2$ coefficient without differentiating $M$ twice, we introduce a midpoint-frame change of variables $w=(z+t)/2$, $k=(t-z)/2$ that renders $D_s=|w|^2-|k|^2$ exact with Jacobian $\sqrt{\det(I-C_*^2)}$, isolating the bulk cubic-tensor terms $|A|_G^2/48-|\tau|_G^2/64$. Near $\partial\Omega$, a regularized defining-function depth $R=F/D_F$ tracks the moving edge of the row integral, and an explicit tangential vector field reduces the ray-coordinate integral to the $G$-mean curvature $H_G$ and normal derivative $d\rho(N)$ via ordinary Euclidean divergence. To close the upper bound without spectral assumptions on the unfrozen kernel, we pair a symmetric averaging-kernel row repair with localized mixed-derivative antisymmetric atoms on a finite ball cover.
+  \item \emph{Lipschitz obstruction, cluster intervals, and finite sums (Section~\ref{sec:obstruction}).} On the unit ball, the explicit polynomial transport $T(x)=(\frac38+\frac58|x|^2)x$ combined with a radially oscillating Lipschitz density separates the three boundary scales $3t/2,t,9t/4$ and produces a nondegenerate cluster interval of amplitude $a_*>0$. Monotonicity of regularized costs forces the cluster set to be a compact interval on the fixed mesh $s_n=(n+1)^{-1/4}$ for every pair under Theorem~\ref{th:surface}. A self-contained Sinkhorn iteration analysis on compact metric spaces then yields the $O(t^3)$ finite-sum approximation $J(t)$, from which a contractive three-scale identity proves the Cauchy equivalence for $Z_n$ and oscillation recovery for $B_J$.
+  \item \emph{Third-order localization and rough interiors (Sections~\ref{sec:sign}--\ref{sec:rough}).} At order $\e^{5/2}$ on intervals, both the self-cost dual gain and the constrained skew energy localize in boundary strips of width $h$ and reduce to two half-line Hilbert-space projections ($D_+$ and $D_-$), whose sign combination $\mathcal K<-10^{-3}$ is certified by rational arithmetic in Appendix~\ref{sec:cert}--\ref{sec:sign-cert}. Finally, for rough continuous densities, sandwiching the self-cost by $Q_h(\sqrt\rho)$ and comparing $\mu$ with a fixed dilation converts the Sinkhorn bias into an invertible discrete second difference along a geometric scale orbit.
 \end{enumerate}
+
+\paragraph{Formal verification.}
+The main higher-dimensional theorems—Theorems~\ref{th:surface}--\ref{th:cauchy} (including the pointwise and integrated boundary cancellation when $L_\partial=0$)—together with the two-term interval expansion (Theorem~\ref{th:interval}) and the agreement of Theorem~\ref{th:nonaffine} with the one-dimensional and convex-domain affine coefficients, have been formally verified in Lean~4 under their corresponding formal hypotheses (293 local modules in standalone kernel replay, 292 nonempty modules checked individually by \texttt{leanchecker}, zero \texttt{sorry}, standard axioms \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound} only). By contrast, the nonconvex $C^3$ $O(h^5)$ remainder and planar turning-number corollary of Proposition~\ref{prop:curvature}, the third-order interval expansion (Theorem~\ref{th:fifth}, certified via the Python rational-arithmetic verifiers of Appendix~\ref{sec:cert}--\ref{sec:sign-cert}), the rough-regularity threshold (Theorem~\ref{th:rough}), and the exploratory numerical diagnostics (Section~\ref{sec:num}) are established in the text (with 11 standalone helper lemmas in \texttt{BoundaryChecks.lean}). The present manuscript provides a self-contained human-readable exposition of all proofs; the Lean~4 formalization, audit logs, and reproduction scripts accompany the v2.0.0 release at \url{https://github.com/ROMISUKI/SinkhornBoundary}.
 
 \section{Gaussian scaling and its boundary moments}\label{sec:profile}
 
@@ -670,6 +746,459 @@ so the logarithmic integral contributes $2ChP(U,f)+2C_1h^2\int_{\partial U}(\di 
 \emph{Affine subtraction.} Because $|x-My-b|^2-|M^{1/2}(x-y)|^2$ is separable and $|M^{1/2}(x-y)|^2\ge0$ vanishes on the diagonal, the diagonal is an optimal unregularized coupling on any domain $U$. Changing both variables by $M^{1/2}$ preserves relative entropy and satisfies $\Ent(f_{M^{1/2}})=\frac12(\Ent(f)+\Ent(f_M))$ (since $\Ent(f_A)=\Ent(f)-\log\det A$), giving the exact identity $F_h(\mu,\nu)=F_h[M^{1/2}U,f_{M^{1/2}}]$. Subtraction immediately yields the affine expansion. Finally, for $d=2$, orienting each component of $\partial U$ by rotating the outward normal by $+\pi/2$ identifies $H$ with the arc-length derivative of the normal angle, so $\int_{\partial U}H\dd S$ is $2\pi$ times the sum of turning numbers of the boundary components. Since these integer winding numbers are invariant along the continuous deformation $U\mapsto((1-t)I_2+tM)U$ ($0\le t\le1$) and likewise for $M^{1/2}$, and $\det M=1$ preserves area, $\Delta_M J=0$ and hence $\Delta_M B=0$ even for multiply connected planar domains.
 \end{proof}
 
+\section{Second-order bias for non-affine transport via the Hessian metric}\label{sec:nonaffine}
+
+In this section we prove Theorem~\ref{th:nonaffine}, establishing the complete $O(\e^2)$ expansion for general non-affine gradient transport maps $T=\nabla\Phi$ under the hypotheses of Theorem~\ref{th:surface} together with $f\in C^1(\overline\Omega)$ and a $C^3$ extension of $\Phi|_{\overline\Omega}$ to an open neighborhood of $\overline\Omega$. Throughout this section, we work in dimension $d\ge1$, write $h=\sqrt\e$, $M=DT$ on $\overline\Omega$ with $\lambda I_d\le M\le L I_d$, reserve $G=M$ for the Hessian Riemannian metric on $\Omega$ (distinct from the one-dimensional Gaussian kernel, denoted $K_1(r)=\pi^{-1/2}e^{-r^2}$ here), and set $\mathrm dV_G=\sqrt{\det M}\dd x$, $\rho=f/\sqrt{\det M}$, $A_{ijk}=\partial_k M_{ij}$, and $\tau_k=M^{ij}A_{ijk}=\partial_k\log\det M$. Generic constants are written $C',C''$ to avoid clashing with the universal boundary constant $C$. By the Jacobian identity $g(Tx)=f(x)/\det M(x)$ and $C^1$ regularity of $T^{-1}$ up to $\partial\Lambda$, $g$ is continuously differentiable up to $\partial\Lambda$ with differential $dg(Tx)\circ M(x)=d(f/\det M)(x)$. No derivatives of the zero extension outside $\overline\Omega$ or $\overline\Lambda$ are ever taken.
+
+\subsection{Duality with an approximate trial plan}
+Pulling the target coordinate back to $\Omega$ along $T$ gives two identical marginals $\mu=f\dd x$ on $\Omega$ and replaces $|x-T(y)|^2$ (up to a separable function integrating to $W_2^2(\mu,\nu)$) by the nonnegative Bregman transport gap $D(x,y)=2[\Phi(x)-\Phi(y)-T(y)\cdot(x-y)]=D_s(x,y)+D_a(x,y)$, where $D_s(x,y)=(x-y)\cdot(T(x)-T(y))$ and $D_a=D-D_s$. Because $T$ is a bijection between $\Omega$ and $\Lambda$, the pullback preserves relative entropy and identifies $E_{h^2}(\mu,\nu)-W_2^2(\mu,\nu)$ with the entropic infimum over $\Pi(\mu,\mu)$ for cost $D$.
+
+Rather than solving the exact nonlinear scaling equation for $D_s$, we construct an explicit symmetric trial density $P$ relative to the probability product $\mu\otimes\mu$:
+\begin{equation}\label{eq:na-trial}
+  P(x,y)=\frac{v_h(x)v_h(y)e^{-D_s(x,y)/h^2}}{(h\sqrt\pi)^d\sqrt{\rho(x)\rho(y)}},\qquad
+  V(x,y)=\frac{D_a(x,y)}{h^2}-\frac{\log\det M(y)-\log\det M(x)}{4},
+\end{equation}
+and set $K_{\mathrm{tilt}}=P e^{-V}$, where $v_h(x)=m(R(x)/h)$ uses the regularized boundary depth $R$ constructed in Section~\ref{sec:na-boundary}. Because $\rho=f/\sqrt{\det M}$ and $\Ent(g)=\Ent(f)-\int_\Omega f\log\det M\dd x$, we have $\int_\Omega\log\rho\dd\mu=\frac12(\Ent(f)+\Ent(g))$. Writing $\operatorname{klFun}(t)=t\log t+1-t\ge0$ and integrating against $\dd\mu^2=\dd(\mu\otimes\mu)$, the variational identity for any finite-entropy plan $Q\in\Pi(\mu,\mu)$ yields
+\[\begin{aligned}
+  &\frac{1}{h^2}\int D\dd Q+\KL(Q\mid\mu\otimes\mu)+d\log(h\sqrt\pi)+\frac{\Ent(f)+\Ent(g)}{2}\\
+  &\qquad = \underline F_h+\iint_{\Omega^2} K_{\mathrm{tilt}}\operatorname{klFun}\!\left(\frac{\mathrm dQ}{\mathrm d(K_{\mathrm{tilt}}\mu^2)}\right)\dd\mu^2,
+\end{aligned}\]
+where the explicit lower bound is
+\begin{equation}\label{eq:na-lower}
+  \underline F_h=2\int_\Omega\log v_h\dd\mu+1-\iint_{\Omega^2} K_{\mathrm{tilt}}\dd\mu^2\le F_h(\mu,\nu).
+\end{equation}
+Moreover, for any feasible finite-entropy coupling $Q=(1+b)P\mu^2\in\Pi(\mu,\mu)$, substituting $\mathrm dQ/\mathrm d(K_{\mathrm{tilt}}\mu^2)=(1+b)e^V$ gives the exact gap identity
+\begin{equation}\label{eq:na-gap}
+  0\le F_h(\mu,\nu)-\underline F_h
+  \le \iint_{\Omega^2} P\big[\operatorname{klFun}(1+b)+bV+e^{-V}-1+V\big]\dd\mu^2.
+\end{equation}
+In scaled displacement $r=(y-x)/h$, Lipschitz continuity of $M$ and $\log\det M$ gives $|V|\lesssim h(|r|+|r|^3)$, while ellipticity of $D_s$ and $D$ bounds both $P$ and $K_{\mathrm{tilt}}=Pe^{-V}$ by $C'h^{-d}e^{-c|r|^2}$. Since $P$ is symmetric and $V$ is antisymmetric, the linear term in $e^{-V}-1=-V+\frac12 V^2+O(|V|^3(1+e^{-V}))$ integrates to zero, yielding
+\begin{equation}\label{eq:na-K}
+  1-\iint_{\Omega^2} K_{\mathrm{tilt}}\dd\mu^2
+  = 1-\iint_{\Omega^2} P\dd\mu^2-\frac12\iint_{\Omega^2} PV^2\dd\mu^2+O(h^3).
+\end{equation}
+Similarly, whenever $|b|\le 1/2$ uniformly, the elementary bounds $\operatorname{klFun}(1+b)\le\frac12 b^2+4|b|^3$ and $e^{-V}-1+V\le\frac12 V^2+4|V|^3(1+e^{-V})$ control the integrand of \eqref{eq:na-gap} by
+\begin{equation}\label{eq:na-tilted}
+  P\left[\tfrac12(b+V)^2+4|b|^3+4|V|^3(1+e^{-V})\right].
+\end{equation}
+Thus our task splits cleanly into three parts: evaluating $\underline F_h$ to $o(h^2)$ in the interior (Section~\ref{sec:na-bulk}) and near the boundary (Section~\ref{sec:na-boundary}), and proving in Section~\ref{sec:na-feasible} that for every tolerance $\delta>0$ there exist $C_\delta,h_\delta>0$ and, for each $0<h<h_\delta$, an admissible perturbation $b_{h,\delta}$ satisfying $\|b_{h,\delta}\|_\infty\le C_\delta h$ and $\limsup_{h\downarrow0}h^{-2}\iint P(b_{h,\delta}+V)^2\dd\mu^2\le\delta$. (Notice the order of limits is essential: because the limiting Wick cubic is unbounded, a single sequence $b_h$ cannot simultaneously satisfy $\|b_h\|_\infty=O(h)$ and $\iint P(b_h+V)^2\dd\mu^2=o(h^2)$ when $A\not\equiv0$.)
+
+\subsection{Midpoint-frame change of variables and bulk cubic-tensor terms}\label{sec:na-bulk}
+A direct Taylor expansion of $D_s(x,y)=(x-y)\cdot(T(x)-T(y))$ to fourth order would appear to require second derivatives of $M=DT$. The following exact change of variables eliminates all second derivatives of $M$ while isolating the cubic tensor $A_{ijk}=\partial_k M_{ij}$.
+
+\begin{lemma}[Midpoint-frame transformation]\label{lem:midpoint}
+Fix $x\in\overline\Omega$, set $S=M(x)^{1/2}$, and for $y\in\overline\Omega$ define
+\[
+  z=S(y-x),\qquad t_x=S^{-1}(T(y)-T(x)),\qquad
+  w_x(y)=\frac{z+t_x}{2},\qquad k_x(y)=\frac{t_x-z}{2}.
+\]
+Then $w_x$ is a $C^1$ diffeomorphism from $\overline\Omega$ onto its image $\mathcal W_x=w_x(\overline\Omega)$ with $|w_x(y)-w_x(y')|\ge c|y-y'|$, and satisfies the exact identities
+\begin{equation}\label{eq:midpoint-exact}
+  D_s(x,y)=|w_x(y)|^2-|k_x(y)|^2,\qquad
+  \mathrm dV_G(y)=J_x(y)\dd w,
+\end{equation}
+where $L_x(y)=S^{-1}M(y)S^{-1}$, $C_*(y)=(L_x(y)-I)(L_x(y)+I)^{-1}$, and
+\[
+  J_x(y)=\frac{\sqrt{\det L_x(y)}}{\det((I+L_x(y))/2)}=\sqrt{\det(I-C_*(y)^2)}.
+\]
+\end{lemma}
+\begin{proof}
+The quadratic identity $|w|^2-|k|^2=z\cdot t_x=(y-x)\cdot(T(y)-T(x))=D_s(x,y)$ is immediate. For any $y,y'\in\overline\Omega$, setting $\Delta z=S(y-y')$ and $\Delta t_x=S^{-1}(T(y)-T(y'))$, strong monotonicity of $T$ gives $\Delta z\cdot\Delta t_x\ge c_0|\Delta z|^2$, whence $|\Delta w|^2=\frac14(|\Delta z|^2+|\Delta t_x|^2+2\Delta z\cdot\Delta t_x)\ge c'|y-y'|^2$, proving global injectivity and the lower Lipschitz bound. Differentiating $w_x(y)$ in $y$ gives $D_y w_x=\frac12(S+S^{-1}M(y))=\frac12(I+L_x(y))S$, so $\det(D_y w_x)=\det((I+L_x)/2)\det(S)$. Dividing $\sqrt{\det M(y)}=\det(S)\sqrt{\det L_x(y)}$ by $\det(D_y w_x)$ gives $J_x(y)$. Finally, since $L_x$ is symmetric positive definite, $I-C_*^2=(I+L_x)^{-1}[(I+L_x)^2-(L_x-I)^2](I+L_x)^{-1}=4L_x(I+L_x)^{-2}$, whose square-root determinant is $J_x$.
+\end{proof}
+
+In the $S^{-1}$-orthonormal frame at $x$, denote the orthonormal components of the cubic tensor and its trace by $\widehat A_x$ and $\widehat\tau_x$ (so $|\widehat A_x|=|A_x|_G$ and $|\widehat\tau_x|=|\tau_x|_G$). Then $D_y L_x|_{y=x}$ is represented by $\widehat A_x$, $C_*(x)=0$, and $D_y C_*|_{y=x}=\frac12\widehat A_x$. Since $w_x(y)=S(y-x)+O(|y-x|^2)$, Taylor expansion at $y=x$ yields uniformly for small $w=w_x(y)$:
+\[
+  k_x(y)=\tfrac14\widehat A_x(w,w,\cdot)+o(|w|^2),\qquad
+  J_x(y)=1-\tfrac18|\widehat A_x(w,\cdot,\cdot)|^2+o(|w|^2).
+\]
+To extract the bulk terms of $1-\iint P\dd\mu^2$, set $q=\sqrt\rho$ (distinct from the scaling prefactor of Section~\ref{sec:surface}, which differs by a determinant factor) so that $\dd\mu(x)=q(x)^2\dd V_G(x)$ and
+\begin{equation}\label{eq:na-defect-split}
+\begin{aligned}
+  1-\iint_{\Omega^2} P\dd\mu^2
+  &=\frac12\iint_{\Omega^2}\big(q(x)-q(y)\big)^2\frac{v_h(x)v_h(y)e^{-D_s/h^2}}{(h\sqrt\pi)^d}\dd V_G(x)\dd V_G(y)\\
+  &\qquad+\int_\Omega \big(1-I_h(x)\big)\dd\mu(x),
+\end{aligned}
+\end{equation}
+where $I_h(x)=v_h(x)\int_\Omega v_h(y)(h\sqrt\pi)^{-d}e^{-D_s(x,y)/h^2}\dd V_G(y)$.
+
+For the Dirichlet term in \eqref{eq:na-defect-split}, substituting $y=x+hu$ and using $f\in C^1(\overline\Omega)$, $M\in C^1(\overline\Omega)$ (hence $q\in C^1(\overline\Omega)$), $v_h\to 1$ in the interior, and dominated convergence gives
+\[\begin{aligned}
+  &\frac{1}{2h^2}\iint_{\Omega^2}\big(q(x)-q(y)\big)^2\frac{v_h(x)v_h(y)e^{-D_s/h^2}}{(h\sqrt\pi)^d}\dd V_G(x)\dd V_G(y)\\
+  &\qquad\longrightarrow \frac14\int_\Omega |dq|_G^2\dd V_G
+  =\frac1{16}\int_\Omega \rho\,|d\log\rho|_G^2\dd V_G.
+\end{aligned}\]
+For the row defect $1-I_h(x)$, apply Lemma~\ref{lem:midpoint} with $\xi=w_x(y)/h$ on the transformed domain $U_{x,h}=h^{-1}w_x(\overline\Omega)$ and write $\gamma(\dd\xi)=\pi^{-d/2}e^{-|\xi|^2}\dd\xi$:
+\[
+  1-I_h(x)=e_{\mathrm{chart}}(x)-v_h(x)\int_{U_{x,h}} v_h(y(\xi))\big(J_x(y(\xi))e^{|k_x(y(\xi))|^2/h^2}-1\big)\dd\gamma(\xi),
+\]
+where the pure boundary-chart defect is
+\begin{equation}\label{eq:echart}
+  e_{\mathrm{chart}}(x)=1-m\!\left(\frac{R(x)}{h}\right)\int_{U_{x,h}} m\!\left(\frac{R(y(\xi))}{h}\right)\dd\gamma(\xi).
+\end{equation}
+Because $|k_x|\lesssim |w|^2$, $|J_x-1|\lesssim |w|^2$, and $|\xi|^2-|k_x|^2/h^2=D_s(x,y)/h^2\ge c|\xi|^2$, the Lebesgue $\dd\xi$-integrand $\pi^{-d/2}e^{-|\xi|^2}\big(J_x e^{|k_x|^2/h^2}-1\big)/h^2$ is dominated on $U_{x,h}$ by $C'(|\xi|^4+|\xi|^2)e^{-c'|\xi|^2}$, while $\big(J_x e^{|k_x|^2/h^2}-1\big)/h^2$ converges at every interior point $(x,\xi)$ to $\frac1{16}|\widehat A_x(\xi,\xi,\cdot)|^2-\frac18|\widehat A_x(\xi,\cdot,\cdot)|^2$. Under the Gaussian $\gamma$ of covariance $I_d/2$, Wick pairing gives
+\[
+  \int_{\R^d}|\widehat A_x(\xi,\xi,\cdot)|^2\dd\gamma(\xi)=\frac{2|A_x|_G^2+|\tau_x|_G^2}{4},\qquad
+  \int_{\R^d}|\widehat A_x(\xi,\cdot,\cdot)|^2\dd\gamma(\xi)=\frac{|A_x|_G^2}{2}.
+\]
+Consequently, multiplying by $-1$ and integrating against $\dd\mu=\rho\dd V_G$, the bulk part of $\int(1-I_h)\dd\mu$ divided by $h^2$ converges to
+\[
+  \int_\Omega \rho\left(\frac{|A|_G^2}{32}-\frac{|\tau|_G^2}{64}\right)\mathrm dV_G.
+\]
+Finally, for the skew term $-\frac12\iint PV^2\dd\mu^2$ in \eqref{eq:na-K}, integrating along the chord $u=y-x$ gives the exact representation $D_a(x,y)=\int_0^1 (2s-1)M(x+su)[u,u]\dd s$. Expanding $M(x+su)=M(x)+sA_x(u,\cdot,\cdot)+o(|u|)$ and using $\int_0^1(2s-1)s\dd s=1/6$, we obtain at every interior point $x$, in the $S^{-1}$-orthonormal scaled displacement $\tilde r=S(y-x)/h$,
+\begin{equation}\label{eq:wick-cubic}
+  \frac{V(x,y)}{h}\longrightarrow W_x^{(3)}(\tilde r):=\frac16\Big(\widehat A_x(\tilde r,\tilde r,\tilde r)-\tfrac32\widehat\tau_x(\tilde r)\Big).
+\end{equation}
+Under $\gamma$, of the $15$ Wick pairings of $\widehat A_x(\tilde r,\tilde r,\tilde r)^2$, six cross all three slots (yielding $6\cdot 2^{-3}|A_x|_G^2=\frac34|A_x|_G^2$) and nine contract two indices within each factor (yielding $\frac98|\tau_x|_G^2$); the linear subtraction $-\frac32\widehat\tau_x(\tilde r)$ cancels the nine contractions identically, leaving $\int_{\R^d} W_x^{(3)}(\tilde r)^2\dd\gamma(\tilde r)=|A_x|_G^2/48$. Hence $-\frac1{2h^2}\iint PV^2\dd\mu^2\to -\int_\Omega\rho\frac{|A|_G^2}{96}\dd V_G$. Adding this to $\frac{|A|_G^2}{32}-\frac{|\tau|_G^2}{64}$ yields the exact interior integrand of $\mathcal B(M,\rho)$ in \eqref{eq:B-hessian}:
+\[
+  \int_\Omega \rho\left(\frac{|d\log\rho|_G^2}{16}+\frac{|A|_G^2}{48}-\frac{|\tau|_G^2}{64}\right)\mathrm dV_G.
+\]
+
+\subsection{Moving boundary edge and reduction to Hessian mean curvature}\label{sec:na-boundary}
+It remains to evaluate the boundary contribution
+\begin{equation}\label{eq:na-bdy-total}
+  2\int_\Omega \ell\!\left(\frac{R(x)}{h}\right)\dd\mu(x)+\int_\Omega e_{\mathrm{chart}}(x)\dd\mu(x),
+  \qquad \ell=\log m.
+\end{equation}
+Choose a $C^2$ defining function $F$ on a neighborhood of $\overline\Omega$ that equals the inward signed Euclidean distance near $\partial\Omega$, is strictly positive on $\Omega$, vanishes on $\partial\Omega$, and is smoothly capped to a positive constant well inside $\Omega$. Define
+\begin{equation}\label{eq:depth-def}
+  J_F=M^{-1}\nabla F,\qquad D_F=\big(F^2+dF(J_F)\big)^{1/2},\qquad
+  R=\frac{F}{D_F},\qquad N=-\frac{J_F}{D_F}.
+\end{equation}
+Because $F=0$ on $\partial\Omega$ and $F>0$ inside, $D_F>0$ throughout $\overline\Omega$ and equals $|\nabla F|\sigma$ on $\partial\Omega$, while $N$ extends the $G$-unit outward normal $M^{-1}n/\sigma$ to $\overline\Omega$ with squared $G$-norm $G(N,N)=dF(J_F)/D_F^2=1-R^2$. Differentiating $G(N,N)=1-R^2$ along $N$ on $\partial\Omega$ shows that $G(\nabla^G_N N,N)=0$, so the tangential trace $H_G=\operatorname{tr}_{T\partial\Omega}(\nabla^G N)$ coincides on $\partial\Omega$ with the full covariant divergence
+\[
+  H_G=\operatorname{div}_G N=\operatorname{div} N+\tfrac12 d\log\det M(N).
+\]
+
+\begin{lemma}[Chart decay and quadratic edge expansion]\label{lem:chart-decay}
+For $x\in\Omega$, set $s=R(x)/h$, $t(\xi)=R(y(\xi))/h$ on $U_{x,h}$, and $z=n_x\cdot\xi$, where $n_x=-S_x^{-\top}\nabla F(x)/|S_x^{-\top}\nabla F(x)|$ near $\partial\Omega$ (and any unit vector deep inside). Then uniformly over $x\in\Omega$ and small $h>0$:
+\begin{equation}\label{eq:chart-est}
+  |t(\xi)-(s-z)|\le C'h(s+|\xi|)^2\quad(\xi\in U_{x,h}),\qquad
+  |e_{\mathrm{chart}}(x)|\le C''he^{-c's}.
+\end{equation}
+Moreover, fix an interior point $x_0\in\Omega$ and parametrize $\overline\Omega$ by rays $X(u)=p+u v_c$ ($0\le u\le 1$) from boundary points $p=x_0+r(\theta)\theta\in\partial\Omega$ with $v_c=x_0-p$. Uniformly in $\theta$, $R(X(u))\ge c_0 u$ and $|R(X(u))-au|\le C_0 u^2$, where $a=dF(v_c)/D_F(p)>0$. For any fixed $\tau>0$, as $h\downarrow0$ we have $x_h=X(h\tau)\in\Omega$ with $s_h=R(x_h)/h\to s=a\tau>0$, and
+\begin{equation}\label{eq:Bs-limit}
+  \frac{s_h-n_{x_h}\cdot\xi_h-R(y_h)/h}{h}\longrightarrow B_s(\xi)
+  :=P_p(w_T,w_T)+2sP_p(N,w_T)+p_0(2sz-z^2),
+\end{equation}
+whenever $\xi_h=w_{x_h}(y_h)/h\to\xi$ with $y_h\in\overline\Omega$, where $w=S_p^{-1}\xi=w_T+zN(p)$ ($w_T\in T_p\partial\Omega$), $P_p(u_1,u_2)=(-D^2F[u_1,u_2]+dF(\Gamma(u_1,u_2)))/(2D_F(p))$, and $p_0=P_p(N,N)$.
+\end{lemma}
+\begin{proof}
+Because $D_F-|S_x^{-\top}\nabla F(x)|=O(F(x)^2)$ near $\partial\Omega$, second-order Taylor expansion of $F$ and $T$ at $x$ combined with first-order Lipschitz control of $D_F$ and $S_x(y-x)=h\xi-k_x(y)$ yields the first bound in \eqref{eq:chart-est}. To obtain the exponential chart decay, compare $e_{\mathrm{chart}}(x)$ with the flat half-space identity $m(s)\int_{z<s}m(s-z)\dd\gamma(\xi)=1$, and split the zero extension of $m$ into the step $m(0)\mathbf1_{[0,\infty)}$ plus the continuous function $(m-m(0))\mathbf1_{[0,\infty)}$. For the continuous part, the exponential bound on $m'$ in \eqref{eq:decay} handles $|\xi|\le s/2$ while the Gaussian tail handles $|\xi|>s/2$. For the step, if an exterior point $\xi\notin U_{x,h}$ disagrees with the half-space $\{z<s\}$, stop the segment from $0$ to $\xi$ at its first exit from $U_{x,h}$, where $t=0$; applying the first inequality of \eqref{eq:chart-est} at the exit point confines all indicator disagreements to $|z-s|\le C'h(s+|\xi|)^2$. For small $hs$, separating the Gaussian tail $|\xi|\gtrsim h^{-1}$ leaves a disagreement strip whose normal width is bounded by $O(h(s^2+|\xi_T|^2))$ (where $\xi_T=\xi-zn_x$), which integrates against $\gamma$ to $O(he^{-c's})$; when $hs$ is bounded below, an inscribed ball inside $U_{x,h}$ and the decay of $m-1$ give the same bound. Uniformity of $a>0$ and the ray bounds $R(X(u))\ge c_0u$, $|R(X(u))-au|\le C_0u^2$ follow from convexity of $\Omega$ and $C^1$ regularity of $D_F$.
+
+For the exact limit \eqref{eq:Bs-limit}, expand $F(y_h)$ to second order using $S_{x_h}(y_h-x_h)=h\xi_h-\frac14 h^2 S_p^{-1}\widehat A_p(w,w,\cdot)+o(h^2)$ and expand $D_F(y_h)$ to first order at $x_h$:
+\[
+  B_s(\xi)=-\frac{D^2F[w,w]}{2D_F}-\frac14 n_*\cdot S_p^{-\top}D^2T[w,w]+\frac{dD_F(w)}{D_F}(s-z),
+\]
+where $n_*=-S_p^{-\top}\nabla F/D_F=S_p N$. Since $\Gamma(w,w)=\frac12 M^{-1}D^2T[w,w]$ and $n_*\cdot S_p^{-\top}D^2T[w,w]=-2dF(\Gamma(w,w))/D_F$, the first two terms equal $P_p(w,w)$. Differentiating $D_F^2=F^2+G^{-1}(\nabla F,\nabla F)$ at $p\in\partial\Omega$ gives $dD_F(w)/D_F=2P_p(N,w)$. Decomposing $w=w_T+zN$ immediately yields \eqref{eq:Bs-limit}.
+\end{proof}
+
+To pass to the limit in $e_{\mathrm{chart}}(X(h\tau))/h$ at fixed $\tau>0$ ($s=a\tau>0$), we track the moving boundary in the moving orthogonal coordinates $z_h=n_{x_h}\cdot\xi_h=s_h+h\eta$ (with $\xi_{h,T}=\xi_h-z_h n_{x_h}$). For an exterior point $\xi_h\notin U_{x_h,h}$, stop the ray from $0$ to $\xi_h$ at its first exit $\lambda_h\xi_h\in\partial U_{x_h,h}$ ($0<\lambda_h<1$), where $R=0$. The height bound \eqref{eq:chart-est} forces $\lambda_h\to1$ at fixed $s>0$, so applying \eqref{eq:Bs-limit} at the exit point $\lambda_h\xi_h$ yields
+\[
+  \frac{(1-\lambda_h)s_h}{h}=\frac{s_h-n_{x_h}\cdot(\lambda_h\xi_h)-0}{h}-\lambda_h\eta
+  \longrightarrow B_s(\xi)-\eta\qquad(\xi=\xi_T+sn_*),
+\]
+and the same expansion on interior points shows that, off the null threshold $\eta=-B_s(\xi)$, eventual membership $\xi_h\in U_{x_h,h}$ is equivalent to $\eta<-B_s(\xi)$. On the rescaled strip, the indicator difference is dominated by the integrable majorant $C'e^{-cs}e^{-|\xi_T|^2/2}(1+\eta^2)^{-1}$, and the signed step difference integrates in $\eta$ to
+\[
+  \int_{\R}\big(\mathbf1_{\eta<0}-\mathbf1_{\eta<-B_s(\xi)}\big)\dd\eta=B_s(\xi).
+\]
+Multiplying by $m(0)$ and combining with the continuous $m'$ part yields
+\[\begin{aligned}
+  \lim_{h\downarrow0}\frac{e_{\mathrm{chart}}(X(h\tau))}{h}
+  &=\mathcal V_p(s)\\
+  &:=m(s)\left[\mathbb E\big[\mathbf1_{Z<s}B_s(\Xi)m'(s-Z)\big]
+    +m(0)\frac{e^{-s^2}}{\sqrt\pi}\mathbb E\big[B_s(\Xi_T+sn_*)\big]\right],
+\end{aligned}\]
+where $\Xi\sim\gamma$, $Z=n_*\cdot\Xi$, and $\Xi_T=\Xi-Zn_*$. Notice that the jump term is essential even for constant densities.
+
+Define the truncated profile function $m_+(u)=m(u)\mathbf1_{[0,\infty)}(u)$ and its Stieltjes/distributional derivative measure $\mathrm dm_+(u)=m'(u)\mathbf1_{(0,\infty)}(u)\dd u+m(0)\delta_0(\mathrm du)$ on $[0,\infty)$, so that $K_1*m_+=1/m$ on $[0,\infty)$ by \eqref{eq:half} and $K_1*\mathrm dm_+=(K_1*m_+)'=(1/m)'=-\ell'/m$. In $B_s(\Xi)$, the cross term $2sP_p(N,w_T)$ has zero tangential mean; under $\Xi_T\sim\mathcal N(0,\frac12 I_{d-1})$, the tangential quadratic form $P_p(w_T,w_T)$ has mean $\frac12\operatorname{tr}_{T\partial\Omega,G}(P_p)=\frac14\operatorname{tr}_{T\partial\Omega,G}(2P_p)=\frac14 H_G(p)$ (since $2P_p=\mathrm{II}_G$ on $T_p\partial\Omega$); and the normal term has $2sz-z^2=s^2-u^2$ with $u=s-z$. Integrating $\mathcal V_p(s)$ over $s\in[0,\infty)$ therefore yields
+\begin{align*}
+  \int_0^\infty \mathcal V_p(s)\dd s
+  &=-\frac{H_G(p)}{4}\int_0^\infty\ell'(s)\dd s
+   +p_0\int_0^\infty m(s)\int_{[0,\infty)} K_1(s-u)(s^2-u^2)\dd m_+(u)\dd s\\
+  &=\frac{H_G(p)}{8}+4C_1 p_0,
+\end{align*}
+where the first term uses $\ell(0)=1/2$; in the second, the $s^2$ term evaluates via $K_1*\mathrm dm_+=-\ell'/m$ to $-\int_0^\infty s^2\ell'(s)\dd s=2C_1$, while in the $-u^2$ term the $\delta_0$ atom vanishes against $u^2$, so Fubini's theorem and $\int_0^\infty m(s)K_1(s-u)\dd s=1/m(u)$ give $-\int_0^\infty u^2\ell'(u)\dd u=2C_1$.
+
+Now expand \eqref{eq:na-bdy-total} in the ray coordinates $X(u)=p+uv_c$ ($u=h\tau$), where $\dd x=r(\theta)^d(1-u)^{d-1}\dd u\dd\theta$ ($\dd\theta$ normalized with total mass $d|B_1|$). At $p\in\partial\Omega$, set $l=dF(v_c)>0$, $a=l/D_F$, $b=(D^2F[v_c,v_c]/2-a\,dD_F(v_c))/D_F$ (so $R(X(u))=au+bu^2+o(u^2)$), and $j_1=df(v_c)-(d-1)f$ (the linear coefficient of $(1-u)^{d-1}f(X(u))$). By the uniform ray bounds of Lemma~\ref{lem:chart-decay} and the exponential decay of $\ell,\ell'$, the normalized difference quotient for \eqref{eq:na-bdy-total} in $\tau$ is uniformly dominated by $C'(1+\tau+\tau^2)e^{-c_1\tau}$ (also beyond $h\tau\ge 1$), justifying dominated convergence in both $\tau$ and $\theta$. Expanding $2\int\ell(R/h)\dd\mu$ to order $h^2$ using $\int_0^\infty s^2\ell'(s)\dd s=-2C_1$ and combining with $\int_0^\infty\mathcal V_p(a\tau)\dd\tau=\frac1a(\frac{H_G}{8}+4C_1p_0)$ gives:
+\begin{itemize}
+  \item At order $h$: $2C\int r(\theta)^d\frac{f(p)}{a(p)}\dd\theta=2C\int_{\partial\Omega} f\sigma\dd S$, since $r^d|\nabla F|\dd\theta/l=\dd S$ and $D_F/|\nabla F|=\sigma$.
+  \item At order $h^2$: the boundary integral
+  \begin{equation}\label{eq:ray-bdy}
+    \int r(\theta)^d\left[2C_1\left(\frac{j_1}{a^2}-\frac{2fb}{a^3}\right)
+      +\frac{f}{a}\left(\frac{H_G}{8}+4C_1 p_0\right)\right]\dd\theta.
+  \end{equation}
+\end{itemize}
+To eliminate the ray-coordinate artifacts $(x_0,v_c,a,b,j_1)$ without differentiating a boundary parametrization, we invoke an exact Euclidean divergence identity. Put $v_c(x)=x_0-x$, $l(x)=dF(v_c(x))$, and define the $C^1$ tangential vector field on $\overline\Omega$:
+\[
+  W_{\mathrm{tan}}=f\,\frac{l}{l^2+F^2}\Big[(D_F^2-F^2)v_c-lJ_F\Big].
+\]
+Because $dF(J_F)=D_F^2-F^2$, we have $dF(W_{\mathrm{tan}})\equiv0$ throughout $\overline\Omega$, while $l^2+F^2>0$ everywhere on $\overline\Omega$ (as $F>0$ inside and $l>0$ on $\partial\Omega$ by convexity). Direct computation on $\partial\Omega$ using $\operatorname{div}v_c=-d$ and $dl(v_c)=D^2F[v_c,v_c]-l$ yields the exact pointwise identity
+\begin{equation}\label{eq:div-id}
+  \frac{j_1}{a^2}-\frac{2fb}{a^3}=\frac{\operatorname{div}W_{\mathrm{tan}}+\operatorname{div}(fJ_F)}{l}.
+\end{equation}
+For any smooth bump $\beta\in C_c^\infty((0,1))$ with $\int_0^1\beta=1$, the field $\beta(F/h)W_{\mathrm{tan}}$ is compactly supported and $C^1$ in $\Omega$, and its divergence equals $\beta(F/h)\operatorname{div}W_{\mathrm{tan}}$ because $dF(W_{\mathrm{tan}})=0$. Integrating over $\Omega$ gives zero; dividing by $h$ and taking the thin-layer limit $h\downarrow0$ along the rays proves $\int r^d(\operatorname{div}W_{\mathrm{tan}}/l)\dd\theta=0$. For the remaining term in \eqref{eq:div-id}, substituting $J_F=-D_F N$ and $dD_F(N)=2D_F p_0$ gives
+\[
+  \operatorname{div}(fJ_F)=-D_F\big[df(N)+f\operatorname{div}N+2fp_0\big].
+\]
+Since $D_F/l=1/a$, the term $-4C_1 f p_0/a$ cancels $+4C_1 f p_0/a$ in \eqref{eq:ray-bdy} identically! Finally, writing $\rho=f e^{-\omega}$ with $\omega=\frac12\log\det M$ and $H_G=\operatorname{div}N+d\omega(N)$, we obtain
+\[
+  -\big(df(N)+f\operatorname{div}N\big)
+  =-e^\omega\big(d\rho(N)+H_G\rho\big),
+\]
+and multiplying by $\frac{D_F}{l}r^d\dd\theta=\frac{D_F}{|\nabla F|}\dd S=\sigma\dd S$ (so $e^\omega\sigma\dd S=\mathrm dS_G$) turns \eqref{eq:ray-bdy} into the exact boundary integral of $\mathcal B(M,\rho)$ in \eqref{eq:B-hessian}:
+\[
+  \int_{\partial\Omega}\left[-2C_1\,d\rho(N)+\big(\tfrac18-2C_1\big)H_G\rho\right]\mathrm dS_G.
+\]
+
+\paragraph{The target self-cost on possibly nonconvex $\Lambda$.}
+To expand $F_h(\nu,\nu)$ without assuming convexity of $\Lambda$, we pull both coordinates back to the convex label set $\overline\Omega$ via $T$ and use the exact target chart and trial data
+\[
+  w_x^Y(y)=T(y)-T(x),\qquad \mathrm dV_Y=\det M\dd x,\qquad
+  \rho_Y=\frac{f}{\det M}=g\circ T,\qquad V_Y\equiv0.
+\]
+The pulled-back metric on $\Omega$ is $M^2$ with connection $\Gamma_Y=M^{-1}D^2T$ on constant vectors. Because $w_x^Y$ is exact, its Jacobian relative to $\mathrm dV_Y$ is identically $1$, there is no chord correction ($k_x^Y\equiv0$), and there is no skew potential ($V_Y\equiv0$), while the lower Lipschitz bound for $T$ supplies Gaussian domination and the row repair remains on the convex source labels. Thus the bulk integral yields purely the target Fisher information $\frac1{16}\int_\Lambda(|dg|^2/g)\dd y$. Replacing $M$ by $M^2$ in \eqref{eq:depth-def} and $\Gamma$ by $\Gamma_Y$ in $P_p$, the identical ray-and-divergence reduction maps $N$ under $M$ to the outward unit normal $n_\Lambda(Tx)$, maps the traced shape to the Euclidean mean curvature $H_\Lambda(Tx)$ (independent of the smooth extension of $n_\Lambda$), and multiplies surface area by $\det M\,|M^{-1}n|$, recovering $\mathcal B(I,g)$ on $\Lambda$ exactly.
+
+\subsection{Marginal-preserving feasibility without spectral hypotheses}\label{sec:na-feasible}
+We now close the upper bound in \eqref{eq:na-gap} without requiring global positive semidefiniteness of the unfrozen kernel $P$, by constructing for each $\delta>0$ a family of admissible perturbations $b_{h,\delta}=(R_e+J_{h,\delta})/P$ satisfying $\|b_{h,\delta}\|_\infty\le C_\delta h$ and $\limsup_{h\downarrow0}h^{-2}\iint P(b_{h,\delta}+V)^2\dd\mu^2\le\delta$.
+
+\paragraph{Symmetric row repair.}
+Let $e(x)=1-\int_\Omega P(x,y)\dd\mu(y)$ be the row defect of $P$. The estimates of Sections~\ref{sec:na-bulk}--\ref{sec:na-boundary} yield $\|e\|_\infty=O(h)$ and $\|e\|_2=o(h)$: the extra factor $q(y)/q(x)-1$ is $O(h|r|)$ and, divided by $h$, integrates to zero at every interior differentiability point by oddness, while the boundary layer has width $O(h)$. Choose a nonnegative continuous averaging kernel $k(x,y)$ supported on $\{|x-y|\le h\}$ with $\int_\Omega k(x,y)\dd\mu(y)=1$ and $k\le C'h^{-d}$ (obtained by normalizing $(1-|x-y|/h)_+$, using interior cones and $f>0$ for the denominator bound), and set
+\[
+  R_e(x,y)=e(x)k(x,y)+e(y)k(y,x)-\int_\Omega e(z)k(z,x)k(z,y)\dd\mu(z).
+\]
+By Fubini's theorem, $R_e$ is symmetric and has exact row integral $e(x)$. Its support lies in $\{|x-y|\le 2h\}$, where $P\ge c_1 h^{-d}$, and the column integrals of $k$ are uniformly bounded. Hence $|R_e/P|\le C'\|e\|_\infty=O(h)$ and, applying weighted Cauchy--Schwarz with weight $k(z,x)k(z,y)$ to the third term,
+\[
+  \iint_{\Omega^2}\frac{R_e^2}{P}\dd\mu^2\le C'\|e\|_2^2=o(h^2).
+\]
+
+\paragraph{Localized mixed-derivative skew correction.}
+In original affine coordinates $r=(y-x)/h$, the desired first-order antisymmetric density relative to $\dd x\dd y$ (with $h^{1-d}$ factored out) is
+\[
+  F_{\mathrm{skew}}(x,r)=-f(x)\sqrt{\det M_x}\,\pi^{-d/2}e^{-M_x[r,r]}
+  \frac{A_x[r,r,r]-\frac32\tau_x(r)}{6}.
+\]
+Fix a localization parameter $\delta_0\in(0,1]$ and let $K_M$ be a Lipschitz constant for $M$ on $\overline\Omega$. Cover $\overline\Omega$ by finitely many balls $B(z_i,a/2)$ with centers $z_i\in\overline\Omega$ and radius $a=\delta_0\lambda/(2(K_M+1))$, choose smooth bumps $\beta_i\equiv 1$ on $B(z_i,a/2)$ supported in $B(z_i,a)$, and pick a $C^1$ function $u_0$ positive on $\Omega$ and vanishing outside $\Omega$. Set
+\[
+  \eta_i=\frac{u_0\beta_i}{\big(a+\sum_j u_0^2\beta_j^2\big)^{1/2}},\qquad
+  B_i=(1+\delta_0)M_{z_i}.
+\]
+Then $\sum_i\eta_i^2\in[u_0^2/(a+u_0^2),1]$ tends to $1$ pointwise in $\Omega$ as $\delta_0\downarrow0$, and whenever $x,y\in\overline\Omega\cap B(z_i,a)$, their chord lies in $\overline\Omega\cap B(z_i,a)$ (by convexity) and satisfies the strict quadratic gap
+\[
+  B_i-\overline M_{xy}\ge\tfrac12\delta_0\lambda I_d,
+  \qquad \overline M_{xy}=\int_0^1 M\big(x+\theta(y-x)\big)\dd\theta.
+\]
+On each ball $B(z_i,a)$, freeze the symmetric cubic tensor $-f(z_i)\sqrt{\det M(z_i)}\,\pi^{-d/2}A_{z_i}/6$, decompose it by polarization into a finite linear combination of cubes of linear forms $\sum_m \alpha_{i,m}(B_i u_{i,m}\cdot r)^3$, and subtract the corresponding $B_i^{-1}$-contraction $\frac32 B_i[u_{i,m},u_{i,m}](B_i u_{i,m}\cdot r)$. By continuity of $(f,M,A)$ on $\overline\Omega$, $\sum_i\eta_i^2\to1$, and a uniform Gaussian majorant for the weighted squared error, for any prescribed tolerance $\delta>0$ choosing $\delta_0$ sufficiently small yields a finite sum $F_{\mathrm{approx}}$ of elementary atoms
+\begin{equation}\label{eq:na-atom}
+  \alpha_{i,m}\,\eta_i(x)^2\Big[(B_i u_{i,m}\cdot r)^3-\tfrac32 B_i[u_{i,m},u_{i,m}](B_i u_{i,m}\cdot r)\Big]e^{-B_i[r,r]}
+\end{equation}
+whose weighted $L^2$-error against $F_{\mathrm{skew}}$ is at most $\delta$. For each atom, form the antisymmetric density given by minus the mixed directional derivative in directions $(u_{i,m},u_{i,m})$ (one in $x$, one in $y$) of
+\[
+  \alpha_{i,m}\,h^{3-d}\eta_i(x)\eta_i(y)\psi_{i,m}\!\left(\frac{y-x}{h}\right),\qquad
+  \psi_{i,m}(r)=\frac14(B_i u_{i,m}\cdot r)e^{-B_i[r,r]}.
+\]
+Because $\eta_i$ and its gradient vanish outside $\overline\Omega$, both marginals vanish identically by integration by parts. The second directional derivative of $\psi_{i,m}$ along $u_{i,m}$ reproduces the polynomial-Gaussian factor in \eqref{eq:na-atom}, and the chord gap $B_i-\overline M_{xy}\ge\frac12\delta_0\lambda I_d$ provides a strict Gaussian envelope whenever $\eta_i(x)\eta_i(y)$ or its derivatives are nonzero. Dividing the finite sum by $f(x)f(y)$ yields an antisymmetric zero-margin density $J_{h,\delta}$ relative to $\dd\mu^2$ with $\|J_{h,\delta}/P\|_\infty\le C_\delta h$ and
+\[
+  \lim_{h\downarrow0}\frac{1}{h^2}\iint_{\Omega^2} P\left(\frac{J_{h,\delta}}{P}+V\right)^2\dd\mu^2
+  =\iint_{\Omega\times\R^d}\frac{|F_{\mathrm{approx}}(x,r)-F_{\mathrm{skew}}(x,r)|^2}
+    {f(x)\sqrt{\det M_x}\,\pi^{-d/2}e^{-M_x[r,r]}}\dd x\dd r\le\delta.
+\]
+Setting $b_{h,\delta}=(R_e+J_{h,\delta})/P$, we obtain a valid positive coupling $Q=(1+b_{h,\delta})P\mu^2\in\Pi(\mu,\mu)$ for $0<h<h_\delta$ (since $\|b_{h,\delta}\|_\infty\le C_\delta h$) with $\limsup_{h\downarrow0}h^{-2}\iint P(b_{h,\delta}+V)^2\dd\mu^2\le\delta$. Substituting into \eqref{eq:na-gap}--\eqref{eq:na-tilted}, dividing by $h^2$, taking $\limsup_{h\downarrow0}$ at fixed $\delta$, and finally sending $\delta\downarrow0$ yields $F_h(\mu,\nu)-\underline F_h=o(h^2)$.
+
+\subsection{Proof of Theorem~\ref{th:nonaffine}, consistency, and boundary cancellation}
+\begin{proof}[Proof of Theorem~\ref{th:nonaffine}]
+Combining the bulk evaluation of Section~\ref{sec:na-bulk}, the boundary reduction of Section~\ref{sec:na-boundary}, and the $o(h^2)$ feasibility bound of Section~\ref{sec:na-feasible} establishes
+\[
+  F_h(\mu,\nu)=2Ch\int_{\partial\Omega} f\sigma\dd S+h^2\mathcal B(M,\rho)+o(h^2),
+\]
+together with the Euclidean expansions $F_h(\mu,\mu)=2Ch\int_{\partial\Omega}f\dd S+h^2\mathcal B(I,f)+o(h^2)$ and $F_h(\nu,\nu)=2Ch\int_{\partial\Lambda}g\dd S+h^2\mathcal B(I,g)+o(h^2)$. Subtracting half of each self-cost and multiplying by $h^2=\e$ proves \eqref{eq:nonaffine}.
+
+To prove the automatic boundary cancellation \eqref{eq:matched-limit}, suppose $L_\partial=0$. By Theorem~\ref{th:surface}, $M(x)n(x)=n(x)$ at every $x\in\partial\Omega$. Define the three families ($i=0,1,2$, corresponding to the source self, cross, and target self terms)
+\[
+  J_i=M^{-i}\nabla F,\qquad D_i=\big(F^2+dF(J_i)\big)^{1/2},\qquad
+  N_i=-\frac{J_i}{D_i},\qquad \omega_i=\frac{i}{2}\log\det M.
+\]
+At every point of $\partial\Omega$, $M^{-1}n=n$ implies $J_0=J_1=J_2=\nabla F$, $D_0=D_1=D_2=|\nabla F|$, and $N_0=N_1=N_2=n$. By symmetry of $M^{-1}$,
+\[
+  dF(J_0+J_2-2J_1)=D_0^2+D_2^2-2D_1^2=|J_1-J_0|^2.
+\]
+Because $J_1-J_0$ vanishes on $\partial\Omega$, the right-hand side vanishes to second order on $\partial\Omega$ (so its first differential vanishes there), whence $dD_0+dD_2=2dD_1$ on $\partial\Omega$. Furthermore, $J_0+J_2-2J_1$ vanishes identically along $\partial\Omega$, so its derivative kills all tangent vectors; differentiating $dF(J_0+J_2-2J_1)=|J_1-J_0|^2$ in the normal direction shows that its normal diagonal derivative vanishes as well. Taking traces in $J_i=-D_i N_i$ therefore gives
+\[
+  \operatorname{div}N_0+\operatorname{div}N_2=2\operatorname{div}N_1\qquad\text{on }\partial\Omega.
+\]
+Since $N_0=N_1=N_2=n$ and $\omega_0+\omega_2=2\omega_1$, the same second-difference cancellation holds for $H_i=\operatorname{div}N_i+d\omega_i(N_i)$. Written relative to source surface measure $\dd S$, the $i$-th boundary density is
+\[
+  -2C_1\big(df(n)+f\operatorname{div}N_i\big)+\tfrac18 H_i f,
+\]
+whose combination $\text{cross}-\frac12(\text{source}+\text{target})$ vanishes pointwise on $\partial\Omega$. Transferring the target boundary integral back to $\partial\Lambda$ leaves purely the bulk integral \eqref{eq:matched-limit}.
+\end{proof}
+
+\begin{remark}[Consistency and reciprocity]
+Theorem~\ref{th:nonaffine} is consistent with every special case established earlier:
+\begin{enumerate}
+  \item \emph{Affine transport.} When $M$ is constant, $A=0$ and $\tau=0$, and the isometry $x\mapsto M^{1/2}x$ pushes $\rho\dd V_G$ to $f_{M^{1/2}}\dd x$, reducing \eqref{eq:nonaffine} identically to the affine difference $\Delta_M B$ of Proposition~\ref{prop:curvature} (on convex $C^2$ domains; note that Proposition~\ref{prop:curvature} still provides the sharper $O(h^5)$ remainder and drops convexity under $C^3$ boundary regularity).
+  \item \emph{Dimension one.} At $d=1$ ($\Omega,\Lambda$ open intervals, $\dd S$ counting measure on the two endpoints, and $H_G=0$), writing $u=1/X'$ and $v=1/Y'$ gives $M=u/v$, $\rho=\sqrt{uv}=w$, $\dd V_G=\dd s/w$, and $|A|_G^2=|\tau|_G^2=w^2(u'/u-v'/v)^2$. The bulk integrand per $\dd s$ is $w'^2/16+w^2(u'/u-v'/v)^2/192$; subtracting $(u'^2+v'^2)/32$ reproduces \eqref{eq:B} of Theorem~\ref{th:interval}, while the normal term reduces to $-C_1(u-v)\di(u-v)$ at each endpoint.
+  \item \emph{Marginal reciprocity.} Swapping the coordinates of every coupling leaves $E_\e(\mu,\nu)=E_\e(\nu,\mu)$ invariant; consequently, whenever the hypotheses of Theorem~\ref{th:nonaffine} hold in both directions, both $L_\partial$ and $\mathcal B(M,\rho)$ are invariant under exchanging $(\Omega,f,T)$ with $(\Lambda,g,T^{-1})$.
+\end{enumerate}
+\end{remark}
+
+\section{Lipschitz obstruction, cluster intervals, and finite-sum criteria}\label{sec:obstruction}
+
+We now return to the weaker Lipschitz hypotheses of Theorem~\ref{th:surface} and prove Theorems~\ref{th:obstruction} and~\ref{th:cauchy}.
+
+\subsection{An explicit radial Lipschitz counterexample}\label{sec:counterexample}
+Before evaluating the radial example, we isolate the fact that the bulk and feasibility reductions of Section~\ref{sec:nonaffine} do not require $f\in C^1(\overline\Omega)$ when the transport map is smooth.
+
+\begin{lemma}[Bulk and feasibility reduction for positive Lipschitz densities]\label{lem:lipschitz-bulk}
+Assume the hypotheses of Theorem~\ref{th:surface} together with a $C^3$ neighborhood extension of $\Phi|_{\overline\Omega}$, but assume only that $f$ is strictly positive and Lipschitz on $\overline\Omega$ (not necessarily $C^1$ up to $\partial\Omega$). Then the centered cross-cost satisfies
+\[
+  F_h(\mu,\nu)=2\int_\Omega \ell\!\left(\frac{R(x)}{h}\right)\dd\mu(x)
+  +\int_\Omega e_{\mathrm{chart}}(x)\dd\mu(x)
+  +h^2 B_{\mathrm{bulk}}(\mu,\nu)+o(h^2),
+\]
+where $B_{\mathrm{bulk}}(\mu,\nu)=\int_\Omega \rho\big(\frac{|d\log\rho|_G^2}{16}+\frac{|A|_G^2}{48}-\frac{|\tau|_G^2}{64}\big)\dd V_G$ is evaluated using the a.e.\ gradient of $f$, and the analogous expansions hold for $F_h(\mu,\mu)$ and $F_h(\nu,\nu)$ with $A=0$, $\tau=0$.
+\end{lemma}
+\begin{proof}
+Because $f$ is strictly positive and Lipschitz on $\overline\Omega$ and $M\in C^1(\overline\Omega)$, $q=\sqrt\rho$ is Lipschitz on $\overline\Omega$ and therefore differentiable almost everywhere in $\Omega$ with uniformly bounded gradient by Rademacher's theorem. Hence dominated convergence still yields the Dirichlet limit $\frac14\int_\Omega |dq|_G^2\dd V_G$ in Section~\ref{sec:na-bulk}, and the cubic-tensor and skew bulk limits require only continuity of $f$. For feasibility in Section~\ref{sec:na-feasible}, the first-order row correction $q(y)/q(x)-1$ vanishes after dividing by $h$ at every interior differentiability point of $q$ by Gaussian oddness, giving $\|e\|_2=o(h)$ and $\|e\|_\infty=O(h)$, while the symmetric repair $R_e$ and localized skew approximation $J_{h,\delta}$ use only continuity and uniform positivity of $f$. At no point in Sections~\ref{sec:na-bulk} or~\ref{sec:na-feasible} is a boundary derivative of $f$ invoked.
+\end{proof}
+
+Fix any dimension $d\ge2$ and let $U=\{x\in\R^d:|x|<1\}$ be the open unit ball. Define the smooth strictly convex quartic potential and radial polynomial diffeomorphism
+\[
+  \Phi(x)=\frac{3}{16}|x|^2+\frac{5}{32}|x|^4,\qquad
+  T(x)=\nabla\Phi(x)=\left(\frac38+\frac58|x|^2\right)x.
+\]
+The Hessian $M(x)=DT(x)$ has radial eigenvalue $\frac38+\frac{15}{8}|x|^2\in[\frac38,\frac94]$ and tangential eigenvalue $\frac38+\frac58|x|^2\in[\frac38,1]$. Thus $T$ maps $U$ diffeomorphically onto itself, fixes $\partial U$ pointwise, is non-affine, and has outward normal stretch $M(x)n(x)=\frac94 n(x)$ on $\partial U$ (hence $\sigma=2/3$, $|M^{-1}n|=4/9$, and the surface bracket $1+|M^{-1}n|-2\sigma=1/9>0$).
+
+Set $t=1-|x|$ on $U$, put $\chi(t)=\sin(\log(1+|\log t|))$ for $t>0$, and for $\alpha\in\{0,1/2\}$ define
+\[
+  r_\alpha(x)=1+\alpha t\chi(t)\quad(x\in U),\qquad
+  Z_\alpha=\int_U r_\alpha\dd x,\qquad
+  f_\alpha=\frac{r_\alpha}{Z_\alpha},\qquad
+  g_\alpha(Tx)=\frac{f_\alpha(x)}{\det M(x)},
+\]
+with $t\chi(t)$ extended continuously by $0$ on $\partial U$. Because $t\mapsto t\chi(t)$ has Lipschitz constant at most $2$ on $[0,1]$, the raw densities $r_\alpha$ take values in $[1/2,3/2]$ and are globally Lipschitz on $\overline U$ (smooth on $0<|x|<1$, with a benign cusp at $x=0$); the normalized densities $f_\alpha$ and transported densities $g_\alpha$ inherit strict positivity and Lipschitz continuity on $\overline U$. Thus both $\alpha=0$ (the flat control) and $\alpha=1/2$ (the oscillating pair) satisfy every hypothesis of Theorem~\ref{th:surface} and Lemma~\ref{lem:lipschitz-bulk}, with leading surface coefficient $L_\alpha=-C|\partial U|/(9Z_\alpha)<0$.
+
+\begin{proof}[Proof of Theorem~\ref{th:obstruction}(1)]
+Write $\Delta_\alpha(\e)=S_\e(\mu_\alpha,\nu_\alpha)-W_2^2(\mu_\alpha,\nu_\alpha)$ and compare $Z_{1/2}\Delta_{1/2}(h^2)$ with $Z_0\Delta_0(h^2)$ in common source coordinates, where the raw densities $r_{1/2}$ and $r_0\equiv1$ have identical boundary traces $1$ on $\partial U$.
+
+Applying Lemma~\ref{lem:lipschitz-bulk} to all three entropic costs (cross, source self, target self) for both $\alpha=1/2$ and $\alpha=0$ defines the finite bulk difference
+\[
+  B_{\mathrm{fixed}}:=Z_{1/2}B_{\mathrm{bulk},1/2}-Z_0 B_{\mathrm{bulk},0},
+\]
+where each $B_{\mathrm{bulk},\alpha}$ combines the cross bulk integral minus half of each self bulk integral. Meanwhile, the chart error $e_{\mathrm{chart}}(x)=O(he^{-ct/h})$ is identical for $\alpha=1/2$ and $\alpha=0$, so its integral against $(r_{1/2}-r_0)\dd x=O(t)\dd x$ is $O(h^3)=o(h^2)$ in centered units.
+
+For the three regularized depths $R_i$ (cross, source self, target self), Taylor expansion in $t=1-|x|$ near $\partial U$ gives $R_i=c_i t+O(t^2)$ with $(c_{\mathrm{cross}},c_{\mathrm{src}},c_{\mathrm{tgt}})=(3/2,1,9/4)$. Replacing $R_i$ by $c_i t$ inside $2\int_U(r_{1/2}-r_0)\ell(R_i/h)\dd x$ incurs an error bounded by $C'h^{-1}\int_0^1 t^3 e^{-c't/h}\dd t=O(h^3)$ by exponential decay of $\ell'$, and replacing the polar volume Jacobian $(1-t)^{d-1}$ by $1$ likewise costs $O(h^3)$. Changing variables to $t=bhs$ (with $b=1/c_i$) yields
+\[
+  \frac{1}{h^2}\int_0^1 t\chi(t)\ell\!\left(\frac{t}{bh}\right)\dd t
+  =b^2\int_0^{1/(bh)} s\chi(bhs)\ell(s)\dd s.
+\]
+For every fixed $b>0$ and $s>0$, the slow phase satisfies $\chi(bhs)-\chi(h)\to0$ as $h\downarrow0$. Combining the three terms with weights $+1$, $-1/2$, $-1/2$ for $b=2/3, 1, 4/9$ gives the exact signed coefficient
+\[
+  \left(\frac23\right)^2-\frac12\cdot 1^2-\frac12\left(\frac49\right)^2
+  =\frac49-\frac12-\frac{8}{81}=-\frac{25}{162}.
+\]
+By dominated convergence (using $|\chi|\le 1$ and $\int_0^\infty s|\ell(s)|\dd s<\infty$), we obtain
+\[
+  \frac{Z_{1/2}\Delta_{1/2}(h^2)-Z_0\Delta_0(h^2)}{h^4}
+  =B_{\mathrm{fixed}}-\frac{25}{162}|\partial U|C_1\chi(h)+o(1)\qquad(h\downarrow0).
+\]
+For the flat control $\alpha=0$, $f_0$ is constant ($C^1$) and $\Phi$ is polynomial ($C^3$), so Theorem~\ref{th:nonaffine} gives $\Delta_0(h^2)=L_0 h^3+B_0 h^4+o(h^4)$. Since $Z_{1/2}L_{1/2}=Z_0 L_0=-C|\partial U|/9$, dividing by $Z_{1/2}$ yields \eqref{eq:wave-drift} with
+\[
+  b_*=\frac{B_{\mathrm{fixed}}+Z_0 B_0}{Z_{1/2}},\qquad
+  a_{\mathrm{osc}}=\frac{25|\partial U|C_1}{162 Z_{1/2}}>0
+\]
+(using $C_1>1/32>0$ from Proposition~\ref{prop:m}). Because $\chi(h)$ oscillates continuously between $-1$ and $+1$ as $h\downarrow0$ (attaining $\sin\theta$ along $h_n=\exp(1-\exp(2\pi n+\theta))$), the cluster set of $(\Delta_{1/2}(\e)-L_{1/2}\e^{3/2})/\e^2$ is precisely $[b_*-a_{\mathrm{osc}},b_*+a_{\mathrm{osc}}]$. Subtracting any other leading constant $A\ne L_{1/2}$ adds $(L_{1/2}-A)/\sqrt\e$, ruling out any finite limit.
+\end{proof}
+
+\subsection{Cluster-interval structure and fixed-mesh discretization}
+We now prove Theorem~\ref{th:obstruction}(2). Under the hypotheses of Theorem~\ref{th:surface}, write $W=W_2^2(\mu,\nu)$, $a=L_\partial$, $\Delta(t)=S_t(\mu,\nu)-W$, and
+\[
+  q(t)=\frac{\Delta(t)-a t^{3/2}}{t^2}\qquad(t>0).
+\]
+By Theorem~\ref{th:surface}, $q(t)$ is bounded near $0$. For any of the three entropic costs $E_t$ (which are finite for all $t>0$ by the independent coupling on compact supports), comparing each coupling's objective $\int|x-y|^2\dd\gamma+t\,\KL(\gamma)$ at scales $0<s\le t$ gives the elementary monotonicity inequality
+\begin{equation}\label{eq:cost-mono}
+  E_s\le E_t\le\frac{t}{s}E_s\qquad(0<s\le t).
+\end{equation}
+In particular, $E_t$ is continuous on $(0,\infty)$, so $q$ is continuous on $(0,\infty)$ and bounded near $0$. By the intermediate value theorem, its set of subsequential limits as $t\downarrow0$ is precisely the nonempty compact interval $[\liminf_{t\downarrow0}q(t),\limsup_{t\downarrow0}q(t)]$, which degenerates to a singleton if and only if $\lim_{t\downarrow0}q(t)$ exists.
+
+To discretize to the fixed mesh $s_n=(n+1)^{-1/4}$ ($n\ge0$), for any $t\in(0,1]$ let $k=\lfloor t^{-4}\rfloor\ge 1$, so $s=s_k\le t$ and $1\le (t/s)^2\le 1+t^4$. For each entropic cost $E$, \eqref{eq:cost-mono} gives
+\[
+  0\le \frac{E_s}{s^2}-\frac{E_t}{t^2}
+  =\frac{t^2 E_s-s^2 E_t}{s^2 t^2}
+  \le \frac{(t^2-s^2)E_s}{s^2 t^2}
+  \le E_s t^2\le E_1 t^2.
+\]
+The same bound applies to the constant $W$ and to $t^{3/2}$ (since $(t/s)^{3/2}\le (t/s)^2$), yielding
+\[
+  |q(s_k)-q(t)|\le C_{\mathrm{mesh}}t^2,
+  \qquad C_{\mathrm{mesh}}:=E_1(\mu,\nu)+\tfrac12 E_1(\mu,\mu)+\tfrac12 E_1(\nu,\nu)+W+|a|.
+\]
+Rounding any vanishing sequence $t_m\downarrow0$ to $s_{k_m}$ and passing to a strictly increasing subsequence of indices proves that $(q(s_n))_{n\ge0}$ has the exact same cluster set as $q(t)$ ($t\downarrow0$), completing the proof of Theorem~\ref{th:obstruction}(2).
+
+\subsection{Finite-round kernel normalization and finite-sum approximation}
+To prove Theorem~\ref{th:cauchy}, we first establish a self-contained $O(1/n)$ dual convergence rate for alternating Sinkhorn kernel normalizations on an arbitrary compact metric probability space, and then discretize all integrals to finite sums.
+
+\begin{lemma}[Sinkhorn iteration rate on compact metric spaces]\label{lem:sinkhorn-rate}
+Let $(X,\lambda)$ be a compact metric probability space, let $c:X^2\to[0,A]$ be continuous (not necessarily symmetric), fix $t>0$, and set $R=A/t$. Let $E_t$ be the entropic cost with both marginals $\lambda$. For a continuous potential $v\in C(X)$, define the alternating updates
+\[
+  u(x)=-\log\int_X e^{v(y)-c(x,y)/t}\dd\lambda(y),\qquad
+  v^+(y)=-\log\int_X e^{u(x)-c(x,y)/t}\dd\lambda(x),
+\]
+the dual score $\sigma(v)=\int u\dd\lambda+\int v\dd\lambda$, the row-normalized density $P(x,y)=e^{u(x)+v(y)-c(x,y)/t}$, the column marginal $r(y)=\int P(x,y)\dd\lambda(x)=e^{v(y)-v^+(y)}$, and the column defect $d(v)=\int |1-r|\dd\lambda$. Then:
+\begin{enumerate}
+  \item $\operatorname{osc}(u)\le R$, $\operatorname{osc}(v^+)\le R$, and $d(v)^2\le 4\big(\sigma(v^+)-\sigma(v)\big)$.
+  \item Whenever $\operatorname{osc}(v)\le R$, $0\le E_t/t-\sigma(v)\le 2R\,d(v)$.
+  \item Starting from $v_0\equiv0$ and setting $v_{n+1}=v_n^+$, for $N(t)=\lceil t^{-4}\rceil$ we have
+  \[
+    0\le E_t-t\sigma(v_{N(t)})\le 16 A^2 t^3.
+  \]
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(1) Comparing $c(x,y)\in[0,A]$ at any two points gives $\operatorname{osc}(u)\le R$ and $\operatorname{osc}(v^+)\le R$. Since $\int r\dd\lambda=1$, integrating the scalar inequality $z|1-e^s|\le e^s-1-s+\frac12 z^2(1+e^s)$ at $s=\log r=v-v^+$ and $z=d(v)/2$ gives $d(v)^2/2\le \int(v^+-v)\dd\lambda+d(v)^2/4$, i.e., $d(v)^2\le 4(\sigma(v^+)-\sigma(v))$ because the next row update from $v^+$ also has nonnegative gain (by Jensen's inequality).
+
+(2) Weak duality gives $\sigma(v)\le E_t/t$. For any $w\in C(X)$ with row update $u_w$, integrating $e^z\ge 1+z$ with $z=(u_w(x)-u(x))+(w(y)-v(y))$ against the row-normalized measure $P(x,y)\dd\lambda(y)$ (where $P(x,y)e^z$ has row integral $1$) gives $\sigma(w)-\sigma(v)\le \int(w-v)(1-r)\dd\lambda$; subtracting a constant from $w-v$ yields $\sigma(w)-\sigma(v)\le 2R\,d(v)$ whenever $\operatorname{osc}(v),\operatorname{osc}(w)\le R$. Applying one complete normalization $w\mapsto w^+$ to an arbitrary near-maximizer of $\sigma$ increases $\sigma$ while ensuring $\operatorname{osc}(w)\le R$; thus we may choose $w\in C(X)$ with $\operatorname{osc}(w)\le R$ arbitrarily close to $\sup\sigma$, so that $d(w)$ is arbitrarily small by (1). Form the column-exact plan $Q(x,y)=P_w(x,y)/r_w(y)$ with row error $e(x)=1-\int Q(x,y)\dd\lambda(y)$. Since $e^{-2R}\le Q\le e^{2R}$, we have $|e(x)|\le e^{2R}d(w)$. Taking $d(w)$ small enough that $e^{2R}d(w)\le\delta<e^{-2R}$, the plan $Q+e(x)$ is strictly positive with both marginals equal to $\lambda$ (as $\int e\dd\lambda=0$), and its relative entropy against $Q$ is at most $\iint e(x)^2/Q\le\delta$ (using $\log z\le z-1$). This yields $E_t/t\le \int u_w\dd\lambda+\int w^+\dd\lambda+\delta\le \sigma(w^+)+\delta$ after one further nonnegative row gain. Combining with the tangent bound $\sigma(w^+)-\sigma(v)\le 2R\,d(v)$ and letting $\delta\downarrow0$ proves (2).
+
+(3) Put $A_0=16R^2$ and $x_n=E_t/t-\sigma(v_n)\ge0$. By (1)--(2), $x_n^2\le 4R^2 d(v_n)^2\le A_0(x_n-x_{n+1})$. We prove $nx_n\le A_0$ by induction on $n\ge0$ (trivial at $n=0$). If $nx_n\le A_0$, then
+\[
+  (n+1)x_n x_{n+1}\le A_0 x_{n+1}+x_n x_{n+1}\le A_0 x_{n+1}+x_n^2\le A_0 x_n,
+\]
+using $x_{n+1}\le x_n$ and $x_n^2\le A_0(x_n-x_{n+1})$. Dividing by $x_n$ when $x_n>0$ gives $(n+1)x_{n+1}\le A_0$, while if $x_n=0$ then monotonicity gives $x_{n+1}=0$. Multiplying by $t$ and setting $n=N(t)=\lceil t^{-4}\rceil$ gives $E_t-t\sigma(v_{N(t)})\le 16A^2 t^3$.
+\end{proof}
+
+Apply the same $N(t)$-round alternating normalization (with $\nu$ in the row integral and $\mu$ in the column integral, plus one final row update) to the cross cost $E_t(\mu,\nu)$ and the two self-costs $E_t(\mu,\mu)$ and $E_t(\nu,\nu)$ on $K=\overline\Omega\cup\overline\Lambda$ (diameter $d_K$, so $A=d_K^2$), and subtract half of each self value. Pulling the cross iterates back to $\overline\Omega$ via $(x,y)\mapsto(x,T(y))$ shows that Lemma~\ref{lem:sinkhorn-rate}(3) applies identically to $E_t(\mu,\nu)$ (as symmetry of $c$ is not required). Because each of the three continuous cost errors lies one-sidedly in $[0,16d_K^4 t^3]$, their debiased combination $J_0(t)$ satisfies $|S_t(\mu,\nu)-J_0(t)|\le 16d_K^4 t^3$.
+
+Now replace every integral by a finite sum. Admissible finite partitions $P_t:K\to K$ with $\sup_{x\in K}|P_t(x)-x|\le\rho_t=t^3/(4N(t)+1)$ always exist (for instance, by covering the compact set $K$ with finitely many balls of radius $\rho_t$ centered in $K$ and assigning each $x\in K$ measurably to the center of the first ball containing it). Conversely, for \emph{any} admissible $P_t$ with finite range $\{x_1,\dots,x_M\}$ and exact cell weights $p_i=\mu(P_t^{-1}\{x_i\})$, $r_j=\nu(P_t^{-1}\{x_j\})$, initialize $v^{(0)}\equiv0$ and for $0\le n<N(t)$ define
+\[
+  u_i^{(n+1)}=-\log\sum_{j=1}^M r_j\,e^{v_j^{(n)}-|x_i-x_j|^2/t},\qquad
+  v_j^{(n+1)}=-\log\sum_{i=1}^M p_i\,e^{u_i^{(n+1)}-|x_i-x_j|^2/t},
+\]
+followed by one final row update $u_i^{(N(t)+1)}$ and the dual score $F_t(p,r)=t\big(\sum_i p_i u_i^{(N(t)+1)}+\sum_j r_j v_j^{(N(t))}\big)$; set $J(t)=F_t(p,r)-\frac12 F_t(p,p)-\frac12 F_t(r,r)$. Replacing each continuous integral by its cell sum replaces $|x-y|^2$ by $|P_t(x)-P_t(y)|^2$, altering the cost by at most $\delta=4d_K\rho_t$. Each logarithmic normalization step increases the uniform potential discrepancy by at most $\delta/t$, so after $N(t)$ rounds and the final row update, each of the three rescaled dual values changes by at most $(4N(t)+1)\delta=4d_K t^3$. Combining the three terms (weights $1,-1/2,-1/2$) with $|S_t-J_0(t)|\le 16d_K^4 t^3$ yields the uniform finite-sum error bound \eqref{eq:grid-error}:
+\[
+  |S_t(\mu,\nu)-J(t)|\le(16d_K^4+8d_K)t^3\qquad(t>0).
+\]
+
+\subsection{Discrete Cauchy criterion and oscillation recovery}
+\begin{proof}[Proof of Theorem~\ref{th:cauchy}]
+Write $H=16d_K^4+8d_K$ and $r(t)=(J(t)-W-at^{3/2})/t^2$, so that $|r(t)-q(t)|\le Ht$ by \eqref{eq:grid-error}. On the mesh $s_n=(n+1)^{-1/4}$, let $j(n)=256n+255$, so that $s_{j(n)}=s_n/4$ and $s_{j(j(n))}=s_n/16$. Setting $r_n=r(s_n)$, direct substitution cancels both $W$ and $a$ in $Z_n$ and yields the exact identity
+\[
+  15 Z_n=32 r_n-18 r_{j(n)}+r_{j(j(n))}.
+\]
+Clearly, if $q(t)\to b$ then $r_n\to b$ and $Z_n\to b$. Conversely, suppose $(Z_n)$ is Cauchy, hence convergent to some $b\in\R$. Given $\eta>0$, pick $m$ so that $|Z_n-b|\le\eta$ for all $n\ge m$. Because $(r_n)$ is bounded and $j(n)\ge n$, the tail supremum $R_m=\sup_{n\ge m}|r_n-b|$ is finite and satisfies
+\[
+  32|r_n-b|\le 15|Z_n-b|+18|r_{j(n)}-b|+|r_{j(j(n))}-b|\le 15\eta+19 R_m
+  \qquad(n\ge m).
+\]
+Taking the supremum over $n\ge m$ gives $13 R_m\le 15\eta$, whence $r_n\to b$. Since $|r_n-q(s_n)|\le H s_n\to0$, Theorem~\ref{th:obstruction}(2) forces $q(t)\to b$ as $t\downarrow0$, proving (1).
+
+For (2), substituting $J(t)=W+at^{3/2}+r(t)t^2$ into $W_J(t)=(8J(t)-J(4t))/7$ and $A_J(t)=(J(4t)-J(t))/(7t^{3/2})$ gives $W_J(t)-W=O(t^2)$ and $A_J(t)-a=O(\sqrt t)$, and hence
+\[
+  B_J(t)=\frac{J(t)-W_J(t^3)-A_J(t^3)t^{3/2}}{t^2}
+  =r(t)+\frac{t}{7}\Big[(1-8t^3)r(t^3)+16(t^3-1)r(4t^3)\Big]
+  =q(t)+O(t).
+\]
+Consequently, $S_t-W_2^2=L_\partial t^{3/2}+B_J(t)t^2+O(t^3)$ as $t\downarrow0$, and the subsequential limits of $(B_J(s_n))$ coincide identically with those of $(q(s_n))$, and therefore with the entire cluster interval of $q(\e)$ by Theorem~\ref{th:obstruction}(2). In particular, for the radial counterexample of Section~\ref{sec:counterexample}, $(Z_n)$ fails the Cauchy condition while $(B_J(s_n))$ has cluster set $[b_*-a_{\mathrm{osc}},b_*+a_{\mathrm{osc}}]$.
+\end{proof}
+
 \section{Cancellation, the third-order coefficient, and extrapolation}\label{sec:sign}
 
 \begin{corollary}\label{cor:sign}
@@ -987,7 +1516,7 @@ At $h=0.025$, passing from eight to ten radial Gauss nodes per panel (with simul
 \end{figure}
 
 \paragraph{Open questions.}
-Three natural questions remain open: (i) determining the full $O(\e^2)$ coefficient for general non-affine optimal transport maps in dimensions $d\ge2$; (ii) identifying the leading nonvanishing term when $u(e)=v(e)$, $u'(e)=v'(e)$, and $B=0$ hold simultaneously for non-translate interval densities; and (iii) analyzing the boundary layer when the densities vanish degenerately at an endpoint (e.g., $f(x)\sim x^\alpha$).
+While Sections~\ref{sec:nonaffine}--\ref{sec:obstruction} resolve the general non-affine $O(\e^2)$ regime under $C^1$ density and $C^3$-extendable potential regularity and establish the class-wide Lipschitz obstruction, three natural questions remain open: (i) determining the minimal local regularity threshold (between Lipschitz and $C^1$/$C^3$-potential regularity) that guarantees existence of a constant $\e^2$ coefficient for non-affine transport in dimensions $d\ge2$; (ii) identifying the leading nonvanishing term when $u(e)=v(e)$, $u'(e)=v'(e)$, and $B=0$ hold simultaneously for non-translate interval densities; and (iii) analyzing the boundary layer when the densities vanish degenerately at an endpoint or boundary (e.g., $f(x)\sim \operatorname{dist}(x,\partial\Omega)^\alpha$).
 
 \newpage
 \appendix
@@ -1093,11 +1622,9 @@ All remaining arithmetic is exact in integers or rationals. On the real square $
 establishing \eqref{eq:rounded-tests} and completing the proof of Theorem~\ref{th:fifth}.
 
 \section*{Acknowledgments and AI disclosure}
-The author proposed the research direction and commissioning framework (including the leading interval boundary law, the geometric-mean coordinate, and the symmetric comparison), studied and reviewed the mathematical arguments, guided the mathematical exposition, and takes responsibility for the presentation of this manuscript.
+AI systems autonomously proposed the research problems and extensions, carried out the mathematical proofs, computational experiments, rational certificates, Lean~4 formalization, independent read-only reviews, English exposition, and \LaTeX/PDF typesetting. The author read and reviewed the manuscript and takes responsibility for its public presentation and faithful disclosure.
 
-Substantive AI assistance was used throughout the research and production workflow. The initial working derivations, examples, computations, and independent read-only checks (including the lacunary counterexample and dilation argument of Section~\ref{sec:rough}) were developed in OpenCode using OpenAI GPT-6.3 Astra (Max). Subsequent mathematical extensions—comprising the third-order interval coefficient, the rational moment and sign certificates, the relaxed $C^{1,1}$ surface hypotheses, the affine curvature expansion, the two-dimensional numerical experiments, literature checks, and code—were developed using OpenAI Codex with separate read-only AI review. The exposition was reorganized and typeset in \LaTeX\ and PDF using Antigravity (Google DeepMind), followed by an independent read-only referee audit via Codex (\texttt{gpt-6.3-astra}, \texttt{xhigh}).
-
-All numerical scripts, rational certificate verifiers (\texttt{certify.py}, \texttt{sign.py}, \texttt{trial.txt}), and auxiliary Lean~4 files (\texttt{BoundaryChecks.lean}) are provided in the accompanying ancillary files (\texttt{anc/}) to facilitate independent verification. This preprint has not yet undergone external peer review.
+All Lean~4 formalizations described in Section~\ref{sec:main}, kernel-replay and audit scripts, rational certificate verifiers (\texttt{certify.py}, \texttt{sign.py}, \texttt{trial.txt}), and numerical diagnostics are openly archived in the v2.0.0 release at \url{https://github.com/ROMISUKI/SinkhornBoundary} to facilitate independent machine verification and reuse. This preprint has not undergone external human peer review.
 
 \input{references.tex}
 \end{document}

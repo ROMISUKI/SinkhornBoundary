@@ -1,0 +1,1169 @@
+> leanchecker -v Formalization.NonAffineSinkhorn.Ambient
+replaying Formalization.NonAffineSinkhorn.Ambient
+exit code 0
+
+> leanchecker -v Formalization.NonAffineSinkhorn.AmbientIteration
+replaying Formalization.NonAffineSinkhorn.AmbientIteration
+exit code 0
+
+> leanchecker -v Formalization.NonAffineSinkhorn.Approximation
+replaying Formalization.NonAffineSinkhorn.Approximation
+exit code 0
+
+> leanchecker -v Formalization.NonAffineSinkhorn.Area
+replaying Formalization.NonAffineSinkhorn.Area
+exit code 0
+
+> leanchecker -v Formalization.NonAffineSinkhorn.Atoms
+replaying Formalization.NonAffineSinkhorn.Atoms
+exit code 0
+
+> leanchecker -v Formalization.NonAffineSinkhorn.Average
+replaying Formalization.NonAffineSinkhorn.Average
+exit code 0
+
+> leanchecker -v Formalization.NonAffineSinkhorn.BalanceGap
+replaying Formalization.NonAffineSinkhorn.BalanceGap
+exit code 0
+
+> leanchecker -v Formalization.NonAffineSinkhorn.BallComparison
+replaying Formalization.NonAffineSinkhorn.BallComparison
+exit code 0
+
+> leanchecker -v Formalization.NonAffineSinkhorn.BallDepth
+replaying Formalization.NonAffineSinkhorn.BallDepth
+exit code 0
+
+> leanchecker -v Formalization.NonAffineSinkhorn.BallLayer
+replaying Formalization.NonAffineSinkhorn.BallLayer
+exit code 0
+
+> leanchecker -v Formalization.NonAffineSinkhorn.BallLog
+replaying Formalization.NonAffineSinkhorn.BallLog
+exit code 0
+
+> leanchecker -v Formalization.NonAffineSinkhorn.BallModels
+replaying Formalization.NonAffineSinkhorn.BallModels
+exit code 0
+
+> leanchecker -v Formalization.NonAffineSinkhorn.BoundaryJet
+replaying Formalization.NonAffineSinkhorn.BoundaryJet
+exit code 0
+
+> leanchecker -v Formalization.NonAffineSinkhorn.Bulk
+replaying Formalization.NonAffineSinkhorn.Bulk
+exit code 0
+
+> leanchecker -v Formalization.NonAffineSinkhorn.Cancellation
+replaying Formalization.NonAffineSinkhorn.Cancellation
+exit code 0
+
+> leanchecker -v Formalization.NonAffineSinkhorn.Centered
+replaying Formalization.NonAffineSinkhorn.Centered
+exit code 0
+
+> leanchecker -v Formalization.NonAffineSinkhorn.Chart
+replaying Formalization.NonAffineSinkhorn.Chart
+exit code 0
+
+> leanchecker -v Formalization.NonAffineSinkhorn.Chord
+replaying Formalization.NonAffineSinkhorn.Chord
+exit code 0
+
+> leanchecker -v Formalization.NonAffineSinkhorn.Closed
+replaying Formalization.NonAffineSinkhorn.Closed
+exit code 0
+
+> leanchecker -v Formalization.NonAffineSinkhorn.Cluster
+replaying Formalization.NonAffineSinkhorn.Cluster
+exit code 0
+
+> leanchecker -v Formalization.NonAffineSinkhorn.ClusterCost
+replaying Formalization.NonAffineSinkhorn.ClusterCost
+exit code 0
+
+> leanchecker -v Formalization.NonAffineSinkhorn.ClusterInterval
+replaying Formalization.NonAffineSinkhorn.ClusterInterval
+exit code 0
+
+> leanchecker -v Formalization.NonAffineSinkhorn.Coefficient
+replaying Formalization.NonAffineSinkhorn.Coefficient
+exit code 0
+
+> leanchecker -v Formalization.NonAffineSinkhorn.Comparable
+replaying Formalization.NonAffineSinkhorn.Comparable
+exit code 0
+
+> leanchecker -v Formalization.NonAffineSinkhorn.Compatibility
+replaying Formalization.NonAffineSinkhorn.Compatibility
+exit code 0
+
+> leanchecker -v Formalization.NonAffineSinkhorn.Concentration
+replaying Formalization.NonAffineSinkhorn.Concentration
+exit code 0
+
+> leanchecker -v Formalization.NonAffineSinkhorn.ConeLayer
+replaying Formalization.NonAffineSinkhorn.ConeLayer
+exit code 0
+
+> leanchecker -v Formalization.NonAffineSinkhorn.Connection
+replaying Formalization.NonAffineSinkhorn.Connection
+exit code 0
+
+> leanchecker -v Formalization.NonAffineSinkhorn.Conormal
+replaying Formalization.NonAffineSinkhorn.Conormal
+exit code 0
+
+> leanchecker -v Formalization.NonAffineSinkhorn.Contraction
+replaying Formalization.NonAffineSinkhorn.Contraction
+exit code 0
+
+> leanchecker -v Formalization.NonAffineSinkhorn.Counterexample
+replaying Formalization.NonAffineSinkhorn.Counterexample
+exit code 0
+
+> leanchecker -v Formalization.NonAffineSinkhorn.Cubes
+replaying Formalization.NonAffineSinkhorn.Cubes
+exit code 0
+
+> leanchecker -v Formalization.NonAffineSinkhorn.Curvature
+replaying Formalization.NonAffineSinkhorn.Curvature
+exit code 0
+
+> leanchecker -v Formalization.NonAffineSinkhorn.Deep
+replaying Formalization.NonAffineSinkhorn.Deep
+exit code 0
+
+> leanchecker -v Formalization.NonAffineSinkhorn.Defining
+replaying Formalization.NonAffineSinkhorn.Defining
+exit code 0
+
+> leanchecker -v Formalization.NonAffineSinkhorn.Dirichlet
+replaying Formalization.NonAffineSinkhorn.Dirichlet
+exit code 0
+
+> leanchecker -v Formalization.NonAffineSinkhorn.Divergence
+replaying Formalization.NonAffineSinkhorn.Divergence
+exit code 0
+
+> leanchecker -v Formalization.NonAffineSinkhorn.DomainCenter
+replaying Formalization.NonAffineSinkhorn.DomainCenter
+exit code 0
+
+> leanchecker -v Formalization.NonAffineSinkhorn.DomainExpansion
+replaying Formalization.NonAffineSinkhorn.DomainExpansion
+exit code 0
+
+> leanchecker -v Formalization.NonAffineSinkhorn.DomainLaw
+replaying Formalization.NonAffineSinkhorn.DomainLaw
+exit code 0
+
+> leanchecker -v Formalization.NonAffineSinkhorn.Elliptic
+replaying Formalization.NonAffineSinkhorn.Elliptic
+exit code 0
+
+> leanchecker -v Formalization.NonAffineSinkhorn.Energy
+replaying Formalization.NonAffineSinkhorn.Energy
+exit code 0
+
+> leanchecker -v Formalization.NonAffineSinkhorn.Entropy
+replaying Formalization.NonAffineSinkhorn.Entropy
+exit code 0
+
+> leanchecker -v Formalization.NonAffineSinkhorn.Estimate
+replaying Formalization.NonAffineSinkhorn.Estimate
+exit code 0
+
+> leanchecker -v Formalization.NonAffineSinkhorn.Even
+replaying Formalization.NonAffineSinkhorn.Even
+exit code 0
+
+> leanchecker -v Formalization.NonAffineSinkhorn.Exit
+replaying Formalization.NonAffineSinkhorn.Exit
+exit code 0
+
+> leanchecker -v Formalization.NonAffineSinkhorn.Expansion
+replaying Formalization.NonAffineSinkhorn.Expansion
+exit code 0
+
+> leanchecker -v Formalization.NonAffineSinkhorn.Extended
+replaying Formalization.NonAffineSinkhorn.Extended
+exit code 0
+
+> leanchecker -v Formalization.NonAffineSinkhorn.Extension
+replaying Formalization.NonAffineSinkhorn.Extension
+exit code 0
+
+> leanchecker -v Formalization.NonAffineSinkhorn.FiniteSums
+replaying Formalization.NonAffineSinkhorn.FiniteSums
+exit code 0
+
+> leanchecker -v Formalization.NonAffineSinkhorn.FixedRatio
+replaying Formalization.NonAffineSinkhorn.FixedRatio
+exit code 0
+
+> leanchecker -v Formalization.NonAffineSinkhorn.Flux
+replaying Formalization.NonAffineSinkhorn.Flux
+exit code 0
+
+> leanchecker -v Formalization.NonAffineSinkhorn.Formula
+replaying Formalization.NonAffineSinkhorn.Formula
+exit code 0
+
+> leanchecker -v Formalization.NonAffineSinkhorn.Frame
+replaying Formalization.NonAffineSinkhorn.Frame
+exit code 0
+
+> leanchecker -v Formalization.NonAffineSinkhorn.Frozen
+replaying Formalization.NonAffineSinkhorn.Frozen
+exit code 0
+
+> leanchecker -v Formalization.NonAffineSinkhorn.FullContraction
+replaying Formalization.NonAffineSinkhorn.FullContraction
+exit code 0
+
+> leanchecker -v Formalization.NonAffineSinkhorn.Gaussian
+replaying Formalization.NonAffineSinkhorn.Gaussian
+exit code 0
+
+> leanchecker -v Formalization.NonAffineSinkhorn.General
+replaying Formalization.NonAffineSinkhorn.General
+exit code 0
+
+> leanchecker -v Formalization.NonAffineSinkhorn.Geometric
+replaying Formalization.NonAffineSinkhorn.Geometric
+exit code 0
+
+> leanchecker -v Formalization.NonAffineSinkhorn.Grid
+replaying Formalization.NonAffineSinkhorn.Grid
+exit code 0
+
+> leanchecker -v Formalization.NonAffineSinkhorn.GridPartition
+replaying Formalization.NonAffineSinkhorn.GridPartition
+exit code 0
+
+> leanchecker -v Formalization.NonAffineSinkhorn.GridStep
+replaying Formalization.NonAffineSinkhorn.GridStep
+exit code 0
+
+> leanchecker -v Formalization.NonAffineSinkhorn.GridSum
+replaying Formalization.NonAffineSinkhorn.GridSum
+exit code 0
+
+> leanchecker -v Formalization.NonAffineSinkhorn.Height
+replaying Formalization.NonAffineSinkhorn.Height
+exit code 0
+
+> leanchecker -v Formalization.NonAffineSinkhorn.ImageControl
+replaying Formalization.NonAffineSinkhorn.ImageControl
+exit code 0
+
+> leanchecker -v Formalization.NonAffineSinkhorn.ImageCost
+replaying Formalization.NonAffineSinkhorn.ImageCost
+exit code 0
+
+> leanchecker -v Formalization.NonAffineSinkhorn.ImageDepth
+replaying Formalization.NonAffineSinkhorn.ImageDepth
+exit code 0
+
+> leanchecker -v Formalization.NonAffineSinkhorn.ImageJet
+replaying Formalization.NonAffineSinkhorn.ImageJet
+exit code 0
+
+> leanchecker -v Formalization.NonAffineSinkhorn.ImageLayer
+replaying Formalization.NonAffineSinkhorn.ImageLayer
+exit code 0
+
+> leanchecker -v Formalization.NonAffineSinkhorn.ImageMoments
+replaying Formalization.NonAffineSinkhorn.ImageMoments
+exit code 0
+
+> leanchecker -v Formalization.NonAffineSinkhorn.ImageRays
+replaying Formalization.NonAffineSinkhorn.ImageRays
+exit code 0
+
+> leanchecker -v Formalization.NonAffineSinkhorn.ImageRow
+replaying Formalization.NonAffineSinkhorn.ImageRow
+exit code 0
+
+> leanchecker -v Formalization.NonAffineSinkhorn.ImageTrial
+replaying Formalization.NonAffineSinkhorn.ImageTrial
+exit code 0
+
+> leanchecker -v Formalization.NonAffineSinkhorn.Infimum
+replaying Formalization.NonAffineSinkhorn.Infimum
+exit code 0
+
+> leanchecker -v Formalization.NonAffineSinkhorn.Integrability
+replaying Formalization.NonAffineSinkhorn.Integrability
+exit code 0
+
+> leanchecker -v Formalization.NonAffineSinkhorn.Interior
+replaying Formalization.NonAffineSinkhorn.Interior
+exit code 0
+
+> leanchecker -v Formalization.NonAffineSinkhorn.Intrinsic
+replaying Formalization.NonAffineSinkhorn.Intrinsic
+exit code 0
+
+> leanchecker -v Formalization.NonAffineSinkhorn.InvariantWall
+replaying Formalization.NonAffineSinkhorn.InvariantWall
+exit code 0
+
+> leanchecker -v Formalization.NonAffineSinkhorn.Iterate
+replaying Formalization.NonAffineSinkhorn.Iterate
+exit code 0
+
+> leanchecker -v Formalization.NonAffineSinkhorn.JacobiLaw
+replaying Formalization.NonAffineSinkhorn.JacobiLaw
+exit code 0
+
+> leanchecker -v Formalization.NonAffineSinkhorn.Jacobian
+replaying Formalization.NonAffineSinkhorn.Jacobian
+exit code 0
+
+> leanchecker -v Formalization.NonAffineSinkhorn.KernelCriterion
+replaying Formalization.NonAffineSinkhorn.KernelCriterion
+exit code 0
+
+> leanchecker -v Formalization.NonAffineSinkhorn.LayerBound
+replaying Formalization.NonAffineSinkhorn.LayerBound
+exit code 0
+
+> leanchecker -v Formalization.NonAffineSinkhorn.LevelDivergence
+replaying Formalization.NonAffineSinkhorn.LevelDivergence
+exit code 0
+
+> leanchecker -v Formalization.NonAffineSinkhorn.LevelField
+replaying Formalization.NonAffineSinkhorn.LevelField
+exit code 0
+
+> leanchecker -v Formalization.NonAffineSinkhorn.LinearCase
+replaying Formalization.NonAffineSinkhorn.LinearCase
+exit code 0
+
+> leanchecker -v Formalization.NonAffineSinkhorn.Localization
+replaying Formalization.NonAffineSinkhorn.Localization
+exit code 0
+
+> leanchecker -v Formalization.NonAffineSinkhorn.LogLayer
+replaying Formalization.NonAffineSinkhorn.LogLayer
+exit code 0
+
+> leanchecker -v Formalization.NonAffineSinkhorn.MatchedNormals
+replaying Formalization.NonAffineSinkhorn.MatchedNormals
+exit code 0
+
+> leanchecker -v Formalization.NonAffineSinkhorn.Mesh
+replaying Formalization.NonAffineSinkhorn.Mesh
+exit code 0
+
+> leanchecker -v Formalization.NonAffineSinkhorn.MetricBulk
+replaying Formalization.NonAffineSinkhorn.MetricBulk
+exit code 0
+
+> leanchecker -v Formalization.NonAffineSinkhorn.Mismatch
+replaying Formalization.NonAffineSinkhorn.Mismatch
+exit code 0
+
+> leanchecker -v Formalization.NonAffineSinkhorn.Model
+replaying Formalization.NonAffineSinkhorn.Model
+exit code 0
+
+> leanchecker -v Formalization.NonAffineSinkhorn.Moving
+replaying Formalization.NonAffineSinkhorn.Moving
+exit code 0
+
+> leanchecker -v Formalization.NonAffineSinkhorn.NormalFactor
+replaying Formalization.NonAffineSinkhorn.NormalFactor
+exit code 0
+
+> leanchecker -v Formalization.NonAffineSinkhorn.NormalTrace
+replaying Formalization.NonAffineSinkhorn.NormalTrace
+exit code 0
+
+> leanchecker -v Formalization.NonAffineSinkhorn.Normalize
+replaying Formalization.NonAffineSinkhorn.Normalize
+exit code 0
+
+> leanchecker -v Formalization.NonAffineSinkhorn.Obstruction
+replaying Formalization.NonAffineSinkhorn.Obstruction
+exit code 0
+
+> leanchecker -v Formalization.NonAffineSinkhorn.PhaseDrift
+replaying Formalization.NonAffineSinkhorn.PhaseDrift
+exit code 0
+
+> leanchecker -v Formalization.NonAffineSinkhorn.Plans
+replaying Formalization.NonAffineSinkhorn.Plans
+exit code 0
+
+> leanchecker -v Formalization.NonAffineSinkhorn.Polar
+replaying Formalization.NonAffineSinkhorn.Polar
+exit code 0
+
+> leanchecker -v Formalization.NonAffineSinkhorn.PolynomialMap
+replaying Formalization.NonAffineSinkhorn.PolynomialMap
+exit code 0
+
+> leanchecker -v Formalization.NonAffineSinkhorn.Positive
+replaying Formalization.NonAffineSinkhorn.Positive
+exit code 0
+
+> leanchecker -v Formalization.NonAffineSinkhorn.ProfileSlope
+replaying Formalization.NonAffineSinkhorn.ProfileSlope
+exit code 0
+
+> leanchecker -v Formalization.NonAffineSinkhorn.ProgressBound
+replaying Formalization.NonAffineSinkhorn.ProgressBound
+exit code 0
+
+> leanchecker -v Formalization.NonAffineSinkhorn.Pullback
+replaying Formalization.NonAffineSinkhorn.Pullback
+exit code 0
+
+> leanchecker -v Formalization.NonAffineSinkhorn.Push
+replaying Formalization.NonAffineSinkhorn.Push
+exit code 0
+
+> leanchecker -v Formalization.NonAffineSinkhorn.Radial
+replaying Formalization.NonAffineSinkhorn.Radial
+exit code 0
+
+> leanchecker -v Formalization.NonAffineSinkhorn.RadialError
+replaying Formalization.NonAffineSinkhorn.RadialError
+exit code 0
+
+> leanchecker -v Formalization.NonAffineSinkhorn.RayJet
+replaying Formalization.NonAffineSinkhorn.RayJet
+exit code 0
+
+> leanchecker -v Formalization.NonAffineSinkhorn.Reciprocity
+replaying Formalization.NonAffineSinkhorn.Reciprocity
+exit code 0
+
+> leanchecker -v Formalization.NonAffineSinkhorn.Recovery
+replaying Formalization.NonAffineSinkhorn.Recovery
+exit code 0
+
+> leanchecker -v Formalization.NonAffineSinkhorn.RecoveryCases
+replaying Formalization.NonAffineSinkhorn.RecoveryCases
+exit code 0
+
+> leanchecker -v Formalization.NonAffineSinkhorn.Reduction
+replaying Formalization.NonAffineSinkhorn.Reduction
+exit code 0
+
+> leanchecker -v Formalization.NonAffineSinkhorn.Repair
+replaying Formalization.NonAffineSinkhorn.Repair
+exit code 0
+
+> leanchecker -v Formalization.NonAffineSinkhorn.Residual
+replaying Formalization.NonAffineSinkhorn.Residual
+exit code 0
+
+> leanchecker -v Formalization.NonAffineSinkhorn.Rigidity
+replaying Formalization.NonAffineSinkhorn.Rigidity
+exit code 0
+
+> leanchecker -v Formalization.NonAffineSinkhorn.Root
+replaying Formalization.NonAffineSinkhorn.Root
+exit code 0
+
+> leanchecker -v Formalization.NonAffineSinkhorn.RoundCount
+replaying Formalization.NonAffineSinkhorn.RoundCount
+exit code 0
+
+> leanchecker -v Formalization.NonAffineSinkhorn.Row
+replaying Formalization.NonAffineSinkhorn.Row
+exit code 0
+
+> leanchecker -v Formalization.NonAffineSinkhorn.RowMoments
+replaying Formalization.NonAffineSinkhorn.RowMoments
+exit code 0
+
+> leanchecker -v Formalization.NonAffineSinkhorn.RowTrace
+replaying Formalization.NonAffineSinkhorn.RowTrace
+exit code 0
+
+> leanchecker -v Formalization.NonAffineSinkhorn.RowVariation
+replaying Formalization.NonAffineSinkhorn.RowVariation
+exit code 0
+
+> leanchecker -v Formalization.NonAffineSinkhorn.Sample
+replaying Formalization.NonAffineSinkhorn.Sample
+exit code 0
+
+> leanchecker -v Formalization.NonAffineSinkhorn.SampleBound
+replaying Formalization.NonAffineSinkhorn.SampleBound
+exit code 0
+
+> leanchecker -v Formalization.NonAffineSinkhorn.SampleScale
+replaying Formalization.NonAffineSinkhorn.SampleScale
+exit code 0
+
+> leanchecker -v Formalization.NonAffineSinkhorn.Secant
+replaying Formalization.NonAffineSinkhorn.Secant
+exit code 0
+
+> leanchecker -v Formalization.NonAffineSinkhorn.SecondForm
+replaying Formalization.NonAffineSinkhorn.SecondForm
+exit code 0
+
+> leanchecker -v Formalization.NonAffineSinkhorn.SharpGap
+replaying Formalization.NonAffineSinkhorn.SharpGap
+exit code 0
+
+> leanchecker -v Formalization.NonAffineSinkhorn.Sharpness
+replaying Formalization.NonAffineSinkhorn.Sharpness
+exit code 0
+
+> leanchecker -v Formalization.NonAffineSinkhorn.Skew
+replaying Formalization.NonAffineSinkhorn.Skew
+exit code 0
+
+> leanchecker -v Formalization.NonAffineSinkhorn.SmoothData
+replaying Formalization.NonAffineSinkhorn.SmoothData
+exit code 0
+
+> leanchecker -v Formalization.NonAffineSinkhorn.Specializations
+replaying Formalization.NonAffineSinkhorn.Specializations
+exit code 0
+
+> leanchecker -v Formalization.NonAffineSinkhorn.SpeedLaw
+replaying Formalization.NonAffineSinkhorn.SpeedLaw
+exit code 0
+
+> leanchecker -v Formalization.NonAffineSinkhorn.Split
+replaying Formalization.NonAffineSinkhorn.Split
+exit code 0
+
+> leanchecker -v Formalization.NonAffineSinkhorn.Stop
+replaying Formalization.NonAffineSinkhorn.Stop
+exit code 0
+
+> leanchecker -v Formalization.NonAffineSinkhorn.Stream
+replaying Formalization.NonAffineSinkhorn.Stream
+exit code 0
+
+> leanchecker -v Formalization.NonAffineSinkhorn.Strip
+replaying Formalization.NonAffineSinkhorn.Strip
+exit code 0
+
+> leanchecker -v Formalization.NonAffineSinkhorn.Subtraction
+replaying Formalization.NonAffineSinkhorn.Subtraction
+exit code 0
+
+> leanchecker -v Formalization.NonAffineSinkhorn.Surface
+replaying Formalization.NonAffineSinkhorn.Surface
+exit code 0
+
+> leanchecker -v Formalization.NonAffineSinkhorn.SurfaceFormula
+replaying Formalization.NonAffineSinkhorn.SurfaceFormula
+exit code 0
+
+> leanchecker -v Formalization.NonAffineSinkhorn.Symmetry
+replaying Formalization.NonAffineSinkhorn.Symmetry
+exit code 0
+
+> leanchecker -v Formalization.NonAffineSinkhorn.Tangential
+replaying Formalization.NonAffineSinkhorn.Tangential
+exit code 0
+
+> leanchecker -v Formalization.NonAffineSinkhorn.TargetCurvature
+replaying Formalization.NonAffineSinkhorn.TargetCurvature
+exit code 0
+
+> leanchecker -v Formalization.NonAffineSinkhorn.TargetSurface
+replaying Formalization.NonAffineSinkhorn.TargetSurface
+exit code 0
+
+> leanchecker -v Formalization.NonAffineSinkhorn.Tensor
+replaying Formalization.NonAffineSinkhorn.Tensor
+exit code 0
+
+> leanchecker -v Formalization.NonAffineSinkhorn.ThreeScales
+replaying Formalization.NonAffineSinkhorn.ThreeScales
+exit code 0
+
+> leanchecker -v Formalization.NonAffineSinkhorn.Trace
+replaying Formalization.NonAffineSinkhorn.Trace
+exit code 0
+
+> leanchecker -v Formalization.NonAffineSinkhorn.Transport
+replaying Formalization.NonAffineSinkhorn.Transport
+exit code 0
+
+> leanchecker -v Formalization.NonAffineSinkhorn.Transverse
+replaying Formalization.NonAffineSinkhorn.Transverse
+exit code 0
+
+> leanchecker -v Formalization.NonAffineSinkhorn.TwoScale
+replaying Formalization.NonAffineSinkhorn.TwoScale
+exit code 0
+
+> leanchecker -v Formalization.NonAffineSinkhorn.Volume
+replaying Formalization.NonAffineSinkhorn.Volume
+exit code 0
+
+> leanchecker -v Formalization.NonAffineSinkhorn.WallIntegral
+replaying Formalization.NonAffineSinkhorn.WallIntegral
+exit code 0
+
+> leanchecker -v Formalization.NonAffineSinkhorn.Wave
+replaying Formalization.NonAffineSinkhorn.Wave
+exit code 0
+
+> leanchecker -v Formalization.NonAffineSinkhorn.WaveAsymptotics
+replaying Formalization.NonAffineSinkhorn.WaveAsymptotics
+exit code 0
+
+> leanchecker -v Formalization.NonAffineSinkhorn.WaveDomain
+replaying Formalization.NonAffineSinkhorn.WaveDomain
+exit code 0
+
+> leanchecker -v Formalization.NonAffineSinkhorn.Wick
+replaying Formalization.NonAffineSinkhorn.Wick
+exit code 0
+
+> leanchecker -v Formalization.NonAffineSinkhorn.Window
+replaying Formalization.NonAffineSinkhorn.Window
+exit code 0
+
+> leanchecker -v Formalization.SinkhornBoundary.Admissible
+replaying Formalization.SinkhornBoundary.Admissible
+exit code 0
+
+> leanchecker -v Formalization.SinkhornBoundary.AffineValue
+replaying Formalization.SinkhornBoundary.AffineValue
+exit code 0
+
+> leanchecker -v Formalization.SinkhornBoundary.AreaComparison
+replaying Formalization.SinkhornBoundary.AreaComparison
+exit code 0
+
+> leanchecker -v Formalization.SinkhornBoundary.BoundaryChange
+replaying Formalization.SinkhornBoundary.BoundaryChange
+exit code 0
+
+> leanchecker -v Formalization.SinkhornBoundary.BoundaryTerm
+replaying Formalization.SinkhornBoundary.BoundaryTerm
+exit code 0
+
+> leanchecker -v Formalization.SinkhornBoundary.Bregman
+replaying Formalization.SinkhornBoundary.Bregman
+exit code 0
+
+> leanchecker -v Formalization.SinkhornBoundary.ChordCancellation
+replaying Formalization.SinkhornBoundary.ChordCancellation
+exit code 0
+
+> leanchecker -v Formalization.SinkhornBoundary.ChordEnergy
+replaying Formalization.SinkhornBoundary.ChordEnergy
+exit code 0
+
+> leanchecker -v Formalization.SinkhornBoundary.ChordWeights
+replaying Formalization.SinkhornBoundary.ChordWeights
+exit code 0
+
+> leanchecker -v Formalization.SinkhornBoundary.Coefficients
+replaying Formalization.SinkhornBoundary.Coefficients
+exit code 0
+
+> leanchecker -v Formalization.SinkhornBoundary.CollarBounds
+replaying Formalization.SinkhornBoundary.CollarBounds
+exit code 0
+
+> leanchecker -v Formalization.SinkhornBoundary.Common
+replaying Formalization.SinkhornBoundary.Common
+exit code 0
+
+> leanchecker -v Formalization.SinkhornBoundary.CompactScaling
+replaying Formalization.SinkhornBoundary.CompactScaling
+exit code 0
+
+> leanchecker -v Formalization.SinkhornBoundary.Contraction
+replaying Formalization.SinkhornBoundary.Contraction
+exit code 0
+
+> leanchecker -v Formalization.SinkhornBoundary.Coordinates
+replaying Formalization.SinkhornBoundary.Coordinates
+exit code 0
+
+> leanchecker -v Formalization.SinkhornBoundary.Cross
+replaying Formalization.SinkhornBoundary.Cross
+exit code 0
+
+> leanchecker -v Formalization.SinkhornBoundary.CubicCost
+replaying Formalization.SinkhornBoundary.CubicCost
+exit code 0
+
+> leanchecker -v Formalization.SinkhornBoundary.Cutoff
+replaying Formalization.SinkhornBoundary.Cutoff
+exit code 0
+
+> leanchecker -v Formalization.SinkhornBoundary.Damped
+replaying Formalization.SinkhornBoundary.Damped
+exit code 0
+
+> leanchecker -v Formalization.SinkhornBoundary.Decay
+replaying Formalization.SinkhornBoundary.Decay
+exit code 0
+
+> leanchecker -v Formalization.SinkhornBoundary.DefectLimit
+replaying Formalization.SinkhornBoundary.DefectLimit
+exit code 0
+
+> leanchecker -v Formalization.SinkhornBoundary.DepthGradient
+replaying Formalization.SinkhornBoundary.DepthGradient
+exit code 0
+
+> leanchecker -v Formalization.SinkhornBoundary.Displacement
+replaying Formalization.SinkhornBoundary.Displacement
+exit code 0
+
+> leanchecker -v Formalization.SinkhornBoundary.DomainCost
+replaying Formalization.SinkhornBoundary.DomainCost
+exit code 0
+
+> leanchecker -v Formalization.SinkhornBoundary.DomainScaling
+replaying Formalization.SinkhornBoundary.DomainScaling
+exit code 0
+
+> leanchecker -v Formalization.SinkhornBoundary.DomainTrial
+replaying Formalization.SinkhornBoundary.DomainTrial
+exit code 0
+
+> leanchecker -v Formalization.SinkhornBoundary.Endpoint
+replaying Formalization.SinkhornBoundary.Endpoint
+exit code 0
+
+> leanchecker -v Formalization.SinkhornBoundary.EndpointAverage
+replaying Formalization.SinkhornBoundary.EndpointAverage
+exit code 0
+
+> leanchecker -v Formalization.SinkhornBoundary.EntropyTaylor
+replaying Formalization.SinkhornBoundary.EntropyTaylor
+exit code 0
+
+> leanchecker -v Formalization.SinkhornBoundary.Envelopes
+replaying Formalization.SinkhornBoundary.Envelopes
+exit code 0
+
+> leanchecker -v Formalization.SinkhornBoundary.FlatCylinder
+replaying Formalization.SinkhornBoundary.FlatCylinder
+exit code 0
+
+> leanchecker -v Formalization.SinkhornBoundary.FlatWall
+replaying Formalization.SinkhornBoundary.FlatWall
+exit code 0
+
+> leanchecker -v Formalization.SinkhornBoundary.FrozenComparison
+replaying Formalization.SinkhornBoundary.FrozenComparison
+exit code 0
+
+> leanchecker -v Formalization.SinkhornBoundary.FrozenRow
+replaying Formalization.SinkhornBoundary.FrozenRow
+exit code 0
+
+> leanchecker -v Formalization.SinkhornBoundary.Gaussian
+replaying Formalization.SinkhornBoundary.Gaussian
+exit code 0
+
+> leanchecker -v Formalization.SinkhornBoundary.Geometry
+replaying Formalization.SinkhornBoundary.Geometry
+exit code 0
+
+> leanchecker -v Formalization.SinkhornBoundary.HalfLine
+replaying Formalization.SinkhornBoundary.HalfLine
+exit code 0
+
+> leanchecker -v Formalization.SinkhornBoundary.Hermite
+replaying Formalization.SinkhornBoundary.Hermite
+exit code 0
+
+> leanchecker -v Formalization.SinkhornBoundary.HighValue
+replaying Formalization.SinkhornBoundary.HighValue
+exit code 0
+
+> leanchecker -v Formalization.SinkhornBoundary.InteriorBall
+replaying Formalization.SinkhornBoundary.InteriorBall
+exit code 0
+
+> leanchecker -v Formalization.SinkhornBoundary.Interval
+replaying Formalization.SinkhornBoundary.Interval
+exit code 0
+
+> leanchecker -v Formalization.SinkhornBoundary.IntervalData
+replaying Formalization.SinkhornBoundary.IntervalData
+exit code 0
+
+> leanchecker -v Formalization.SinkhornBoundary.Jacobian
+replaying Formalization.SinkhornBoundary.Jacobian
+exit code 0
+
+> leanchecker -v Formalization.SinkhornBoundary.JetBounds
+replaying Formalization.SinkhornBoundary.JetBounds
+exit code 0
+
+> leanchecker -v Formalization.SinkhornBoundary.Jets
+replaying Formalization.SinkhornBoundary.Jets
+exit code 0
+
+> leanchecker -v Formalization.SinkhornBoundary.LayerMoments
+replaying Formalization.SinkhornBoundary.LayerMoments
+exit code 0
+
+> leanchecker -v Formalization.SinkhornBoundary.LayerRows
+replaying Formalization.SinkhornBoundary.LayerRows
+exit code 0
+
+> leanchecker -v Formalization.SinkhornBoundary.LinearResponse
+replaying Formalization.SinkhornBoundary.LinearResponse
+exit code 0
+
+> leanchecker -v Formalization.SinkhornBoundary.LocalArea
+replaying Formalization.SinkhornBoundary.LocalArea
+exit code 0
+
+> leanchecker -v Formalization.SinkhornBoundary.Localize
+replaying Formalization.SinkhornBoundary.Localize
+exit code 0
+
+> leanchecker -v Formalization.SinkhornBoundary.LogGain
+replaying Formalization.SinkhornBoundary.LogGain
+exit code 0
+
+> leanchecker -v Formalization.SinkhornBoundary.LostMass
+replaying Formalization.SinkhornBoundary.LostMass
+exit code 0
+
+> leanchecker -v Formalization.SinkhornBoundary.MassDefect
+replaying Formalization.SinkhornBoundary.MassDefect
+exit code 0
+
+> leanchecker -v Formalization.SinkhornBoundary.Match
+replaying Formalization.SinkhornBoundary.Match
+exit code 0
+
+> leanchecker -v Formalization.SinkhornBoundary.MetricTensor
+replaying Formalization.SinkhornBoundary.MetricTensor
+exit code 0
+
+> leanchecker -v Formalization.SinkhornBoundary.Moments
+replaying Formalization.SinkhornBoundary.Moments
+exit code 0
+
+> leanchecker -v Formalization.SinkhornBoundary.NearestWall
+replaying Formalization.SinkhornBoundary.NearestWall
+exit code 0
+
+> leanchecker -v Formalization.SinkhornBoundary.Normal
+replaying Formalization.SinkhornBoundary.Normal
+exit code 0
+
+> leanchecker -v Formalization.SinkhornBoundary.NormalMoments
+replaying Formalization.SinkhornBoundary.NormalMoments
+exit code 0
+
+> leanchecker -v Formalization.SinkhornBoundary.NormalWeight
+replaying Formalization.SinkhornBoundary.NormalWeight
+exit code 0
+
+> leanchecker -v Formalization.SinkhornBoundary.Plan
+replaying Formalization.SinkhornBoundary.Plan
+exit code 0
+
+> leanchecker -v Formalization.SinkhornBoundary.PositiveKernel
+replaying Formalization.SinkhornBoundary.PositiveKernel
+exit code 0
+
+> leanchecker -v Formalization.SinkhornBoundary.Primitive
+replaying Formalization.SinkhornBoundary.Primitive
+exit code 0
+
+> leanchecker -v Formalization.SinkhornBoundary.Profile
+replaying Formalization.SinkhornBoundary.Profile
+exit code 0
+
+> leanchecker -v Formalization.SinkhornBoundary.ProfileFreeze
+replaying Formalization.SinkhornBoundary.ProfileFreeze
+exit code 0
+
+> leanchecker -v Formalization.SinkhornBoundary.Pullback
+replaying Formalization.SinkhornBoundary.Pullback
+exit code 0
+
+> leanchecker -v Formalization.SinkhornBoundary.PushCost
+replaying Formalization.SinkhornBoundary.PushCost
+exit code 0
+
+> leanchecker -v Formalization.SinkhornBoundary.Quantile
+replaying Formalization.SinkhornBoundary.Quantile
+exit code 0
+
+> leanchecker -v Formalization.SinkhornBoundary.Radial
+replaying Formalization.SinkhornBoundary.Radial
+exit code 0
+
+> leanchecker -v Formalization.SinkhornBoundary.RadialPSD
+replaying Formalization.SinkhornBoundary.RadialPSD
+exit code 0
+
+> leanchecker -v Formalization.SinkhornBoundary.RayResponse
+replaying Formalization.SinkhornBoundary.RayResponse
+exit code 0
+
+> leanchecker -v Formalization.SinkhornBoundary.Reduction
+replaying Formalization.SinkhornBoundary.Reduction
+exit code 0
+
+> leanchecker -v Formalization.SinkhornBoundary.Relative
+replaying Formalization.SinkhornBoundary.Relative
+exit code 0
+
+> leanchecker -v Formalization.SinkhornBoundary.Replace
+replaying Formalization.SinkhornBoundary.Replace
+exit code 0
+
+> leanchecker -v Formalization.SinkhornBoundary.Residual
+replaying Formalization.SinkhornBoundary.Residual
+exit code 0
+
+> leanchecker -v Formalization.SinkhornBoundary.Richardson
+replaying Formalization.SinkhornBoundary.Richardson
+exit code 0
+
+> leanchecker -v Formalization.SinkhornBoundary.RowTaylor
+replaying Formalization.SinkhornBoundary.RowTaylor
+exit code 0
+
+> leanchecker -v Formalization.SinkhornBoundary.Scaling
+replaying Formalization.SinkhornBoundary.Scaling
+exit code 0
+
+> leanchecker -v Formalization.SinkhornBoundary.ScalingError
+replaying Formalization.SinkhornBoundary.ScalingError
+exit code 0
+
+> leanchecker -v Formalization.SinkhornBoundary.SecondDefect
+replaying Formalization.SinkhornBoundary.SecondDefect
+exit code 0
+
+> leanchecker -v Formalization.SinkhornBoundary.Self
+replaying Formalization.SinkhornBoundary.Self
+exit code 0
+
+> leanchecker -v Formalization.SinkhornBoundary.Skew
+replaying Formalization.SinkhornBoundary.Skew
+exit code 0
+
+> leanchecker -v Formalization.SinkhornBoundary.SkewBounds
+replaying Formalization.SinkhornBoundary.SkewBounds
+exit code 0
+
+> leanchecker -v Formalization.SinkhornBoundary.SkewEnergy
+replaying Formalization.SinkhornBoundary.SkewEnergy
+exit code 0
+
+> leanchecker -v Formalization.SinkhornBoundary.StepControl
+replaying Formalization.SinkhornBoundary.StepControl
+exit code 0
+
+> leanchecker -v Formalization.SinkhornBoundary.Stream
+replaying Formalization.SinkhornBoundary.Stream
+exit code 0
+
+> leanchecker -v Formalization.SinkhornBoundary.StripGaussian
+replaying Formalization.SinkhornBoundary.StripGaussian
+exit code 0
+
+> leanchecker -v Formalization.SinkhornBoundary.Supplement.AreaIdentity
+replaying Formalization.SinkhornBoundary.Supplement.AreaIdentity
+exit code 0
+
+> leanchecker -v Formalization.SinkhornBoundary.Supplement.CollarIntegral
+replaying Formalization.SinkhornBoundary.Supplement.CollarIntegral
+exit code 0
+
+> leanchecker -v Formalization.SinkhornBoundary.Supplement.CollarTaylor
+replaying Formalization.SinkhornBoundary.Supplement.CollarTaylor
+exit code 0
+
+> leanchecker -v Formalization.SinkhornBoundary.Supplement.ConormalMap
+replaying Formalization.SinkhornBoundary.Supplement.ConormalMap
+exit code 0
+
+> leanchecker -v Formalization.SinkhornBoundary.Supplement.Curvature
+replaying Formalization.SinkhornBoundary.Supplement.Curvature
+exit code 0
+
+> leanchecker -v Formalization.SinkhornBoundary.Supplement.LayerJets
+replaying Formalization.SinkhornBoundary.Supplement.LayerJets
+exit code 0
+
+> leanchecker -v Formalization.SinkhornBoundary.Supplement.LayerTrace
+replaying Formalization.SinkhornBoundary.Supplement.LayerTrace
+exit code 0
+
+> leanchecker -v Formalization.SinkhornBoundary.Supplement.LayerValues
+replaying Formalization.SinkhornBoundary.Supplement.LayerValues
+exit code 0
+
+> leanchecker -v Formalization.SinkhornBoundary.Supplement.Minkowski
+replaying Formalization.SinkhornBoundary.Supplement.Minkowski
+exit code 0
+
+> leanchecker -v Formalization.SinkhornBoundary.Supplement.Nearest
+replaying Formalization.SinkhornBoundary.Supplement.Nearest
+exit code 0
+
+> leanchecker -v Formalization.SinkhornBoundary.Supplement.NormalArea
+replaying Formalization.SinkhornBoundary.Supplement.NormalArea
+exit code 0
+
+> leanchecker -v Formalization.SinkhornBoundary.Supplement.NormalChart
+replaying Formalization.SinkhornBoundary.Supplement.NormalChart
+exit code 0
+
+> leanchecker -v Formalization.SinkhornBoundary.Supplement.NormalDensity
+replaying Formalization.SinkhornBoundary.Supplement.NormalDensity
+exit code 0
+
+> leanchecker -v Formalization.SinkhornBoundary.Supplement.NormalVolume
+replaying Formalization.SinkhornBoundary.Supplement.NormalVolume
+exit code 0
+
+> leanchecker -v Formalization.SinkhornBoundary.Supplement.ParallelShift
+replaying Formalization.SinkhornBoundary.Supplement.ParallelShift
+exit code 0
+
+> leanchecker -v Formalization.SinkhornBoundary.Supplement.Rectify
+replaying Formalization.SinkhornBoundary.Supplement.Rectify
+exit code 0
+
+> leanchecker -v Formalization.SinkhornBoundary.Supplement.SignedDepth
+replaying Formalization.SinkhornBoundary.Supplement.SignedDepth
+exit code 0
+
+> leanchecker -v Formalization.SinkhornBoundary.Supplement.SurfaceChange
+replaying Formalization.SinkhornBoundary.Supplement.SurfaceChange
+exit code 0
+
+> leanchecker -v Formalization.SinkhornBoundary.SurfaceCoefficient
+replaying Formalization.SinkhornBoundary.SurfaceCoefficient
+exit code 0
+
+> leanchecker -v Formalization.SinkhornBoundary.SurfaceLaw
+replaying Formalization.SinkhornBoundary.SurfaceLaw
+exit code 0
+
+> leanchecker -v Formalization.SinkhornBoundary.SurfaceLayer
+replaying Formalization.SinkhornBoundary.SurfaceLayer
+exit code 0
+
+> leanchecker -v Formalization.SinkhornBoundary.SurfaceLog
+replaying Formalization.SinkhornBoundary.SurfaceLog
+exit code 0
+
+> leanchecker -v Formalization.SinkhornBoundary.SurfaceMeasure
+replaying Formalization.SinkhornBoundary.SurfaceMeasure
+exit code 0
+
+> leanchecker -v Formalization.SinkhornBoundary.SurfaceValue
+replaying Formalization.SinkhornBoundary.SurfaceValue
+exit code 0
+
+> leanchecker -v Formalization.SinkhornBoundary.Symmetrization
+replaying Formalization.SinkhornBoundary.Symmetrization
+exit code 0
+
+> leanchecker -v Formalization.SinkhornBoundary.TangentArea
+replaying Formalization.SinkhornBoundary.TangentArea
+exit code 0
+
+> leanchecker -v Formalization.SinkhornBoundary.ThirdLayer
+replaying Formalization.SinkhornBoundary.ThirdLayer
+exit code 0
+
+> leanchecker -v Formalization.SinkhornBoundary.Transport
+replaying Formalization.SinkhornBoundary.Transport
+exit code 0
+
+> leanchecker -v Formalization.SinkhornBoundary.Trial
+replaying Formalization.SinkhornBoundary.Trial
+exit code 0
+
+> leanchecker -v Formalization.SinkhornBoundary.TrialError
+replaying Formalization.SinkhornBoundary.TrialError
+exit code 0
+
+> leanchecker -v Formalization.SinkhornBoundary.TrialRows
+replaying Formalization.SinkhornBoundary.TrialRows
+exit code 0
+
+> leanchecker -v Formalization.SinkhornBoundary.Triangle
+replaying Formalization.SinkhornBoundary.Triangle
+exit code 0
+
+> leanchecker -v Formalization.SinkhornBoundary.Tube
+replaying Formalization.SinkhornBoundary.Tube
+exit code 0
+
+> leanchecker -v Formalization.SinkhornBoundary.TubeArea
+replaying Formalization.SinkhornBoundary.TubeArea
+exit code 0
+
+> leanchecker -v Formalization.SinkhornBoundary.TubeJacobian
+replaying Formalization.SinkhornBoundary.TubeJacobian
+exit code 0
+
+> leanchecker -v Formalization.SinkhornBoundary.TwoEnds
+replaying Formalization.SinkhornBoundary.TwoEnds
+exit code 0
+
+> leanchecker -v Formalization.SinkhornBoundary.Value
+replaying Formalization.SinkhornBoundary.Value
+exit code 0
+
+> leanchecker -v Formalization.SinkhornBoundary.Variation
+replaying Formalization.SinkhornBoundary.Variation
+exit code 0
+
+> leanchecker -v Formalization.SinkhornBoundary.VariationalBounds
+replaying Formalization.SinkhornBoundary.VariationalBounds
+exit code 0
+
+> leanchecker -v Formalization.SinkhornBoundary.Virial
+replaying Formalization.SinkhornBoundary.Virial
+exit code 0
+
+> leanchecker -v Formalization.SinkhornBoundary.WallArguments
+replaying Formalization.SinkhornBoundary.WallArguments
+exit code 0
+
+> leanchecker -v Formalization.SinkhornBoundary.WallDefect
+replaying Formalization.SinkhornBoundary.WallDefect
+exit code 0
+
+> leanchecker -v Formalization.SinkhornBoundary.WallHeight
+replaying Formalization.SinkhornBoundary.WallHeight
+exit code 0
+
+> leanchecker -v Formalization.SinkhornBoundary.WallInverse
+replaying Formalization.SinkhornBoundary.WallInverse
+exit code 0
+
+> leanchecker -v Formalization.SinkhornBoundary.WallMetric
+replaying Formalization.SinkhornBoundary.WallMetric
+exit code 0
+
+> leanchecker -v Formalization.SinkhornBoundary.WindowMass
+replaying Formalization.SinkhornBoundary.WindowMass
+exit code 0
+
+> leanchecker -v Formalization.SinkhornBoundary.WindowShift
+replaying Formalization.SinkhornBoundary.WindowShift
+exit code 0
+
+All 292 nonempty project modules passed stock leanchecker.

@@ -1,0 +1,65 @@
+DirectCheck.cost.{u_1} {E : Type u_1} [NormedAddCommGroup E] [MeasurableSpace E] (t : ℝ) (μ ν : Measure E) : ℝ≥0∞
+'DirectCheck.cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+DirectCheck.bias.{u_1} {E : Type u_1} [NormedAddCommGroup E] [MeasurableSpace E] (μ ν : Measure E) (t : ℝ) : ℝ
+'DirectCheck.bias' depends on axioms: [propext, Classical.choice, Quot.sound]
+DirectCheck.statistic (J : ℝ → ℝ) (n : ℕ) : ℝ
+'DirectCheck.statistic' depends on axioms: [propext, Classical.choice, Quot.sound]
+DirectCheck.same_cost.{u_1} {E : Type u_1} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
+  [MeasurableSpace E] [BorelSpace E] {U V : Set E} {f g : E → ℝ} (hf : DomainDensity U f) (hg : DomainDensity V g) :
+  DirectCheck.bias (law volume U f) (law volume V g) = fun t => euclideanBias t (law volume U f) (law volume V g)
+'DirectCheck.same_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+DirectCheck.same_scales (J : ℝ → ℝ) : DirectCheck.statistic J = NonAffineSinkhorn.Recovery.comparable J
+'DirectCheck.same_scales' depends on axioms: [propext, Classical.choice, Quot.sound]
+DirectCheck.smooth.{u_1} {E : Type u_1} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
+  [MeasurableSpace E] [BorelSpace E] {U V : Set E} {f g Φ : E → ℝ} {T : E → E} {M : E → E →L[ℝ] E} {c L B : ℝ}
+  [Nontrivial E] (hf : DomainDensity U f) (hg : DomainDensity V g) (hu : RegularBoundary U) (hv : RegularBoundary V)
+  (p : GradientMap U Φ T M c L B) (ho : T '' U = V) (hp : Measure.map T (law volume U f) = law volume V g)
+  (hd : ContDiffOn ℝ 1 f (closure U)) (hΦ : NonAffineSinkhorn.ExtendsPotential U Φ) :
+  (fun t =>
+      DirectCheck.bias (law volume U f) (law volume V g) t - surfaceCoefficient U f M * t ^ (3 / 2) -
+        (NonAffineSinkhorn.Hessian.cross U f M - NonAffineSinkhorn.euclideanTerm U f / 2 -
+            NonAffineSinkhorn.euclideanTerm V g / 2) *
+          t ^ 2) =o[𝓝[>] 0]
+    fun t => t ^ 2
+'DirectCheck.smooth' depends on axioms: [propext, Classical.choice, Quot.sound]
+DirectCheck.test.{u_1} {E : Type u_1} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
+  [MeasurableSpace E] [BorelSpace E] {U V : Set E} {f g Φ : E → ℝ} {T : E → E} {M : E → E →L[ℝ] E} {c L B : ℝ}
+  {K D : ℝ≥0} [Nontrivial E] (p : GradientMap U Φ T M c L B) (hf : DomainDensity U f) (hg : DomainDensity V g)
+  (hu : RegularBoundary U) (hv : RegularBoundary V) (hl : LipschitzOnWith K f (closure U))
+  (hj : LipschitzOnWith D g (closure V)) (ho : T '' U = V) (hp : Measure.map T (law volume U f) = law volume V g) :
+  have μ := law volume U f;
+  have ν := law volume V g;
+  (∃ a b, (fun t => DirectCheck.bias μ ν t - a * t ^ (3 / 2) - b * t ^ 2) =o[𝓝[>] 0] fun t => t ^ 2) ↔
+    ∃ P, NonAffineSinkhorn.Grid.Admissible P U V ∧ CauchySeq (DirectCheck.statistic (NonAffineSinkhorn.Grid.sums P μ ν))
+'DirectCheck.test' depends on axioms: [propext, Classical.choice, Quot.sound]
+DirectCheck.ball (k : ℕ) :
+  let X := EuclideanSpace ℝ (Fin (k + 2));
+  have Ω := interior (NonAffineSinkhorn.Radial.body X);
+  have μ := fun a => law volume Ω (NonAffineSinkhorn.Radial.F X a);
+  have ν := fun a => law volume Ω (NonAffineSinkhorn.Radial.G X a);
+  (¬∃ A b, ∀ x ∈ closure Ω, NonAffineSinkhorn.Radial.T x = A x + b) ∧
+    Measure.map NonAffineSinkhorn.Radial.T (μ NonAffineSinkhorn.Radial.flat) = ν NonAffineSinkhorn.Radial.flat ∧
+      Measure.map NonAffineSinkhorn.Radial.T (μ NonAffineSinkhorn.Radial.wave) = ν NonAffineSinkhorn.Radial.wave ∧
+        ((fun t =>
+              DirectCheck.bias (μ NonAffineSinkhorn.Radial.flat) (ν NonAffineSinkhorn.Radial.flat) t -
+                  NonAffineSinkhorn.Radial.openLead X NonAffineSinkhorn.Radial.flat * t ^ (3 / 2) -
+                NonAffineSinkhorn.Radial.controlB X * t ^ 2) =o[𝓝[>] 0]
+            fun t => t ^ 2) ∧
+          (∀ (a b : ℝ),
+              ¬(fun t =>
+                    DirectCheck.bias (μ NonAffineSinkhorn.Radial.wave) (ν NonAffineSinkhorn.Radial.wave) t -
+                        a * t ^ (3 / 2) -
+                      b * t ^ 2) =o[𝓝[>] 0]
+                  fun t => t ^ 2) ∧
+            ∃ P,
+              NonAffineSinkhorn.Grid.Admissible P Ω Ω ∧
+                Tendsto
+                    (DirectCheck.statistic
+                      (NonAffineSinkhorn.Grid.sums P (μ NonAffineSinkhorn.Radial.flat)
+                        (ν NonAffineSinkhorn.Radial.flat)))
+                    atTop (𝓝 (NonAffineSinkhorn.Radial.controlB X)) ∧
+                  ¬CauchySeq
+                      (DirectCheck.statistic
+                        (NonAffineSinkhorn.Grid.sums P (μ NonAffineSinkhorn.Radial.wave)
+                          (ν NonAffineSinkhorn.Radial.wave)))
+'DirectCheck.ball' depends on axioms: [propext, Classical.choice, Quot.sound]

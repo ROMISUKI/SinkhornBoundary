@@ -1,20 +1,21 @@
 cff-version: 1.2.0
-message: "If you use this preprint or verification code, please cite it as below."
+message: "If you use this preprint, Lean 4 formalization, or verification code, please cite it as below."
 type: software
-title: "Boundary Terms in the Sinkhorn Divergence: Three Interval Coefficients, a Sharp Regularity Threshold, and a Surface Law"
+title: "Boundary Terms in the Sinkhorn Divergence: Interval Expansions, Non-Affine Hessian Geometry, and Regularity Obstructions"
 authors:
   - family-names: "Duan"
     given-names: "Zhide"
     affiliation: "Tongji University"
     orcid: "https://orcid.org/0009-0001-4324-4422"
     email: "2252878@tongji.edu.cn"
-version: "1.0.0"
+version: "2.0.0"
 date-released: "2026-12-29"
 license: "MIT"
 keywords:
   - "entropic optimal transport"
   - "Sinkhorn divergence"
   - "boundary layer"
-  - "Gaussian kernel scaling"
+  - "Hessian metric"
+  - "Lean 4"
   - "sharp asymptotics"
 repository-code: "https://github.com/ROMISUKI/SinkhornBoundary"

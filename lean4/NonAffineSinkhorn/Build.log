@@ -1,0 +1,12 @@
+✔ [7286/7307] Built Formalization.NonAffineSinkhorn.BallComparison (6.5s)
+✔ [7288/7307] Built Formalization.NonAffineSinkhorn.Obstruction (6.7s)
+✔ [7290/7307] Built Formalization.NonAffineSinkhorn.PhaseDrift (6.8s)
+✔ [7292/7307] Built Formalization.NonAffineSinkhorn.Counterexample (6.8s)
+✔ [7294/7307] Built Formalization.NonAffineSinkhorn.Wave (6.3s)
+✔ [7296/7307] Built Formalization.NonAffineSinkhorn.WaveDomain (6.1s)
+✔ [7298/7307] Built Formalization.NonAffineSinkhorn.WaveAsymptotics (6.4s)
+✔ [7300/7307] Built Formalization.NonAffineSinkhorn.Sharpness (6.2s)
+✔ [7302/7307] Built Formalization.NonAffineSinkhorn.RecoveryCases (5.8s)
+✔ [7304/7307] Built Formalization.NonAffineSinkhorn.FiniteSums (6.0s)
+✔ [7306/7307] Built Formalization.NonAffineSinkhorn (5.8s)
+Build completed successfully (7307 jobs).
