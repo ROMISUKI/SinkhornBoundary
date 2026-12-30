@@ -39,3 +39,14 @@ sources:
     id: "10.5281/zenodo.25725841"
     location: "Complete repository release"
     relationship: formalizes
+
+automation:
+  methods:
+    - method: "agent"
+      framework: "OpenAI Codex / Antigravity"
+      models:
+        - "Astra 6.3"
+        - "Gemini Neon"
+
+review:
+  status: "author-reviewed; independent read-only AI audits, leanchecker, and standalone kernel replay; no external human peer review"
