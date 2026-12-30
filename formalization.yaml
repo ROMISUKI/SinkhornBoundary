@@ -1,0 +1,41 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Boundary Terms in the Sinkhorn Divergence"
+  description: >-
+    Lean 4 formalization (293 local modules) of small-regularization boundary
+    asymptotics for the Sinkhorn divergence S_ε(μ,ν) - W_2^2(μ,ν) on compactly
+    supported measures, including the non-affine Hessian-metric ε^2 expansion,
+    automatic boundary cancellation, the explicit radial Lipschitz obstruction on
+    unit balls in every dimension d = k + 2 ≥ 2, compact cluster-interval
+    structure, and map-free finite-sum Cauchy criteria.
+  authors:
+    - name: "Zhide Duan"
+      orcid: "0009-0001-4324-4422"
+      affiliation: "Tongji University"
+  license: "MIT"
+  responsible_maintainers:
+    - name: "Zhide Duan"
+      orcid: "0009-0001-4324-4422"
+
+classification:
+  arxiv:
+    - "math.AP"
+    - "math.OC"
+  msc2020:
+    - "49Q22"
+    - "45G10"
+    - "41A60"
+
+sources:
+  - title: "Boundary Terms in the Sinkhorn Divergence: Interval Expansions, Non-Affine Hessian Geometry, and Regularity Obstructions"
+    type: paper
+    id: "hexagon:2612.11501"
+    location: "Theorems 1.1–1.5 (Sections 1, 6, 7)"
+    relationship: formalizes
+  - title: "Boundary Terms in the Sinkhorn Divergence (v2.0.0 archive)"
+    type: other
+    id: "10.5281/zenodo.25725841"
+    location: "Complete repository release"
+    relationship: formalizes
