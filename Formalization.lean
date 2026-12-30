@@ -1,1 +1,3 @@
-import Formalization.NonAffineSinkhorn
+module
+
+public import Formalization.NonAffineSinkhorn
