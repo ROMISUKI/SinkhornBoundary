@@ -1,6 +1,7 @@
 # Boundary Terms in the Sinkhorn Divergence
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25725841.svg)](https://doi.org/10.5281/zenodo.25725841)
+[![Paperlane Lean: builds](https://pragyaangaur.dev/paperlane/lean/ROMISUKI/SinkhornBoundary.svg)](https://pragyaangaur.dev/paperlane/lean/ROMISUKI/SinkhornBoundary.html)
 
 **Interval Expansions, Non-Affine Hessian Geometry, and Regularity Obstructions**
 
